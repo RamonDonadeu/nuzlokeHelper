@@ -296,7 +296,8 @@ function AppContent({
       showTeamFullError(name)
       return
     }
-    addToTeam(searchPokemon)
+    const slotId = addToTeam(searchPokemon)
+    navigate(`/team/${slotId}`, { state: { editorMode: 'edit' } })
   }
 
   const handleMoveToTeam = (slotId: string) => {
@@ -732,6 +733,7 @@ function AppContent({
                     list={selectedSlotInfo.list}
                     levelCap={activeProfile.settings.levelCap}
                     profileVersionGroup={versionGroup}
+                    requestedMode={(location.state as { editorMode?: 'edit' } | null)?.editorMode}
                     backLabel={
                       (location.state as { returnTo?: string } | null)?.returnTo === '/battle'
                         ? t('editor.backToBattle')

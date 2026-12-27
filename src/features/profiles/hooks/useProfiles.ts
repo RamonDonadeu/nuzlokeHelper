@@ -241,14 +241,17 @@ export function useProfiles() {
     setState((s) => updateActiveProfile(s, (p) => ({ ...p, name })))
   }, [])
 
-  const addToTeam = useCallback((summary: PokemonSummary) => {
+  /** Returns the new slot id; callers must check the team is not full and the species is not already in it. */
+  const addToTeam = useCallback((summary: PokemonSummary): string => {
+    const slot = summaryToSlot(summary)
     setState((s) =>
       updateActiveProfile(s, (p) => {
         if (p.team.length >= MAX_TEAM_SIZE) return p
         if (p.team.some((m) => m.currentSpeciesId === summary.id)) return p
-        return { ...p, team: [...p.team, summaryToSlot(summary)] }
+        return { ...p, team: [...p.team, slot] }
       }),
     )
+    return slot.slotId
   }, [])
 
   const addToBox = useCallback((summary: PokemonSummary) => {

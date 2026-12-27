@@ -41,10 +41,12 @@ interface PokemonEditorProps {
   onSave: (patch: Partial<PokemonSlot>) => void
   onEvolve?: (slotId: string) => void
   backLabel?: string
+  /** Opens the editor on this tab, e.g. right after adding the Pokémon to the team. */
+  requestedMode?: EditorMode
 }
 
 type StatDraft = Record<keyof PokemonStats, string>
-type EditorMode = 'stats' | 'edit'
+export type EditorMode = 'stats' | 'edit'
 
 let sessionEditorMode: EditorMode = 'stats'
 let sessionShowBaseStats = false
@@ -157,6 +159,7 @@ export function PokemonEditor({
   onSave,
   onEvolve,
   backLabel,
+  requestedMode,
 }: PokemonEditorProps) {
   const { t, locale } = useI18n()
   const [mode, setMode] = useState<EditorMode>(() => sessionEditorMode)
@@ -187,6 +190,12 @@ export function PokemonEditor({
       cancelled = true
     }
   }, [])
+
+  useEffect(() => {
+    if (!requestedMode) return
+    sessionEditorMode = requestedMode
+    setMode(requestedMode)
+  }, [slot.slotId, requestedMode])
 
   useEffect(() => {
     setIvDraft(statsToDraft(slot.ivs))
