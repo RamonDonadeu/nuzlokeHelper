@@ -200,6 +200,11 @@ export const es: TranslationKey = {
     loadingAbilityDescription: 'Cargando descripción…',
     abilityDescriptionFallbackGen: '(texto Gen {{gen}})',
     multipleFormsNote: 'Forma predeterminada. Otras formas: {{forms}}.',
+    stabCoverage: 'Sus ataques (STAB)',
+    stabSuperEffective: 'Eficaz ×2',
+    stabNotVeryEffective: 'Poco eficaz',
+    stabNoEffect: 'No afecta',
+    stabNone: 'Ninguno',
   },
   role: {
     physical: 'Físico',

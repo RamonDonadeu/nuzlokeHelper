@@ -3,6 +3,7 @@ import type { EvolutionStage, PokemonSummary } from '@/types/pokemon'
 import { useI18n } from '@/i18n'
 import { EvolutionLine } from '@/features/team/components/EvolutionLine'
 import { PokemonStatGrid } from '@/features/team/components/PokemonStatGrid'
+import { StabCoverage } from '@/features/search/components/StabCoverage'
 import { useAbilityDescriptions } from '@/features/team/hooks/useAbilityDescriptions'
 import {
   getLocalizedAbilityName,
@@ -98,6 +99,8 @@ export function PokemonCard({
       </div>
 
       <PokemonStatGrid stats={pokemon.stats} />
+
+      <StabCoverage types={pokemon.types} />
 
       <div className="ability-list">
         <h4>{t('pokemon.abilities')}</h4>
