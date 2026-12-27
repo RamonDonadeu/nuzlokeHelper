@@ -373,7 +373,6 @@ export function PokemonEditor({
             <p className="muted">
               {listLabel} · {t('team.level', { level: slot.level })}
             </p>
-            <RoleNatureBadges baseStats={baseStats} nature={nature} />
             <div className="type-row">
               {slotTypes.map((type) => (
                 <span key={type} className={`type-badge type-${type}`}>
@@ -413,6 +412,9 @@ export function PokemonEditor({
             nature={nature}
           />
         )}
+        <div className="editor-role-badges">
+          <RoleNatureBadges baseStats={baseStats} nature={nature} />
+        </div>
 
         <div className="editor-move-summary">
           <h4>{t('editor.moves')}</h4>
