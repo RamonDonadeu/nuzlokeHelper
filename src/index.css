@@ -6150,3 +6150,72 @@ tr.threatened-row td:first-child {
     max-height: 42vh;
   }
 }
+
+.role-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0.2rem 0 0.35rem;
+}
+
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid #475569;
+  background: transparent;
+  color: var(--neutral);
+  white-space: nowrap;
+  cursor: help;
+}
+
+.role-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.role-badge-physical .role-dot {
+  background: #fdba74;
+}
+
+.role-badge-special .role-dot {
+  background: #93c5fd;
+}
+
+.role-badge-mixed .role-dot {
+  background: linear-gradient(90deg, #fdba74 50%, #93c5fd 50%);
+}
+
+.nature-fit-good {
+  color: var(--positive);
+  background: color-mix(in srgb, var(--positive) 14%, var(--bg-soft));
+  border-color: color-mix(in srgb, var(--positive) 45%, var(--border));
+}
+
+.nature-fit-bad {
+  color: var(--negative);
+  background: color-mix(in srgb, var(--negative) 14%, var(--bg-soft));
+  border-color: color-mix(in srgb, var(--negative) 45%, var(--border));
+}
+
+.nature-fit-neutral {
+  color: var(--neutral);
+  border-color: #64748b;
+}
+
+.editor-title .role-badges {
+  gap: 0.4rem;
+  margin: 0.4rem 0;
+}
+
+.editor-title .role-badge {
+  font-size: 0.82rem;
+  padding: 0.15rem 0.6rem;
+}

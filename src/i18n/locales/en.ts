@@ -11,6 +11,7 @@ export type TranslationKey = {
   compare: Record<string, string>
   matchup: Record<string, string>
   pokemon: Record<string, string>
+  role: Record<string, string>
   editor: Record<string, string>
   types: Record<string, string>
   evolution: Record<string, string>
@@ -220,6 +221,26 @@ export const en: TranslationKey = {
     loadingAbilityDescription: 'Loading description…',
     abilityDescriptionFallbackGen: '(Gen {{gen}} text)',
     multipleFormsNote: 'Showing default form. Other forms: {{forms}}.',
+  },
+  role: {
+    physical: 'Physical',
+    special: 'Special',
+    mixed: 'Mixed',
+    reason: 'Base {{atk}} {{atkValue}} vs {{spa}} {{spaValue}}',
+    fit_good: '{{nature}}: good',
+    fit_neutral: '{{nature}}: neutral',
+    fit_bad: '{{nature}}: bad',
+    natureMods: '+{{boost}}, −{{reduce}}',
+    natureNeutralReason: 'Changes no stats',
+    fitReason_good_physical: 'boosts Atk or Speed without lowering either',
+    fitReason_good_special: 'boosts Sp. Atk or Speed without lowering either',
+    fitReason_good_mixed: 'boosts an attacking stat or speed without lowering one',
+    fitReason_neutral_physical: 'does not change Atk or Speed',
+    fitReason_neutral_special: 'does not change Sp. Atk or Speed',
+    fitReason_neutral_mixed: 'only changes defensive stats',
+    fitReason_bad_physical: 'lowers Atk or Speed, or boosts Sp. Atk, which it does not use',
+    fitReason_bad_special: 'lowers Sp. Atk or Speed, or boosts Atk, which it does not use',
+    fitReason_bad_mixed: 'lowers an attacking stat or speed',
   },
   editor: {
     stats: 'Stats',
