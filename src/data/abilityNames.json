@@ -1,0 +1,1877 @@
+[
+  {
+    "slug": "adaptability",
+    "en": "Adaptability",
+    "es": "Adaptable"
+  },
+  {
+    "slug": "aerilate",
+    "en": "Aerilate",
+    "es": "Piel Celeste"
+  },
+  {
+    "slug": "aftermath",
+    "en": "Aftermath",
+    "es": "Detonación"
+  },
+  {
+    "slug": "air-lock",
+    "en": "Air Lock",
+    "es": "Bucle Aire"
+  },
+  {
+    "slug": "analytic",
+    "en": "Analytic",
+    "es": "Cálculo Final"
+  },
+  {
+    "slug": "anger-point",
+    "en": "Anger Point",
+    "es": "Irascible"
+  },
+  {
+    "slug": "anger-shell",
+    "en": "Anger Shell",
+    "es": "Coraza Ira"
+  },
+  {
+    "slug": "anticipation",
+    "en": "Anticipation",
+    "es": "Anticipación"
+  },
+  {
+    "slug": "aqua-boost",
+    "en": "Aqua Boost",
+    "es": "Aqua Boost"
+  },
+  {
+    "slug": "arena-trap",
+    "en": "Arena Trap",
+    "es": "Trampa Arena"
+  },
+  {
+    "slug": "armor-tail",
+    "en": "Armor Tail",
+    "es": "Cola Armadura"
+  },
+  {
+    "slug": "aroma-veil",
+    "en": "Aroma Veil",
+    "es": "Velo Aroma"
+  },
+  {
+    "slug": "as-one-glastrier",
+    "en": "As One",
+    "es": "Unidad Ecuestre"
+  },
+  {
+    "slug": "as-one-spectrier",
+    "en": "As One",
+    "es": "Unidad Ecuestre"
+  },
+  {
+    "slug": "aura-break",
+    "en": "Aura Break",
+    "es": "Rompeaura"
+  },
+  {
+    "slug": "aura-guard",
+    "en": "Aura Guard",
+    "es": "Aura Protectora"
+  },
+  {
+    "slug": "bad-dreams",
+    "en": "Bad Dreams",
+    "es": "Mal Sueño"
+  },
+  {
+    "slug": "ball-fetch",
+    "en": "Ball Fetch",
+    "es": "Recogebolas"
+  },
+  {
+    "slug": "battery",
+    "en": "Battery",
+    "es": "Batería"
+  },
+  {
+    "slug": "battle-armor",
+    "en": "Battle Armor",
+    "es": "Armadura Batalla"
+  },
+  {
+    "slug": "battle-bond",
+    "en": "Battle Bond",
+    "es": "Fuerte Afecto"
+  },
+  {
+    "slug": "beads-of-ruin",
+    "en": "Beads of Ruin",
+    "es": "Abalorio Debacle"
+  },
+  {
+    "slug": "beast-boost",
+    "en": "Beast Boost",
+    "es": "Ultraimpulso"
+  },
+  {
+    "slug": "berserk",
+    "en": "Berserk",
+    "es": "Cólera"
+  },
+  {
+    "slug": "big-pecks",
+    "en": "Big Pecks",
+    "es": "Sacapecho"
+  },
+  {
+    "slug": "black-hole",
+    "en": "Black Hole",
+    "es": "Black Hole"
+  },
+  {
+    "slug": "blaze",
+    "en": "Blaze",
+    "es": "Mar Llamas"
+  },
+  {
+    "slug": "bodyguard",
+    "en": "Bodyguard",
+    "es": "Bodyguard"
+  },
+  {
+    "slug": "bonanza",
+    "en": "Bonanza",
+    "es": "Bonanza"
+  },
+  {
+    "slug": "bulletproof",
+    "en": "Bulletproof",
+    "es": "Antibalas"
+  },
+  {
+    "slug": "calming",
+    "en": "Calming",
+    "es": "Calming"
+  },
+  {
+    "slug": "celebrate",
+    "en": "Celebrate",
+    "es": "Celebrate"
+  },
+  {
+    "slug": "cheek-pouch",
+    "en": "Cheek Pouch",
+    "es": "Carrillo"
+  },
+  {
+    "slug": "chilling-neigh",
+    "en": "Chilling Neigh",
+    "es": "Relincho Blanco"
+  },
+  {
+    "slug": "chlorophyll",
+    "en": "Chlorophyll",
+    "es": "Clorofila"
+  },
+  {
+    "slug": "clear-body",
+    "en": "Clear Body",
+    "es": "Cuerpo Puro"
+  },
+  {
+    "slug": "climber",
+    "en": "Climber",
+    "es": "Climber"
+  },
+  {
+    "slug": "cloud-nine",
+    "en": "Cloud Nine",
+    "es": "Aclimatación"
+  },
+  {
+    "slug": "color-change",
+    "en": "Color Change",
+    "es": "Cambio Color"
+  },
+  {
+    "slug": "comatose",
+    "en": "Comatose",
+    "es": "Letargo Perenne"
+  },
+  {
+    "slug": "commander",
+    "en": "Commander",
+    "es": "Comandar"
+  },
+  {
+    "slug": "competitive",
+    "en": "Competitive",
+    "es": "Tenacidad"
+  },
+  {
+    "slug": "compound-eyes",
+    "en": "Compound Eyes",
+    "es": "Ojo Compuesto"
+  },
+  {
+    "slug": "confidence",
+    "en": "Confidence",
+    "es": "Confidence"
+  },
+  {
+    "slug": "conqueror",
+    "en": "Conqueror",
+    "es": "Conqueror"
+  },
+  {
+    "slug": "contrary",
+    "en": "Contrary",
+    "es": "Respondón"
+  },
+  {
+    "slug": "corrosion",
+    "en": "Corrosion",
+    "es": "Corrosión"
+  },
+  {
+    "slug": "costar",
+    "en": "Costar",
+    "es": "Unísono"
+  },
+  {
+    "slug": "cotton-down",
+    "en": "Cotton Down",
+    "es": "Pelusa"
+  },
+  {
+    "slug": "cud-chew",
+    "en": "Cud Chew",
+    "es": "Rumia"
+  },
+  {
+    "slug": "curious-medicine",
+    "en": "Curious Medicine",
+    "es": "Medicina Extraña"
+  },
+  {
+    "slug": "cursed-body",
+    "en": "Cursed Body",
+    "es": "Cuerpo Maldito"
+  },
+  {
+    "slug": "cute-charm",
+    "en": "Cute Charm",
+    "es": "Gran Encanto"
+  },
+  {
+    "slug": "damp",
+    "en": "Damp",
+    "es": "Humedad"
+  },
+  {
+    "slug": "dancer",
+    "en": "Dancer",
+    "es": "Pareja de Baile"
+  },
+  {
+    "slug": "dark-aura",
+    "en": "Dark Aura",
+    "es": "Aura Oscura"
+  },
+  {
+    "slug": "dauntless-shield",
+    "en": "Dauntless Shield",
+    "es": "Escudo Recio"
+  },
+  {
+    "slug": "daze",
+    "en": "Daze",
+    "es": "Daze"
+  },
+  {
+    "slug": "dazzling",
+    "en": "Dazzling",
+    "es": "Cuerpo Vívido"
+  },
+  {
+    "slug": "decoy",
+    "en": "Decoy",
+    "es": "Decoy"
+  },
+  {
+    "slug": "deep-sleep",
+    "en": "Deep Sleep",
+    "es": "Deep Sleep"
+  },
+  {
+    "slug": "defeatist",
+    "en": "Defeatist",
+    "es": "Flaqueza"
+  },
+  {
+    "slug": "defiant",
+    "en": "Defiant",
+    "es": "Competitivo"
+  },
+  {
+    "slug": "delta-stream",
+    "en": "Delta Stream",
+    "es": "Ráfaga Delta"
+  },
+  {
+    "slug": "desolate-land",
+    "en": "Desolate Land",
+    "es": "Tierra del Ocaso"
+  },
+  {
+    "slug": "disguise",
+    "en": "Disguise",
+    "es": "Disfraz"
+  },
+  {
+    "slug": "disgust",
+    "en": "Disgust",
+    "es": "Disgust"
+  },
+  {
+    "slug": "dodge",
+    "en": "Dodge",
+    "es": "Dodge"
+  },
+  {
+    "slug": "download",
+    "en": "Download",
+    "es": "Descarga"
+  },
+  {
+    "slug": "dragonize",
+    "en": "Dragonize",
+    "es": "Piel Dragontina"
+  },
+  {
+    "slug": "dragons-maw",
+    "en": "Dragon’s Maw",
+    "es": "Mandíbula Dragón"
+  },
+  {
+    "slug": "drizzle",
+    "en": "Drizzle",
+    "es": "Llovizna"
+  },
+  {
+    "slug": "drought",
+    "en": "Drought",
+    "es": "Sequía"
+  },
+  {
+    "slug": "dry-skin",
+    "en": "Dry Skin",
+    "es": "Piel Seca"
+  },
+  {
+    "slug": "early-bird",
+    "en": "Early Bird",
+    "es": "Madrugar"
+  },
+  {
+    "slug": "earth-eater",
+    "en": "Earth Eater",
+    "es": "Geofagia"
+  },
+  {
+    "slug": "eelevate",
+    "en": "Eelevate",
+    "es": "Impulso Anguila"
+  },
+  {
+    "slug": "effect-spore",
+    "en": "Effect Spore",
+    "es": "Efecto Espora"
+  },
+  {
+    "slug": "electric-surge",
+    "en": "Electric Surge",
+    "es": "Electrogénesis"
+  },
+  {
+    "slug": "electromorphosis",
+    "en": "Electromorphosis",
+    "es": "Dinamo"
+  },
+  {
+    "slug": "embody-aspect",
+    "en": "Embody Aspect",
+    "es": "Evocarrecuerdos"
+  },
+  {
+    "slug": "emergency-exit",
+    "en": "Emergency Exit",
+    "es": "Retirada"
+  },
+  {
+    "slug": "explode",
+    "en": "Explode",
+    "es": "Explode"
+  },
+  {
+    "slug": "fairy-aura",
+    "en": "Fairy Aura",
+    "es": "Aura Feérica"
+  },
+  {
+    "slug": "filter",
+    "en": "Filter",
+    "es": "Filtro"
+  },
+  {
+    "slug": "fire-mane",
+    "en": "Fire Mane",
+    "es": "Crin de Fuego"
+  },
+  {
+    "slug": "flame-body",
+    "en": "Flame Body",
+    "es": "Cuerpo Llama"
+  },
+  {
+    "slug": "flame-boost",
+    "en": "Flame Boost",
+    "es": "Flame Boost"
+  },
+  {
+    "slug": "flare-boost",
+    "en": "Flare Boost",
+    "es": "Ímpetu Ardiente"
+  },
+  {
+    "slug": "flash-fire",
+    "en": "Flash Fire",
+    "es": "Absorbe Fuego"
+  },
+  {
+    "slug": "flower-gift",
+    "en": "Flower Gift",
+    "es": "Don Floral"
+  },
+  {
+    "slug": "flower-veil",
+    "en": "Flower Veil",
+    "es": "Velo Flor"
+  },
+  {
+    "slug": "fluffy",
+    "en": "Fluffy",
+    "es": "Peluche"
+  },
+  {
+    "slug": "forecast",
+    "en": "Forecast",
+    "es": "Predicción"
+  },
+  {
+    "slug": "forewarn",
+    "en": "Forewarn",
+    "es": "Alerta"
+  },
+  {
+    "slug": "fortune",
+    "en": "Fortune",
+    "es": "Fortune"
+  },
+  {
+    "slug": "friend-guard",
+    "en": "Friend Guard",
+    "es": "Compiescolta"
+  },
+  {
+    "slug": "frighten",
+    "en": "Frighten",
+    "es": "Frighten"
+  },
+  {
+    "slug": "frisk",
+    "en": "Frisk",
+    "es": "Cacheo"
+  },
+  {
+    "slug": "frostbite",
+    "en": "Frostbite",
+    "es": "Frostbite"
+  },
+  {
+    "slug": "full-metal-body",
+    "en": "Full Metal Body",
+    "es": "Guardia Metálica"
+  },
+  {
+    "slug": "fur-coat",
+    "en": "Fur Coat",
+    "es": "Pelaje Recio"
+  },
+  {
+    "slug": "gale-wings",
+    "en": "Gale Wings",
+    "es": "Alas Vendaval"
+  },
+  {
+    "slug": "galvanize",
+    "en": "Galvanize",
+    "es": "Piel Eléctrica"
+  },
+  {
+    "slug": "gluttony",
+    "en": "Gluttony",
+    "es": "Gula"
+  },
+  {
+    "slug": "good-as-gold",
+    "en": "Good as Gold",
+    "es": "Cuerpo Áureo"
+  },
+  {
+    "slug": "gooey",
+    "en": "Gooey",
+    "es": "Baba"
+  },
+  {
+    "slug": "gorilla-tactics",
+    "en": "Gorilla Tactics",
+    "es": "Monotema"
+  },
+  {
+    "slug": "grass-cloak",
+    "en": "Grass Cloak",
+    "es": "Grass Cloak"
+  },
+  {
+    "slug": "grass-pelt",
+    "en": "Grass Pelt",
+    "es": "Manto Frondoso"
+  },
+  {
+    "slug": "grassy-surge",
+    "en": "Grassy Surge",
+    "es": "Herbogénesis"
+  },
+  {
+    "slug": "grim-neigh",
+    "en": "Grim Neigh",
+    "es": "Relincho Negro"
+  },
+  {
+    "slug": "guard-dog",
+    "en": "Guard Dog",
+    "es": "Perro Guardián"
+  },
+  {
+    "slug": "gulp",
+    "en": "Gulp",
+    "es": "Gulp"
+  },
+  {
+    "slug": "gulp-missile",
+    "en": "Gulp Missile",
+    "es": "Tragamisil"
+  },
+  {
+    "slug": "guts",
+    "en": "Guts",
+    "es": "Agallas"
+  },
+  {
+    "slug": "hadron-engine",
+    "en": "Hadron Engine",
+    "es": "Motor Hadrónico"
+  },
+  {
+    "slug": "harvest",
+    "en": "Harvest",
+    "es": "Cosecha"
+  },
+  {
+    "slug": "healer",
+    "en": "Healer",
+    "es": "Alma Cura"
+  },
+  {
+    "slug": "heatproof",
+    "en": "Heatproof",
+    "es": "Ignífugo"
+  },
+  {
+    "slug": "heavy-metal",
+    "en": "Heavy Metal",
+    "es": "Metal Pesado"
+  },
+  {
+    "slug": "herbivore",
+    "en": "Herbivore",
+    "es": "Herbivore"
+  },
+  {
+    "slug": "hero",
+    "en": "Hero",
+    "es": "Hero"
+  },
+  {
+    "slug": "high-rise",
+    "en": "High-rise",
+    "es": "High-rise"
+  },
+  {
+    "slug": "honey-gather",
+    "en": "Honey Gather",
+    "es": "Recogemiel"
+  },
+  {
+    "slug": "hospitality",
+    "en": "Hospitality",
+    "es": "Hospitalidad"
+  },
+  {
+    "slug": "hot-blooded",
+    "en": "Hot Blooded",
+    "es": "Hot Blooded"
+  },
+  {
+    "slug": "huge-power",
+    "en": "Huge Power",
+    "es": "Potencia"
+  },
+  {
+    "slug": "hunger-switch",
+    "en": "Hunger Switch",
+    "es": "Mutapetito"
+  },
+  {
+    "slug": "hustle",
+    "en": "Hustle",
+    "es": "Entusiasmo"
+  },
+  {
+    "slug": "hydration",
+    "en": "Hydration",
+    "es": "Hidratación"
+  },
+  {
+    "slug": "hyper-cutter",
+    "en": "Hyper Cutter",
+    "es": "Corte Fuerte"
+  },
+  {
+    "slug": "ice-body",
+    "en": "Ice Body",
+    "es": "Gélido"
+  },
+  {
+    "slug": "ice-face",
+    "en": "Ice Face",
+    "es": "Cara de Hielo"
+  },
+  {
+    "slug": "ice-scales",
+    "en": "Ice Scales",
+    "es": "Escama de Hielo"
+  },
+  {
+    "slug": "illuminate",
+    "en": "Illuminate",
+    "es": "Iluminación"
+  },
+  {
+    "slug": "illusion",
+    "en": "Illusion",
+    "es": "Ilusión"
+  },
+  {
+    "slug": "immunity",
+    "en": "Immunity",
+    "es": "Inmunidad"
+  },
+  {
+    "slug": "imposter",
+    "en": "Imposter",
+    "es": "Impostor"
+  },
+  {
+    "slug": "infiltrator",
+    "en": "Infiltrator",
+    "es": "Allanamiento"
+  },
+  {
+    "slug": "innards-out",
+    "en": "Innards Out",
+    "es": "Revés"
+  },
+  {
+    "slug": "inner-focus",
+    "en": "Inner Focus",
+    "es": "Fuerza Mental"
+  },
+  {
+    "slug": "insomnia",
+    "en": "Insomnia",
+    "es": "Insomnio"
+  },
+  {
+    "slug": "instinct",
+    "en": "Instinct",
+    "es": "Instinct"
+  },
+  {
+    "slug": "interference",
+    "en": "Interference",
+    "es": "Interference"
+  },
+  {
+    "slug": "intimidate",
+    "en": "Intimidate",
+    "es": "Intimidación"
+  },
+  {
+    "slug": "intrepid-sword",
+    "en": "Intrepid Sword",
+    "es": "Espada Indómita"
+  },
+  {
+    "slug": "iron-barbs",
+    "en": "Iron Barbs",
+    "es": "Punta Acero"
+  },
+  {
+    "slug": "iron-fist",
+    "en": "Iron Fist",
+    "es": "Puño Férreo"
+  },
+  {
+    "slug": "jagged-edge",
+    "en": "Jagged Edge",
+    "es": "Jagged Edge"
+  },
+  {
+    "slug": "justified",
+    "en": "Justified",
+    "es": "Justiciero"
+  },
+  {
+    "slug": "keen-eye",
+    "en": "Keen Eye",
+    "es": "Vista Lince"
+  },
+  {
+    "slug": "klutz",
+    "en": "Klutz",
+    "es": "Zoquete"
+  },
+  {
+    "slug": "last-bastion",
+    "en": "Last Bastion",
+    "es": "Last Bastion"
+  },
+  {
+    "slug": "leaf-guard",
+    "en": "Leaf Guard",
+    "es": "Defensa Hoja"
+  },
+  {
+    "slug": "levitate",
+    "en": "Levitate",
+    "es": "Levitación"
+  },
+  {
+    "slug": "libero",
+    "en": "Libero",
+    "es": "Líbero"
+  },
+  {
+    "slug": "life-force",
+    "en": "Life Force",
+    "es": "Life Force"
+  },
+  {
+    "slug": "light-metal",
+    "en": "Light Metal",
+    "es": "Metal Liviano"
+  },
+  {
+    "slug": "lightning-rod",
+    "en": "Lightning Rod",
+    "es": "Pararrayos"
+  },
+  {
+    "slug": "limber",
+    "en": "Limber",
+    "es": "Flexibilidad"
+  },
+  {
+    "slug": "lingering-aroma",
+    "en": "Lingering Aroma",
+    "es": "Olor Persistente"
+  },
+  {
+    "slug": "liquid-ooze",
+    "en": "Liquid Ooze",
+    "es": "Lodo Líquido"
+  },
+  {
+    "slug": "liquid-voice",
+    "en": "Liquid Voice",
+    "es": "Voz Fluida"
+  },
+  {
+    "slug": "long-reach",
+    "en": "Long Reach",
+    "es": "Remoto"
+  },
+  {
+    "slug": "lullaby",
+    "en": "Lullaby",
+    "es": "Lullaby"
+  },
+  {
+    "slug": "lunchbox",
+    "en": "Lunchbox",
+    "es": "Lunchbox"
+  },
+  {
+    "slug": "magic-bounce",
+    "en": "Magic Bounce",
+    "es": "Espejo Mágico"
+  },
+  {
+    "slug": "magic-guard",
+    "en": "Magic Guard",
+    "es": "Muro Mágico"
+  },
+  {
+    "slug": "magician",
+    "en": "Magician",
+    "es": "Prestidigitador"
+  },
+  {
+    "slug": "magma-armor",
+    "en": "Magma Armor",
+    "es": "Escudo Magma"
+  },
+  {
+    "slug": "magnet-pull",
+    "en": "Magnet Pull",
+    "es": "Imán"
+  },
+  {
+    "slug": "marvel-scale",
+    "en": "Marvel Scale",
+    "es": "Escama Especial"
+  },
+  {
+    "slug": "medic",
+    "en": "Medic",
+    "es": "Medic"
+  },
+  {
+    "slug": "mega-launcher",
+    "en": "Mega Launcher",
+    "es": "Megadisparador"
+  },
+  {
+    "slug": "mega-sol",
+    "en": "Mega Sol",
+    "es": "Megasolar"
+  },
+  {
+    "slug": "melee",
+    "en": "Melee",
+    "es": "Melee"
+  },
+  {
+    "slug": "merciless",
+    "en": "Merciless",
+    "es": "Ensañamiento"
+  },
+  {
+    "slug": "mimicry",
+    "en": "Mimicry",
+    "es": "Mimetismo"
+  },
+  {
+    "slug": "minds-eye",
+    "en": "Mind’s Eye",
+    "es": "Ojo Mental"
+  },
+  {
+    "slug": "minus",
+    "en": "Minus",
+    "es": "Menos"
+  },
+  {
+    "slug": "mirror-armor",
+    "en": "Mirror Armor",
+    "es": "Coraza Reflejo"
+  },
+  {
+    "slug": "misty-surge",
+    "en": "Misty Surge",
+    "es": "Nebulogénesis"
+  },
+  {
+    "slug": "mold-breaker",
+    "en": "Mold Breaker",
+    "es": "Rompemoldes"
+  },
+  {
+    "slug": "mood-maker",
+    "en": "Mood Maker",
+    "es": "Mood Maker"
+  },
+  {
+    "slug": "moody",
+    "en": "Moody",
+    "es": "Veleta"
+  },
+  {
+    "slug": "motor-drive",
+    "en": "Motor Drive",
+    "es": "Electromotor"
+  },
+  {
+    "slug": "mountaineer",
+    "en": "Mountaineer",
+    "es": "Mountaineer"
+  },
+  {
+    "slug": "moxie",
+    "en": "Moxie",
+    "es": "Autoestima"
+  },
+  {
+    "slug": "multiscale",
+    "en": "Multiscale",
+    "es": "Multiescamas"
+  },
+  {
+    "slug": "multitype",
+    "en": "Multitype",
+    "es": "Multitipo"
+  },
+  {
+    "slug": "mummy",
+    "en": "Mummy",
+    "es": "Momia"
+  },
+  {
+    "slug": "mycelium-might",
+    "en": "Mycelium Might",
+    "es": "Poder Fúngico"
+  },
+  {
+    "slug": "natural-cure",
+    "en": "Natural Cure",
+    "es": "Cura Natural"
+  },
+  {
+    "slug": "neuroforce",
+    "en": "Neuroforce",
+    "es": "Fuerza Cerebral"
+  },
+  {
+    "slug": "neutralizing-gas",
+    "en": "Neutralizing Gas",
+    "es": "Gas Reactivo"
+  },
+  {
+    "slug": "no-guard",
+    "en": "No Guard",
+    "es": "Indefenso"
+  },
+  {
+    "slug": "nomad",
+    "en": "Nomad",
+    "es": "Nomad"
+  },
+  {
+    "slug": "normalize",
+    "en": "Normalize",
+    "es": "Normalidad"
+  },
+  {
+    "slug": "nurse",
+    "en": "Nurse",
+    "es": "Nurse"
+  },
+  {
+    "slug": "oblivious",
+    "en": "Oblivious",
+    "es": "Despiste"
+  },
+  {
+    "slug": "omnipotent",
+    "en": "Omnipotent",
+    "es": "Omnipotent"
+  },
+  {
+    "slug": "opportunist",
+    "en": "Opportunist",
+    "es": "Oportunista"
+  },
+  {
+    "slug": "orichalcum-pulse",
+    "en": "Orichalcum Pulse",
+    "es": "Latido Oricalco"
+  },
+  {
+    "slug": "overcoat",
+    "en": "Overcoat",
+    "es": "Funda"
+  },
+  {
+    "slug": "overgrow",
+    "en": "Overgrow",
+    "es": "Espesura"
+  },
+  {
+    "slug": "own-tempo",
+    "en": "Own Tempo",
+    "es": "Ritmo Propio"
+  },
+  {
+    "slug": "parental-bond",
+    "en": "Parental Bond",
+    "es": "Amor Filial"
+  },
+  {
+    "slug": "parry",
+    "en": "Parry",
+    "es": "Parry"
+  },
+  {
+    "slug": "pastel-veil",
+    "en": "Pastel Veil",
+    "es": "Velo Pastel"
+  },
+  {
+    "slug": "perception",
+    "en": "Perception",
+    "es": "Perception"
+  },
+  {
+    "slug": "perish-body",
+    "en": "Perish Body",
+    "es": "Cuerpo Mortal"
+  },
+  {
+    "slug": "pickpocket",
+    "en": "Pickpocket",
+    "es": "Hurto"
+  },
+  {
+    "slug": "pickup",
+    "en": "Pickup",
+    "es": "Recogida"
+  },
+  {
+    "slug": "piercing-drill",
+    "en": "Piercing Drill",
+    "es": "Turbotaladro"
+  },
+  {
+    "slug": "pixilate",
+    "en": "Pixilate",
+    "es": "Piel Feérica"
+  },
+  {
+    "slug": "plus",
+    "en": "Plus",
+    "es": "Más"
+  },
+  {
+    "slug": "poison-heal",
+    "en": "Poison Heal",
+    "es": "Antídoto"
+  },
+  {
+    "slug": "poison-point",
+    "en": "Poison Point",
+    "es": "Punto Tóxico"
+  },
+  {
+    "slug": "poison-puppeteer",
+    "en": "Poison Puppeteer",
+    "es": "Títere Tóxico"
+  },
+  {
+    "slug": "poison-touch",
+    "en": "Poison Touch",
+    "es": "Toque Tóxico"
+  },
+  {
+    "slug": "power-construct",
+    "en": "Power Construct",
+    "es": "Agrupamiento"
+  },
+  {
+    "slug": "power-nap",
+    "en": "Power Nap",
+    "es": "Power Nap"
+  },
+  {
+    "slug": "power-of-alchemy",
+    "en": "Power of Alchemy",
+    "es": "Reacción Química"
+  },
+  {
+    "slug": "power-spot",
+    "en": "Power Spot",
+    "es": "Fuente Energía"
+  },
+  {
+    "slug": "prankster",
+    "en": "Prankster",
+    "es": "Bromista"
+  },
+  {
+    "slug": "pressure",
+    "en": "Pressure",
+    "es": "Presión"
+  },
+  {
+    "slug": "pride",
+    "en": "Pride",
+    "es": "Pride"
+  },
+  {
+    "slug": "primordial-sea",
+    "en": "Primordial Sea",
+    "es": "Mar del Albor"
+  },
+  {
+    "slug": "prism-armor",
+    "en": "Prism Armor",
+    "es": "Armadura Prisma"
+  },
+  {
+    "slug": "propeller-tail",
+    "en": "Propeller Tail",
+    "es": "Hélice Caudal"
+  },
+  {
+    "slug": "protean",
+    "en": "Protean",
+    "es": "Mutatipo"
+  },
+  {
+    "slug": "protosynthesis",
+    "en": "Protosynthesis",
+    "es": "Paleosíntesis"
+  },
+  {
+    "slug": "psychic-surge",
+    "en": "Psychic Surge",
+    "es": "Psicogénesis"
+  },
+  {
+    "slug": "punk-rock",
+    "en": "Punk Rock",
+    "es": "Punk Rock"
+  },
+  {
+    "slug": "pure-power",
+    "en": "Pure Power",
+    "es": "Energía Pura"
+  },
+  {
+    "slug": "purifying-salt",
+    "en": "Purifying Salt",
+    "es": "Sal Purificadora"
+  },
+  {
+    "slug": "quark-drive",
+    "en": "Quark Drive",
+    "es": "Carga Cuark"
+  },
+  {
+    "slug": "queenly-majesty",
+    "en": "Queenly Majesty",
+    "es": "Regia Presencia"
+  },
+  {
+    "slug": "quick-draw",
+    "en": "Quick Draw",
+    "es": "Mano Rápida"
+  },
+  {
+    "slug": "quick-feet",
+    "en": "Quick Feet",
+    "es": "Pies Rápidos"
+  },
+  {
+    "slug": "rain-dish",
+    "en": "Rain Dish",
+    "es": "Cura Lluvia"
+  },
+  {
+    "slug": "rattled",
+    "en": "Rattled",
+    "es": "Cobardía"
+  },
+  {
+    "slug": "receiver",
+    "en": "Receiver",
+    "es": "Receptor"
+  },
+  {
+    "slug": "reckless",
+    "en": "Reckless",
+    "es": "Audaz"
+  },
+  {
+    "slug": "refrigerate",
+    "en": "Refrigerate",
+    "es": "Piel Helada"
+  },
+  {
+    "slug": "regenerator",
+    "en": "Regenerator",
+    "es": "Regeneración"
+  },
+  {
+    "slug": "ripen",
+    "en": "Ripen",
+    "es": "Maduración"
+  },
+  {
+    "slug": "rivalry",
+    "en": "Rivalry",
+    "es": "Rivalidad"
+  },
+  {
+    "slug": "rks-system",
+    "en": "RKS System",
+    "es": "Sistema Alfa"
+  },
+  {
+    "slug": "rock-head",
+    "en": "Rock Head",
+    "es": "Cabeza Roca"
+  },
+  {
+    "slug": "rocky-payload",
+    "en": "Rocky Payload",
+    "es": "Transportarrocas"
+  },
+  {
+    "slug": "rough-skin",
+    "en": "Rough Skin",
+    "es": "Piel Tosca"
+  },
+  {
+    "slug": "run-away",
+    "en": "Run Away",
+    "es": "Fuga"
+  },
+  {
+    "slug": "run-up",
+    "en": "Run Up",
+    "es": "Run Up"
+  },
+  {
+    "slug": "sand-force",
+    "en": "Sand Force",
+    "es": "Poder Arena"
+  },
+  {
+    "slug": "sand-rush",
+    "en": "Sand Rush",
+    "es": "Ímpetu Arena"
+  },
+  {
+    "slug": "sand-spit",
+    "en": "Sand Spit",
+    "es": "Expulsarena"
+  },
+  {
+    "slug": "sand-stream",
+    "en": "Sand Stream",
+    "es": "Chorro Arena"
+  },
+  {
+    "slug": "sand-veil",
+    "en": "Sand Veil",
+    "es": "Velo Arena"
+  },
+  {
+    "slug": "sandpit",
+    "en": "Sandpit",
+    "es": "Sandpit"
+  },
+  {
+    "slug": "sap-sipper",
+    "en": "Sap Sipper",
+    "es": "Herbívoro"
+  },
+  {
+    "slug": "schooling",
+    "en": "Schooling",
+    "es": "Banco"
+  },
+  {
+    "slug": "scrappy",
+    "en": "Scrappy",
+    "es": "Intrépido"
+  },
+  {
+    "slug": "screen-cleaner",
+    "en": "Screen Cleaner",
+    "es": "Antibarrera"
+  },
+  {
+    "slug": "seed-sower",
+    "en": "Seed Sower",
+    "es": "Disemillar"
+  },
+  {
+    "slug": "sequence",
+    "en": "Sequence",
+    "es": "Sequence"
+  },
+  {
+    "slug": "serene-grace",
+    "en": "Serene Grace",
+    "es": "Dicha"
+  },
+  {
+    "slug": "shackle",
+    "en": "Shackle",
+    "es": "Shackle"
+  },
+  {
+    "slug": "shadow-dash",
+    "en": "Shadow Dash",
+    "es": "Shadow Dash"
+  },
+  {
+    "slug": "shadow-shield",
+    "en": "Shadow Shield",
+    "es": "Guardia Espectro"
+  },
+  {
+    "slug": "shadow-tag",
+    "en": "Shadow Tag",
+    "es": "Sombra Trampa"
+  },
+  {
+    "slug": "share",
+    "en": "Share",
+    "es": "Share"
+  },
+  {
+    "slug": "sharpness",
+    "en": "Sharpness",
+    "es": "Cortante"
+  },
+  {
+    "slug": "shed-skin",
+    "en": "Shed Skin",
+    "es": "Mudar"
+  },
+  {
+    "slug": "sheer-force",
+    "en": "Sheer Force",
+    "es": "Potencia Bruta"
+  },
+  {
+    "slug": "shell-armor",
+    "en": "Shell Armor",
+    "es": "Caparazón"
+  },
+  {
+    "slug": "shield",
+    "en": "Shield",
+    "es": "Shield"
+  },
+  {
+    "slug": "shield-dust",
+    "en": "Shield Dust",
+    "es": "Polvo Escudo"
+  },
+  {
+    "slug": "shields-down",
+    "en": "Shields Down",
+    "es": "Escudo Limitado"
+  },
+  {
+    "slug": "simple",
+    "en": "Simple",
+    "es": "Simple"
+  },
+  {
+    "slug": "skater",
+    "en": "Skater",
+    "es": "Skater"
+  },
+  {
+    "slug": "skill-link",
+    "en": "Skill Link",
+    "es": "Encadenado"
+  },
+  {
+    "slug": "slow-start",
+    "en": "Slow Start",
+    "es": "Inicio Lento"
+  },
+  {
+    "slug": "slush-rush",
+    "en": "Slush Rush",
+    "es": "Quitanieves"
+  },
+  {
+    "slug": "sniper",
+    "en": "Sniper",
+    "es": "Francotirador"
+  },
+  {
+    "slug": "snow-cloak",
+    "en": "Snow Cloak",
+    "es": "Manto Níveo"
+  },
+  {
+    "slug": "snow-warning",
+    "en": "Snow Warning",
+    "es": "Nevada"
+  },
+  {
+    "slug": "solar-power",
+    "en": "Solar Power",
+    "es": "Poder Solar"
+  },
+  {
+    "slug": "solid-rock",
+    "en": "Solid Rock",
+    "es": "Roca Sólida"
+  },
+  {
+    "slug": "soul-heart",
+    "en": "Soul-Heart",
+    "es": "Coránima"
+  },
+  {
+    "slug": "soundproof",
+    "en": "Soundproof",
+    "es": "Insonorizar"
+  },
+  {
+    "slug": "special-order",
+    "en": "Special Order",
+    "es": "Special Order"
+  },
+  {
+    "slug": "speed-boost",
+    "en": "Speed Boost",
+    "es": "Impulso"
+  },
+  {
+    "slug": "spicy-spray",
+    "en": "Spicy Spray",
+    "es": "Salpicante"
+  },
+  {
+    "slug": "spirit",
+    "en": "Spirit",
+    "es": "Spirit"
+  },
+  {
+    "slug": "sponge",
+    "en": "Sponge",
+    "es": "Sponge"
+  },
+  {
+    "slug": "sprint",
+    "en": "Sprint",
+    "es": "Sprint"
+  },
+  {
+    "slug": "stakeout",
+    "en": "Stakeout",
+    "es": "Vigilante"
+  },
+  {
+    "slug": "stall",
+    "en": "Stall",
+    "es": "Rezagado"
+  },
+  {
+    "slug": "stalwart",
+    "en": "Stalwart",
+    "es": "Acérrimo"
+  },
+  {
+    "slug": "stamina",
+    "en": "Stamina",
+    "es": "Firmeza"
+  },
+  {
+    "slug": "stance-change",
+    "en": "Stance Change",
+    "es": "Cambio Táctico"
+  },
+  {
+    "slug": "static",
+    "en": "Static",
+    "es": "Electricidad Estática"
+  },
+  {
+    "slug": "steadfast",
+    "en": "Steadfast",
+    "es": "Impasible"
+  },
+  {
+    "slug": "stealth",
+    "en": "Stealth",
+    "es": "Stealth"
+  },
+  {
+    "slug": "steam-engine",
+    "en": "Steam Engine",
+    "es": "Combustible"
+  },
+  {
+    "slug": "steelworker",
+    "en": "Steelworker",
+    "es": "Acero Templado"
+  },
+  {
+    "slug": "steely-spirit",
+    "en": "Steely Spirit",
+    "es": "Alma Acerada"
+  },
+  {
+    "slug": "stench",
+    "en": "Stench",
+    "es": "Hedor"
+  },
+  {
+    "slug": "sticky-hold",
+    "en": "Sticky Hold",
+    "es": "Viscosidad"
+  },
+  {
+    "slug": "storm-drain",
+    "en": "Storm Drain",
+    "es": "Colector"
+  },
+  {
+    "slug": "strong-jaw",
+    "en": "Strong Jaw",
+    "es": "Mandíbula Fuerte"
+  },
+  {
+    "slug": "sturdy",
+    "en": "Sturdy",
+    "es": "Robustez"
+  },
+  {
+    "slug": "suction-cups",
+    "en": "Suction Cups",
+    "es": "Ventosas"
+  },
+  {
+    "slug": "super-luck",
+    "en": "Super Luck",
+    "es": "Afortunado"
+  },
+  {
+    "slug": "supersweet-syrup",
+    "en": "Supersweet Syrup",
+    "es": "Néctar Dulce"
+  },
+  {
+    "slug": "supreme-overlord",
+    "en": "Supreme Overlord",
+    "es": "General Supremo"
+  },
+  {
+    "slug": "surge-surfer",
+    "en": "Surge Surfer",
+    "es": "Cola Surf"
+  },
+  {
+    "slug": "swarm",
+    "en": "Swarm",
+    "es": "Enjambre"
+  },
+  {
+    "slug": "sweet-veil",
+    "en": "Sweet Veil",
+    "es": "Velo Dulce"
+  },
+  {
+    "slug": "swift-swim",
+    "en": "Swift Swim",
+    "es": "Nado Rápido"
+  },
+  {
+    "slug": "sword-of-ruin",
+    "en": "Sword of Ruin",
+    "es": "Espada Debacle"
+  },
+  {
+    "slug": "symbiosis",
+    "en": "Symbiosis",
+    "es": "Simbiosis"
+  },
+  {
+    "slug": "synchronize",
+    "en": "Synchronize",
+    "es": "Sincronía"
+  },
+  {
+    "slug": "tablets-of-ruin",
+    "en": "Tablets of Ruin",
+    "es": "Tablilla Debacle"
+  },
+  {
+    "slug": "tangled-feet",
+    "en": "Tangled Feet",
+    "es": "Tumbos"
+  },
+  {
+    "slug": "tangling-hair",
+    "en": "Tangling Hair",
+    "es": "Rizos Rebeldes"
+  },
+  {
+    "slug": "technician",
+    "en": "Technician",
+    "es": "Experto"
+  },
+  {
+    "slug": "telepathy",
+    "en": "Telepathy",
+    "es": "Telepatía"
+  },
+  {
+    "slug": "tenacity",
+    "en": "Tenacity",
+    "es": "Tenacity"
+  },
+  {
+    "slug": "tera-shell",
+    "en": "Tera Shell",
+    "es": "Teracaparazón"
+  },
+  {
+    "slug": "tera-shift",
+    "en": "Tera Shift",
+    "es": "Teracambio"
+  },
+  {
+    "slug": "teraform-zero",
+    "en": "Teraform Zero",
+    "es": "Teraformación 0"
+  },
+  {
+    "slug": "teravolt",
+    "en": "Teravolt",
+    "es": "Terravoltaje"
+  },
+  {
+    "slug": "thermal-exchange",
+    "en": "Thermal Exchange",
+    "es": "Termoconversión"
+  },
+  {
+    "slug": "thick-fat",
+    "en": "Thick Fat",
+    "es": "Sebo"
+  },
+  {
+    "slug": "thrust",
+    "en": "Thrust",
+    "es": "Thrust"
+  },
+  {
+    "slug": "tinted-lens",
+    "en": "Tinted Lens",
+    "es": "Cromolente"
+  },
+  {
+    "slug": "torrent",
+    "en": "Torrent",
+    "es": "Torrente"
+  },
+  {
+    "slug": "tough-claws",
+    "en": "Tough Claws",
+    "es": "Garra Dura"
+  },
+  {
+    "slug": "toxic-boost",
+    "en": "Toxic Boost",
+    "es": "Ímpetu Tóxico"
+  },
+  {
+    "slug": "toxic-chain",
+    "en": "Toxic Chain",
+    "es": "Cadena Tóxica"
+  },
+  {
+    "slug": "toxic-debris",
+    "en": "Toxic Debris",
+    "es": "Capa Tóxica"
+  },
+  {
+    "slug": "trace",
+    "en": "Trace",
+    "es": "Calco"
+  },
+  {
+    "slug": "transistor",
+    "en": "Transistor",
+    "es": "Transistor"
+  },
+  {
+    "slug": "triage",
+    "en": "Triage",
+    "es": "Primer Auxilio"
+  },
+  {
+    "slug": "truant",
+    "en": "Truant",
+    "es": "Ausente"
+  },
+  {
+    "slug": "turboblaze",
+    "en": "Turboblaze",
+    "es": "Turbollama"
+  },
+  {
+    "slug": "unaware",
+    "en": "Unaware",
+    "es": "Ignorante"
+  },
+  {
+    "slug": "unburden",
+    "en": "Unburden",
+    "es": "Liviano"
+  },
+  {
+    "slug": "unnerve",
+    "en": "Unnerve",
+    "es": "Nerviosismo"
+  },
+  {
+    "slug": "unseen-fist",
+    "en": "Unseen Fist",
+    "es": "Puño Invisible"
+  },
+  {
+    "slug": "vanguard",
+    "en": "Vanguard",
+    "es": "Vanguard"
+  },
+  {
+    "slug": "vessel-of-ruin",
+    "en": "Vessel of Ruin",
+    "es": "Caldero Debacle"
+  },
+  {
+    "slug": "victory-star",
+    "en": "Victory Star",
+    "es": "Tinovictoria"
+  },
+  {
+    "slug": "vital-spirit",
+    "en": "Vital Spirit",
+    "es": "Espíritu Vital"
+  },
+  {
+    "slug": "volt-absorb",
+    "en": "Volt Absorb",
+    "es": "Absorbe Electricidad"
+  },
+  {
+    "slug": "wandering-spirit",
+    "en": "Wandering Spirit",
+    "es": "Alma Errante"
+  },
+  {
+    "slug": "warm-blanket",
+    "en": "Warm Blanket",
+    "es": "Warm Blanket"
+  },
+  {
+    "slug": "water-absorb",
+    "en": "Water Absorb",
+    "es": "Absorbe Agua"
+  },
+  {
+    "slug": "water-bubble",
+    "en": "Water Bubble",
+    "es": "Pompa"
+  },
+  {
+    "slug": "water-compaction",
+    "en": "Water Compaction",
+    "es": "Hidrorrefuerzo"
+  },
+  {
+    "slug": "water-veil",
+    "en": "Water Veil",
+    "es": "Velo Agua"
+  },
+  {
+    "slug": "wave-rider",
+    "en": "Wave Rider",
+    "es": "Wave Rider"
+  },
+  {
+    "slug": "weak-armor",
+    "en": "Weak Armor",
+    "es": "Armadura Frágil"
+  },
+  {
+    "slug": "well-baked-body",
+    "en": "Well-Baked Body",
+    "es": "Cuerpo Horneado"
+  },
+  {
+    "slug": "white-smoke",
+    "en": "White Smoke",
+    "es": "Humo Blanco"
+  },
+  {
+    "slug": "wimp-out",
+    "en": "Wimp Out",
+    "es": "Huida"
+  },
+  {
+    "slug": "wind-power",
+    "en": "Wind Power",
+    "es": "Energía Eólica"
+  },
+  {
+    "slug": "wind-rider",
+    "en": "Wind Rider",
+    "es": "Surcavientos"
+  },
+  {
+    "slug": "wonder-guard",
+    "en": "Wonder Guard",
+    "es": "Superguarda"
+  },
+  {
+    "slug": "wonder-skin",
+    "en": "Wonder Skin",
+    "es": "Piel Milagro"
+  },
+  {
+    "slug": "zen-mode",
+    "en": "Zen Mode",
+    "es": "Modo Daruma"
+  },
+  {
+    "slug": "zero-to-hero",
+    "en": "Zero to Hero",
+    "es": "Cambio Heroico"
+  }
+]
