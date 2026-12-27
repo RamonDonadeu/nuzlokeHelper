@@ -1,3 +1,4 @@
+import { RoleNatureBadges } from '@/features/team/components/RoleNatureBadges'
 import { useEffect, useMemo, useState } from 'react'
 import type { EvolutionStage, PokemonAbility, PokemonStats } from '@/types/pokemon'
 import { STAT_KEYS, STAT_LABELS } from '@/types/pokemon'
@@ -372,6 +373,7 @@ export function PokemonEditor({
             <p className="muted">
               {listLabel} · {t('team.level', { level: slot.level })}
             </p>
+            <RoleNatureBadges baseStats={baseStats} nature={nature} />
             <div className="type-row">
               {slotTypes.map((type) => (
                 <span key={type} className={`type-badge type-${type}`}>

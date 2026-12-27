@@ -1,3 +1,4 @@
+import { RoleNatureBadges } from '@/features/team/components/RoleNatureBadges'
 import { useEffect, useMemo, useState } from 'react'
 import { BattlePrepMoveLabel } from '@/features/battle/components/BattlePrepMoveLabel'
 import { BattlePrepRosterDetails } from '@/features/battle/components/BattlePrepRosterDetails'
@@ -389,6 +390,7 @@ export function BattlePrepPanel({
                           <img src={row.member.sprite} alt="" loading="lazy" className="battle-prep-row-sprite" />
                           <div className="battle-prep-row-title">
                             <strong>{name}</strong>
+                            <RoleNatureBadges baseStats={row.member.baseStats} nature={row.member.nature} />
                             {pcSlotIds.has(row.member.slotId) ? (
                               <span className="tag battle-prep-roster-tag">{t('battle.prepStatsPC')}</span>
                             ) : null}

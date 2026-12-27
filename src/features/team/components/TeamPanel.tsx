@@ -1,3 +1,4 @@
+import { RoleNatureBadges } from '@/features/team/components/RoleNatureBadges'
 import { useEffect, useState } from 'react'
 import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
 import type { PokemonSlot } from '@/types/profile'
@@ -163,6 +164,7 @@ export function TeamPanel({
                         </span>
                       ))}
                     </span>
+                    <RoleNatureBadges baseStats={member.baseStats} nature={member.nature} />
                   </div>
                 </div>
                 <div className="slot-actions" onClick={(e) => e.stopPropagation()}>
