@@ -358,3 +358,24 @@ export function defenseTierClass(value: number | null): string {
 export function defenseThreatMultClass(value: number): string {
   return `coverage-threat-mult coverage-defense-${multiplierTier(value)}`
 }
+
+export interface StabCoverage {
+  superEffective: PokemonType[]
+  notVeryEffective: PokemonType[]
+  noEffect: PokemonType[]
+}
+
+/** Groups each single defending type by the best multiplier any of the attacker's own types (STAB) gets on it. */
+export function getStabCoverage(attackerTypes: readonly unknown[]): StabCoverage {
+  const stabTypes = normalizePokemonTypes(attackerTypes)
+  const coverage: StabCoverage = { superEffective: [], notVeryEffective: [], noEffect: [] }
+  if (stabTypes.length === 0) return coverage
+
+  for (const defenderType of ALL_TYPES) {
+    const best = Math.max(...stabTypes.map((attackType) => TYPE_CHART[attackType]?.[defenderType] ?? 1))
+    if (best >= 2) coverage.superEffective.push(defenderType)
+    else if (best === 0) coverage.noEffect.push(defenderType)
+    else if (best < 1) coverage.notVeryEffective.push(defenderType)
+  }
+  return coverage
+}
