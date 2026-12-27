@@ -1,5 +1,6 @@
 import { formatPokemonName } from '@/types/pokemon'
 import type { Locale } from '@/i18n'
+import bundledAbilityNames from '@/data/abilityNames.json'
 
 const POKEAPI_BASE = 'https://pokeapi.co/api/v2'
 const CACHE_VERSION = 2
@@ -34,13 +35,11 @@ interface PokeApiNamedResource {
 
 let speciesIndex: NameIndex | null = null
 let moveIndex: NameIndex | null = null
-let abilityIndex: NameIndex | null = null
 let itemIndex: NameIndex | null = null
 let pokemonSpeciesMap: Map<string, string> | null = null
 
 let speciesLoadPromise: Promise<void> | null = null
 let moveLoadPromise: Promise<void> | null = null
-let abilityLoadPromise: Promise<void> | null = null
 let itemLoadPromise: Promise<void> | null = null
 let pokemonMapLoadPromise: Promise<void> | null = null
 let storageHydrated = false
@@ -59,7 +58,6 @@ export function hydrateIndexesFromStorage(): void {
 
   if (cache.species.length) speciesIndex = buildIndex(cache.species)
   if (cache.moves.length) moveIndex = buildIndex(cache.moves)
-  if (cache.abilities.length) abilityIndex = buildIndex(cache.abilities)
   if (cache.items.length) itemIndex = buildIndex(cache.items)
   if (cache.pokemonSpeciesMap && Object.keys(cache.pokemonSpeciesMap).length > 0) {
     pokemonSpeciesMap = new Map(Object.entries(cache.pokemonSpeciesMap))
@@ -99,6 +97,10 @@ function buildIndex(entries: LocalizedEntry[]): NameIndex {
 
   return { bySlug, aliasToSlug }
 }
+
+// Bundled because PokeAPI only exposes Spanish names per ability resource (one request each).
+// Regenerate with `node scripts/generate-ability-names.mjs`.
+const abilityIndex: NameIndex = buildIndex(bundledAbilityNames as LocalizedEntry[])
 
 function readCache(): CachedPayload | null {
   try {
@@ -267,34 +269,7 @@ export async function ensureMoveIndex(): Promise<void> {
   return moveLoadPromise
 }
 
-export async function ensureAbilityIndex(): Promise<void> {
-  if (abilityIndex) return
-  if (abilityLoadPromise) return abilityLoadPromise
-
-  abilityLoadPromise = (async () => {
-    const cache = readCache()
-    if (cache?.abilities.length) {
-      abilityIndex = buildIndex(cache.abilities)
-      return
-    }
-
-    const names = await fetchAllResourceNames('ability')
-    const entries = names.map(localizedFromSlug)
-    abilityIndex = buildIndex(entries)
-
-    const existing = readCache()
-    writeCache({
-      version: CACHE_VERSION,
-      species: existing?.species ?? [],
-      moves: existing?.moves ?? [],
-      abilities: entries,
-      items: existing?.items ?? [],
-      pokemonSpeciesMap: existing?.pokemonSpeciesMap ?? {},
-    })
-  })()
-
-  return abilityLoadPromise
-}
+export async function ensureAbilityIndex(): Promise<void> {}
 
 export async function ensurePokemonSpeciesMap(pokemonSlugs: string[]): Promise<void> {
   if (pokemonSpeciesMap && pokemonSpeciesMap.size >= pokemonSlugs.length) return
@@ -382,7 +357,7 @@ export function getLocalizedPokemonName(
 }
 
 export function getLocalizedAbilityName(slug: string, locale: Locale, fallback?: string): string {
-  const entry = abilityIndex?.bySlug.get(slug)
+  const entry = abilityIndex.bySlug.get(slug)
   return getDisplayName(entry, locale, fallback ?? formatPokemonName(slug))
 }
 
@@ -416,7 +391,7 @@ export function resolveSpeciesSlug(input: string): string | null {
 export function canonicalAbilityName(input: string): string {
   const text = typeof input === 'string' ? input : input == null ? '' : String(input)
   const slug = resolveAbilitySlug(text)
-  if (slug && abilityIndex) {
+  if (slug) {
     return abilityIndex.bySlug.get(slug)?.en ?? formatPokemonName(slug)
   }
   return text.trim()
@@ -571,7 +546,7 @@ export async function searchAbilities(
   limit = 10,
 ): Promise<AbilitySearchResult[]> {
   await ensureAbilityIndex()
-  if (!abilityIndex) return []
+
 
   const normalized = query.trim()
   if (normalized.length < 2) return []
@@ -588,8 +563,8 @@ export async function searchAbilities(
 
   return matches
     .sort((a, b) => {
-      const entryA = abilityIndex!.bySlug.get(a.slug)!
-      const entryB = abilityIndex!.bySlug.get(b.slug)!
+      const entryA = abilityIndex.bySlug.get(a.slug)!
+      const entryB = abilityIndex.bySlug.get(b.slug)!
       const scoreDiff = localizedEntryScore(entryA, normalized) - localizedEntryScore(entryB, normalized)
       return scoreDiff !== 0 ? scoreDiff : a.displayName.localeCompare(b.displayName)
     })
