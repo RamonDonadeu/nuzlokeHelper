@@ -6210,12 +6210,12 @@ tr.threatened-row td:first-child {
   border-color: #64748b;
 }
 
-.editor-title .role-badges {
+.editor-role-badges .role-badges {
   gap: 0.4rem;
-  margin: 0.4rem 0;
+  margin: 0.6rem 0 0.2rem;
 }
 
-.editor-title .role-badge {
+.editor-role-badges .role-badge {
   font-size: 0.82rem;
   padding: 0.15rem 0.6rem;
 }
