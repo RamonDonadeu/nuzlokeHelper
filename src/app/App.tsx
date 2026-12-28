@@ -8,6 +8,8 @@ import { MoveSearchPanel } from '@/features/search/components/MoveSearchPanel'
 import { PCView } from '@/features/pc/components/PCView'
 import { PokemonCard } from '@/features/search/components/PokemonCard'
 import { PokemonEditor } from '@/features/team/components/PokemonEditor'
+import { GameDataGate } from '@/app/components/GameDataGate'
+import { useGameDataSync } from '@/features/profiles/hooks/useGameDataSync'
 import { IconNavRail } from '@/app/components/IconNavRail'
 import { LanguageSelector } from '@/shared/components/LanguageSelector'
 import { ProfileSettingsModal } from '@/features/profiles/components/ProfileSettingsModal'
@@ -49,12 +51,20 @@ const SEARCH_CATEGORY_ORDER: SearchResultFilter[] = ['pokemon', 'moves', 'abilit
 
 export default function App() {
   const profiles = useProfiles()
+  const [profileOpen, setProfileOpen] = useState(false)
+  const { config } = profiles.activeProfile.settings
 
   return (
     <I18nProvider locale={profiles.locale} setLocale={profiles.setLocale}>
-      <ActiveGameProvider config={profiles.activeProfile.settings.config}>
+      <ActiveGameProvider config={config}>
         <ToastProvider>
-          <AppContent {...profiles} />
+          <GameDataGate config={config}>
+            <AppContent
+              {...profiles}
+              profileOpen={profileOpen}
+              setProfileOpen={setProfileOpen}
+            />
+          </GameDataGate>
         </ToastProvider>
       </ActiveGameProvider>
     </I18nProvider>
@@ -100,7 +110,14 @@ function AppContent({
   hasMember,
   setOpponentTeam,
   importProfileRoster,
-}: ReturnType<typeof useProfiles>) {
+  updateProfileById,
+  profileOpen,
+  setProfileOpen,
+}: ReturnType<typeof useProfiles> & {
+  profileOpen: boolean
+  setProfileOpen: (open: boolean) => void
+}) {
+  useGameDataSync(activeProfile, updateProfileById)
   const { t, locale } = useI18n()
   const { showToast, showErrorToast } = useToast()
   const location = useLocation()
@@ -112,7 +129,6 @@ function AppContent({
   const [searchOverrideAbility, setSearchOverrideAbility] = useState<string | null>(null)
   const [searchOverrideItem, setSearchOverrideItem] = useState<string | null>(null)
   const [confirmSendAllToPC, setConfirmSendAllToPC] = useState(false)
-  const [profileOpen, setProfileOpen] = useState(false)
   const searchSectionRef = useRef<HTMLElement>(null)
   const isSearchRoute = location.pathname === '/search'
   const showTeamInfoOnSearch = isSearchRoute && query.trim().length < 2

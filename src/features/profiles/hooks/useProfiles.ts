@@ -229,6 +229,16 @@ export function useProfiles() {
     )
   }, [])
 
+  const updateProfileById = useCallback(
+    (profileId: string, update: (profile: RunProfile) => RunProfile) => {
+      setState((s) => ({
+        ...s,
+        profiles: s.profiles.map((p) => (p.id === profileId ? update(p) : p)),
+      }))
+    },
+    [],
+  )
+
   const renameProfile = useCallback((name: string) => {
     setState((s) => updateActiveProfile(s, (p) => ({ ...p, name })))
   }, [])
@@ -601,6 +611,7 @@ export function useProfiles() {
     setLevelCap,
     updateProfileConfig,
     renameProfile,
+    updateProfileById,
     team: activeProfile.team,
     box: activeProfile.box,
     deathBox: activeProfile.deathBox,

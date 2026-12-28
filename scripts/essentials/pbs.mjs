@@ -114,7 +114,9 @@ function readEvolutions(value, slugOf) {
 export function readGameSpecies(gameFolder, slugs) {
   const abilities = readNames(gameFolder, 'abilities.txt', slugs.ability)
   const items = readNames(gameFolder, 'items.txt', slugs.item)
-  const moves = readMoves(gameFolder, slugs)
+  const allMoves = readMoves(gameFolder, slugs)
+  // A game may define the same move twice; Essentials keeps the last one.
+  const moves = [...new Map(allMoves.map((move) => [move.data.slug, move])).values()]
   const moveIndex = new Map(moves.map((move, index) => [move.internalName, index]))
   const machines = readMachines(gameFolder, moveIndex)
   const sections = [...readSections(gameFolder, 'pokemon.txt')]
@@ -152,7 +154,7 @@ export function readGameSpecies(gameFolder, slugs) {
     speciesByNumber: new Map(sections.map(([id], index) => [Number(id), species[index]])),
     speciesByInternalName: new Map(sections.map(([, section], index) => [section.InternalName, species[index]])),
     moves: moves.map((move) => move.data),
-    moveById: new Map(moves.map((move) => [move.id, move.data])),
+    moveById: new Map(allMoves.map((move) => [move.id, move.data])),
     itemById: items.byId,
   }
 }

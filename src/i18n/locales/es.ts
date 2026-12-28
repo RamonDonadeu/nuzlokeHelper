@@ -54,6 +54,11 @@ export const es: TranslationKey = {
     canEvolve: 'Puede evolucionar',
     evolve: 'Evolucionar',
   },
+  game: {
+    loading: 'Cargando los datos del juego…',
+    loadError: 'No se han podido cargar los datos del juego. Tu partida está a salvo.',
+    reload: 'Recargar',
+  },
   profile: {
     switch: 'Perfil',
     openSettings: 'Perfil y ajustes',

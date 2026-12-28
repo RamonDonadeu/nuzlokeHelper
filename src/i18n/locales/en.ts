@@ -7,6 +7,7 @@ export type TranslationKey = {
   team: Record<string, string>
   box: Record<string, string>
   profile: Record<string, string>
+  game: Record<string, string>
   search: Record<string, string>
   compare: Record<string, string>
   matchup: Record<string, string>
@@ -75,6 +76,11 @@ export const en: TranslationKey = {
     setAllToLevelCap: 'Set all to level cap',
     canEvolve: 'Can evolve',
     evolve: 'Evolve',
+  },
+  game: {
+    loading: 'Loading game data…',
+    loadError: "The game's data could not be loaded. Your run is safe.",
+    reload: 'Reload',
   },
   profile: {
     switch: 'Profile',
