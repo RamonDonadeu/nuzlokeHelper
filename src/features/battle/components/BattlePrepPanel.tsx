@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { BattlePrepMoveLabel } from '@/features/battle/components/BattlePrepMoveLabel'
 import { BattlePrepRosterDetails } from '@/features/battle/components/BattlePrepRosterDetails'
 import { BattlePrepStatsTable } from '@/features/battle/components/BattlePrepStatsTable'
-import { useProfiles } from '@/features/profiles/hooks/useProfiles'
+import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import { useAbilityDescriptions } from '@/features/team/hooks/useAbilityDescriptions'
 import { useMovesDetails } from '@/features/search/hooks/useMovesDetails'
 import { useI18n } from '@/i18n'
@@ -85,7 +85,7 @@ export function BattlePrepPanel({
   defaultTab,
 }: BattlePrepPanelProps) {
   const { t, locale } = useI18n()
-  const { versionGroup } = useProfiles()
+  const { versionGroup } = useActiveGame()
   const initialTab = defaultTab ?? (mode === 'stats-only' ? 'stats' : 'team')
   const [activeTab, setActiveTab] = useState<BattlePrepTab>(initialTab)
   const [teamDetailsView, setTeamDetailsView] = useState<TeamDetailsView>('ally')
