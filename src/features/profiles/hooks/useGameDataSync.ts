@@ -5,6 +5,10 @@ import { fetchPokemon } from '@/lib/pokeapi'
 import type { PokemonSummary } from '@/types/pokemon'
 import type { RunProfile } from '@/types/profile'
 
+function isNotFound(error: unknown): boolean {
+  return error instanceof Error && error.message.includes('(404)')
+}
+
 /** Keeps the saved types and stats of a run in line with its game. Must render inside GameDataGate. */
 export function useGameDataSync(
   profile: RunProfile,
@@ -21,15 +25,21 @@ export function useGameDataSync(
     )
     if (names.size === 0) return
 
+    // The game may change and change back while these load, mixing both games in one result.
+    let cancelled = false
+
     void Promise.all(
       [...names].map(async (name) => {
-        const pokemon = await fetchPokemon(name).catch(() => null)
-        // A species the game does not have is not asked for again until the app restarts.
-        if (!pokemon) attempted.current.add(`${profile.id}:${name}`)
-        return [name, pokemon] as const
+        try {
+          return [name, await fetchPokemon(name)] as const
+        } catch (error) {
+          // Asking again only helps when the failure was not a species that does not exist.
+          if (isNotFound(error)) attempted.current.add(`${profile.id}:${name}`)
+          return [name, null] as const
+        }
       }),
     ).then((results) => {
-      if (getActiveGameSpeciesId() !== gameId) return
+      if (cancelled) return
       const found = new Map(
         results.filter((entry): entry is [string, PokemonSummary] => entry[1] !== null),
       )
@@ -37,5 +47,8 @@ export function useGameDataSync(
         updateProfile(profile.id, (current) => applyGameData(current, gameId, found))
       }
     })
+    return () => {
+      cancelled = true
+    }
   }, [profile, updateProfile])
 }
