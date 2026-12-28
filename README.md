@@ -19,6 +19,10 @@ All data stays in your browser (`localStorage`). Pokémon data is fetched live f
 - **Catches per area** — catch a wild Pokémon from its area, mark lost encounters, and set where any Pokémon was caught in its editor
 - **Fight** — loads a trainer's team as the enemy team in Battle
 
+### Moves
+
+- **Full learnset** — level-up moves (known, relearnable or still to come) and every TM and tutor move for the run's game, in the Moves tab and in search
+
 ### Team & boxes
 
 - **Team builder** — 6 slots with per-Pokémon **+1 level** button

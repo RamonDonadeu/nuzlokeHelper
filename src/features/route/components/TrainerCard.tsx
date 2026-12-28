@@ -2,9 +2,9 @@ import { useI18n } from '@/i18n'
 import {
   routeAbilityName,
   routeItemName,
-  routeMoveName,
   routePokemonName,
 } from '@/features/route/lib/routeNames'
+import { moveLabel } from '@/lib/moveLabel'
 import type { GameTrainer, TrainerPokemon, TrainerVariant } from '@/types/gameRoutes'
 import type { PokemonSummary } from '@/types/pokemon'
 
@@ -38,7 +38,7 @@ function TeamMember({ member, summary }: { member: TrainerPokemon; summary?: Pok
           {member.item && ` · ${routeItemName(member.item, locale)}`}
         </p>
         <ul className="route-moves">
-          {member.moves?.map((slug) => <li key={slug}>{routeMoveName(slug, locale)}</li>)}
+          {member.moves?.map((slug) => <li key={slug}>{moveLabel(slug, locale)}</li>)}
         </ul>
       </div>
     </li>
