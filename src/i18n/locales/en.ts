@@ -156,6 +156,8 @@ export const en: TranslationKey = {
     gameKindFangame: 'Fangames',
     gameNoMatches: 'No game found. You can set it up by hand.',
     customGame: 'Custom game',
+    officialDataNote:
+      'This game may change Pokémon or add its own. The app still shows the official data for it.',
     customGameHint: 'Set it by hand',
     customFairy: 'Fairy type (gen 6+ type chart)',
     customSplit: 'Physical/special set by each move',

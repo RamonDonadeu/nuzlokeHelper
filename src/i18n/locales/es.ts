@@ -132,6 +132,8 @@ export const es: TranslationKey = {
     gameKindFangame: 'Fangames',
     gameNoMatches: 'No se ha encontrado el juego. Puedes configurarlo a mano.',
     customGame: 'Juego personalizado',
+    officialDataNote:
+      'Este juego puede cambiar Pokémon o añadir los suyos. De momento la app muestra los datos oficiales.',
     customGameHint: 'Ajústalo a mano',
     customFairy: 'Tipo Hada (tabla de tipos de gen 6+)',
     customSplit: 'Físico/especial según el movimiento',

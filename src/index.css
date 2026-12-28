@@ -4494,6 +4494,10 @@ button.evolution-card {
   content: ' ✓';
 }
 
+.game-note {
+  font-size: 0.85rem;
+}
+
 .game-mechanics {
   display: flex;
   flex-wrap: wrap;
