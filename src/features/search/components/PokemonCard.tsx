@@ -4,6 +4,7 @@ import { useI18n } from '@/i18n'
 import { EvolutionLine } from '@/features/team/components/EvolutionLine'
 import { PokemonStatGrid } from '@/features/team/components/PokemonStatGrid'
 import { StabCoverage } from '@/features/search/components/StabCoverage'
+import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import { useAbilityDescriptions } from '@/features/team/hooks/useAbilityDescriptions'
 import {
   getLocalizedAbilityName,
@@ -42,6 +43,7 @@ export function PokemonCard({
   onEvolutionSelect,
 }: PokemonCardProps) {
   const { t, locale } = useI18n()
+  const { mechanics } = useActiveGame()
   const abilitySlugs = useMemo(() => pokemon.abilities.map((ability) => ability.slug), [pokemon.abilities])
   const { descriptions: abilityDescriptions, loading: loadingAbilityDescriptions } =
     useAbilityDescriptions(abilitySlugs, locale, profileVersionGroup)
@@ -102,7 +104,7 @@ export function PokemonCard({
 
       <StabCoverage types={pokemon.types} />
 
-      <div className="ability-list">
+      <div className="ability-list" hidden={!mechanics.hasAbilities}>
         <h4>{t('pokemon.abilities')}</h4>
         <ul>
           {pokemon.abilities.map((ability) => {

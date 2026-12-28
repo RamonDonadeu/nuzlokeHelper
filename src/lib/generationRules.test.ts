@@ -4,6 +4,9 @@ import { getProfileGenerationRules } from '@/lib/gameMechanics'
 import {
   applyGenerationToMove,
   applyGenerationToPokemon,
+  filterPokemonInGame,
+  isAbilityInGame,
+  isMoveInGame,
   setActiveGenerationRules,
   type MoveValues,
 } from '@/lib/generationRules'
@@ -114,5 +117,37 @@ describe('moves per generation', () => {
       mechanics: { hasPhysicalSpecialSplit: true },
     })
     expect(applyGenerationToMove('crunch', move('dark', 'physical')).damageClass).toBe('physical')
+  })
+})
+
+describe('what exists in the game', () => {
+  const entry = (id: number) => ({ url: `https://pokeapi.co/api/v2/pokemon/${id}/` })
+  const all = [entry(1), entry(386), entry(445), entry(10034)]
+
+  it('offers the Pokémon up to the latest generation of the game', () => {
+    playGame('emerald')
+    expect(filterPokemonInGame(all)).toEqual([entry(1), entry(386)])
+    play({ kind: 'custom', baseGeneration: 3, pokemonGenerationScope: 9 })
+    expect(filterPokemonInGame(all)).toEqual(all)
+  })
+
+  it('offers its moves and abilities', () => {
+    playGame('emerald')
+    expect([isMoveInGame('crunch'), isMoveInGame('moonblast')]).toEqual([true, false])
+    expect([isAbilityInGame('levitate'), isAbilityInGame('mold-breaker')]).toEqual([true, false])
+    playGame('crystal')
+    expect(isAbilityInGame('levitate')).toBe(false)
+  })
+
+  it('hides hidden abilities before gen 5, but never empties a game without abilities', () => {
+    const abilities = [
+      { slug: 'overgrow', isHidden: false },
+      { slug: 'chlorophyll', isHidden: true },
+    ]
+    const bulbasaur = { ...pokemon(1, ['grass']), abilities }
+    playGame('emerald')
+    expect(applyGenerationToPokemon(bulbasaur).abilities).toEqual([abilities[0]])
+    playGame('red-blue')
+    expect(applyGenerationToPokemon(bulbasaur).abilities).toEqual(abilities)
   })
 })

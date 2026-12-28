@@ -14,7 +14,7 @@ import {
   pokemonMatchesQuery,
 } from '@/lib/localizedNames'
 import { findGameEvolutionLine, findGamePokemon, listGamePokemon } from '@/lib/gameSpecies'
-import { applyGenerationToPokemon } from '@/lib/generationRules'
+import { applyGenerationToPokemon, filterPokemonInGame } from '@/lib/generationRules'
 import { normalizePokemonTypes } from '@/lib/pokemonTypes'
 
 const POKEAPI_BASE = 'https://pokeapi.co/api/v2'
@@ -313,14 +313,14 @@ export async function resolveTeamSpeciesTypes(
 export async function fetchPokemonList(): Promise<NamedPokemonListItem[]> {
   const gamePokemon = listGamePokemon()
   if (gamePokemon) return gamePokemon
-  if (pokemonListCache) return pokemonListCache
+  if (pokemonListCache) return filterPokemonInGame(pokemonListCache)
 
   const firstPage = await fetchJson<{ results: NamedPokemonListItem[]; next: string | null }>(
     `${POKEAPI_BASE}/pokemon?limit=2000`,
   )
 
   pokemonListCache = firstPage.results
-  return pokemonListCache
+  return filterPokemonInGame(pokemonListCache)
 }
 
 export function pokemonMatchScore(name: string, query: string): number {

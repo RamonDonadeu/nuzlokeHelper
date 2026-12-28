@@ -1,6 +1,6 @@
 import bundledHistory from '@/data/generationHistory.json'
 import type { GameMechanics } from '@/types/game'
-import type { PokemonStats, PokemonSummary, PokemonType } from '@/types/pokemon'
+import type { PokemonAbility, PokemonStats, PokemonSummary, PokemonType } from '@/types/pokemon'
 
 type Past<T> = Array<[lastGeneration: number, values: T]>
 
@@ -28,6 +28,7 @@ export interface GenerationRules {
 
 const LATEST_GENERATION = 9
 const FAIRY_GENERATION = 6
+const HIDDEN_ABILITIES_GENERATION = 5
 const FIRST_FORM_ID = 10000
 const LAST_SPECIES_ID = [151, 251, 386, 493, 649, 721, 809, 905, 1025]
 const PHYSICAL_TYPES = new Set<PokemonType>([
@@ -87,6 +88,7 @@ export function applyGenerationToPokemon(pokemon: PokemonSummary): PokemonSummar
     ...pokemon,
     types: types ?? pokemon.types,
     stats: { ...pokemon.stats, ...valuesIn(past.stats, active.generation) },
+    abilities: pokemon.abilities.filter(isPokemonAbilityInGame),
   }
 }
 
@@ -126,6 +128,13 @@ export function isMoveInGame(slug: string): boolean {
 export function isAbilityInGame(slug: string): boolean {
   if (active && !active.mechanics.hasAbilities) return false
   return isWithin(history.abilityGenerations[slug])
+}
+
+/** Games without abilities keep the list, or the editors would erase the saved ability. */
+function isPokemonAbilityInGame({ slug, isHidden }: PokemonAbility): boolean {
+  if (!active || !active.mechanics.hasAbilities) return true
+  const hasHiddenAbilities = active.contentGeneration >= HIDDEN_ABILITIES_GENERATION
+  return isAbilityInGame(slug) && (hasHiddenAbilities || !isHidden)
 }
 
 /** Keeps the species of the game; forms such as Megas only show in games with every generation. */

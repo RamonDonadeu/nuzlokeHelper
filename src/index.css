@@ -4388,6 +4388,12 @@ button.evolution-card {
   color: var(--text);
 }
 
+.control-group[hidden],
+.ability-list[hidden],
+.editor-section[hidden] {
+  display: none;
+}
+
 .control-group {
   display: grid;
   gap: 0.25rem;
