@@ -13,7 +13,6 @@ import {
   resolveItemSlug,
 } from '@/lib/localizedNames'
 import { defaultNature } from '@/lib/stats'
-import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import { useI18n } from '@/i18n'
 import { formatPokemonName, type PokemonAbility } from '@/types/pokemon'
 import { clampPokemonLevel, MAX_LEVEL_CAP, MIN_POKEMON_LEVEL } from '@/types/profile'
@@ -37,7 +36,6 @@ export function EnemyPokemonEditor({
   onSubmit,
 }: EnemyPokemonEditorProps) {
   const { t, locale } = useI18n()
-  const { mechanics } = useActiveGame()
   const maxLevel = Math.min(MAX_LEVEL_CAP, levelCap)
   const defaultLevel = existingSlot?.level ?? levelCap
   const [species, setSpecies] = useState(existingSlot?.name ?? '')
@@ -380,7 +378,7 @@ export function EnemyPokemonEditor({
               </button>
             </div>
           </label>
-          <label className="control-group" hidden={!mechanics.hasAbilities}>
+          <label className="control-group">
             <span className="control-label">{t('battle.editorAbility')}</span>
             <select
               className="battle-editor-input"
@@ -412,7 +410,7 @@ export function EnemyPokemonEditor({
               )}
             </select>
           </label>
-          <label className="control-group" hidden={!mechanics.hasHeldItems}>
+          <label className="control-group">
             <span className="control-label">{t('battle.editorItem')}</span>
             <div className="move-input-wrap battle-editor-input-wrap" ref={itemWrapRef}>
               <input

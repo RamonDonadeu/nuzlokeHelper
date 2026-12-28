@@ -13,7 +13,16 @@ export interface MoveValues {
 }
 
 interface GenerationHistory {
-  pokemon: Record<string, { types?: Past<PokemonType[]>; stats?: Past<Partial<PokemonStats>> }>
+  pokemon: Record<
+    string,
+    {
+      types?: Past<PokemonType[]>
+      stats?: Past<Partial<PokemonStats>>
+      /** Today's ability to the one it replaced. */
+      abilities?: Past<Record<string, string>>
+    }
+  >
+  formGenerations: Record<string, number>
   moves: Record<string, Past<Partial<Omit<MoveValues, 'damageClass'>>>>
   moveGenerations: Record<string, number>
   abilityGenerations: Record<string, number>
@@ -82,13 +91,16 @@ function valuesIn<T extends object>(past: Past<T> | undefined, generation: numbe
 export function applyGenerationToPokemon(pokemon: PokemonSummary): PokemonSummary {
   if (!active) return pokemon
   const past = history.pokemon[pokemon.id] ?? {}
+  const replaced: Record<string, string | undefined> = valuesIn(past.abilities, active.generation)
   const limit = typeGeneration(active)
   const types = past.types?.find(([lastGeneration]) => lastGeneration >= limit)?.[1]
   return {
     ...pokemon,
     types: types ?? pokemon.types,
     stats: { ...pokemon.stats, ...valuesIn(past.stats, active.generation) },
-    abilities: pokemon.abilities.filter(isPokemonAbilityInGame),
+    abilities: pokemon.abilities
+      .map((ability) => ({ ...ability, slug: replaced[ability.slug] ?? ability.slug }))
+      .filter(isPokemonAbilityInGame),
   }
 }
 
@@ -137,12 +149,13 @@ function isPokemonAbilityInGame({ slug, isHidden }: PokemonAbility): boolean {
   return isAbilityInGame(slug) && (hasHiddenAbilities || !isHidden)
 }
 
-/** Keeps the species of the game; forms such as Megas only show in games with every generation. */
+export function isPokemonInGame(id: number): boolean {
+  if (id >= FIRST_FORM_ID) return isWithin(history.formGenerations[id])
+  return !active || id <= (LAST_SPECIES_ID[active.contentGeneration - 1] ?? Infinity)
+}
+
 export function filterPokemonInGame<T extends { url: string }>(entries: T[]): T[] {
-  if (!active || active.contentGeneration >= LATEST_GENERATION) return entries
-  const lastId = LAST_SPECIES_ID[active.contentGeneration - 1]
-  return entries.filter((entry) => {
-    const id = Number(entry.url.split('/').filter(Boolean).at(-1))
-    return id <= lastId && id < FIRST_FORM_ID
-  })
+  return entries.filter((entry) =>
+    isPokemonInGame(Number(entry.url.split('/').filter(Boolean).at(-1))),
+  )
 }

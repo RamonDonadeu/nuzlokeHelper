@@ -467,7 +467,7 @@ export function PokemonEditor({
         {loadingAbilities ? (
           <p className="muted">{t('editor.loadingAbilities')}</p>
         ) : speciesAbilities.length > 0 ? (
-          <div className="ability-list">
+          <div className="ability-list" hidden={!mechanics.hasAbilities}>
             <h4>{t('pokemon.abilities')}</h4>
             <ul>
               {speciesAbilities.map((speciesAbility) => {

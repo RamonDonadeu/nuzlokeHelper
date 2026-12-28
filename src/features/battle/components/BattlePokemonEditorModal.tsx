@@ -217,6 +217,7 @@ export function BattlePokemonEditorModal({
           const currentCanonical = canonicalAbilityName(prev)
           const matched = slugs.find((slug) => canonicalAbilityName(slug) === currentCanonical)
           if (matched) return canonicalAbilityName(matched)
+          if (prev && speciesSlug === existingSlot?.name) return prev
           if (slugs.length > 0) return canonicalAbilityName(slugs[0])
           return ''
         })
@@ -291,6 +292,10 @@ export function BattlePokemonEditorModal({
   }, [allowSpeciesEdit, open, existingSlot])
 
   if (!open) return null
+
+  const isListed = abilitySlugs.some((slug) => canonicalAbilityName(slug) === ability)
+  // An ability saved under another game stays, even when this one would not offer it.
+  const abilityOptions = ability && !isListed ? [ability, ...abilitySlugs] : abilitySlugs
 
   const setMove = (index: number, value: string) => {
     setMoves((prev) => prev.map((move, i) => (i === index ? value : move)))
@@ -594,7 +599,7 @@ export function BattlePokemonEditorModal({
                       : t('battle.editorAbilitySelectSpecies')}
                 </option>
               ) : (
-                abilitySlugs.map((slug) => {
+                abilityOptions.map((slug) => {
                   const speciesAbility = speciesAbilities.find((entry) => entry.slug === slug)
                   const label = getLocalizedAbilityName(slug, locale)
                   const hiddenSuffix = speciesAbility?.isHidden ? ` (${t('pokemon.hidden')})` : ''

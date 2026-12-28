@@ -105,6 +105,7 @@ describe('moves per generation', () => {
     expect(applyGenerationToMove('bite', move('dark', 'physical', 60)).type).toBe('dark')
     expect(applyGenerationToMove('surf', move('water', 'special', 90)).power).toBe(95)
     expect(applyGenerationToMove('charm', move('fairy', 'status')).type).toBe('normal')
+    expect(applyGenerationToMove('hypnosis', move('psychic', 'status')).accuracy).toBe(60)
     playGame('x-y')
     expect(applyGenerationToMove('surf', move('water', 'special', 90)).power).toBe(90)
   })
@@ -122,11 +123,15 @@ describe('moves per generation', () => {
 
 describe('what exists in the game', () => {
   const entry = (id: number) => ({ url: `https://pokeapi.co/api/v2/pokemon/${id}/` })
-  const all = [entry(1), entry(386), entry(445), entry(10034)]
+  const all = [entry(1), entry(386), entry(445), entry(10034), entry(10103)]
 
   it('offers the Pokémon up to the latest generation of the game', () => {
     playGame('emerald')
     expect(filterPokemonInGame(all)).toEqual([entry(1), entry(386)])
+    playGame('x-y')
+    expect(filterPokemonInGame(all)).toEqual(all.slice(0, 4))
+    playGame('sun-moon')
+    expect(filterPokemonInGame(all)).toEqual(all)
     play({ kind: 'custom', baseGeneration: 3, pokemonGenerationScope: 9 })
     expect(filterPokemonInGame(all)).toEqual(all)
   })
@@ -137,6 +142,17 @@ describe('what exists in the game', () => {
     expect([isAbilityInGame('levitate'), isAbilityInGame('mold-breaker')]).toEqual([true, false])
     playGame('crystal')
     expect(isAbilityInGame('levitate')).toBe(false)
+  })
+
+  it('gives back an ability that was replaced later', () => {
+    const gengar = {
+      ...pokemon(94, ['ghost', 'poison']),
+      abilities: [{ slug: 'cursed-body', isHidden: false }],
+    }
+    playGame('emerald')
+    expect(applyGenerationToPokemon(gengar).abilities[0].slug).toBe('levitate')
+    playGame('sun-moon')
+    expect(applyGenerationToPokemon(gengar).abilities[0].slug).toBe('cursed-body')
   })
 
   it('hides hidden abilities before gen 5, but never empties a game without abilities', () => {

@@ -1,6 +1,7 @@
 import type { PokemonStats, PokemonType } from '@/types/pokemon'
 import { formatPokemonName } from '@/types/pokemon'
 import { findGameEvolutionLine, findGamePokemon } from '@/lib/gameSpecies'
+import { isPokemonInGame } from '@/lib/generationRules'
 import { fetchPokemon } from '@/lib/pokeapi'
 
 export interface EvolutionOption {
@@ -77,6 +78,11 @@ function findGameEvolutionOptions(speciesUrl: string): EvolutionOption[] | null 
 export async function fetchEvolutionOptions(speciesUrl: string): Promise<EvolutionOption[]> {
   const gameOptions = findGameEvolutionOptions(speciesUrl)
   if (gameOptions) return gameOptions
+  const options = await fetchOfficialEvolutionOptions(speciesUrl)
+  return options.filter((option) => isPokemonInGame(option.toSpeciesId))
+}
+
+async function fetchOfficialEvolutionOptions(speciesUrl: string): Promise<EvolutionOption[]> {
   if (evolutionCache.has(speciesUrl)) return evolutionCache.get(speciesUrl)!
 
   const species = await fetchJson<PokeApiSpecies>(speciesUrl)
