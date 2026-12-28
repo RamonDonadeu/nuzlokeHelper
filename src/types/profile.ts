@@ -119,6 +119,7 @@ export interface EvolutionChoice {
     baseStats: PokemonStats
     minLevel: number | null
     condition: EvolutionCondition
+    ability?: string
   }>
 }
 

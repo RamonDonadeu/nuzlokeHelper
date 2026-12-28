@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useI18n } from '@/i18n'
 import type { EvolutionCondition } from '@/lib/evolution'
 import { displayItemName, getLocalizedPokemonNameBySlug } from '@/lib/localizedNames'
@@ -14,19 +15,31 @@ export function EvolutionPrompt({ choice, onEvolve, onDismiss }: EvolutionPrompt
   const isManual = choice.source === 'manual'
   const name = choice.pokemonName
 
-  const describe = ({ kind, level, item }: EvolutionCondition): string => {
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onDismiss()
+    }
+    document.addEventListener('keydown', closeOnEscape)
+    return () => document.removeEventListener('keydown', closeOnEscape)
+  }, [onDismiss])
+
+  const describe = ({ kind, level, item, timeOfDay }: EvolutionCondition): string => {
     const itemName = item && displayItemName(item, locale)
     if (kind === 'level') return t('evolution.byLevel', { level: level ?? '' })
     if (kind === 'item' && itemName) return t('evolution.byItem', { item: itemName })
     if (kind === 'trade') {
       return itemName ? t('evolution.byTradeWith', { item: itemName }) : t('evolution.byTrade')
     }
-    return t(kind === 'friendship' ? 'evolution.byFriendship' : 'evolution.byOther')
+    if (kind === 'friendship') {
+      if (timeOfDay === 'day') return t('evolution.byFriendshipDay')
+      return t(timeOfDay === 'night' ? 'evolution.byFriendshipNight' : 'evolution.byFriendship')
+    }
+    return t(kind === 'move' ? 'evolution.byMove' : 'evolution.byOther')
   }
 
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true">
-      <div className="modal card">
+      <div className="modal card evolution-dialog">
         <h3>{t(isManual ? 'evolution.manualTitle' : 'evolution.prompt', { name })}</h3>
         {choice.fromLevel !== choice.toLevel && (
           <p className="muted">

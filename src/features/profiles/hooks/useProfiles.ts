@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { PokemonSummary } from '@/types/pokemon'
+import type { PokemonAbility, PokemonSummary } from '@/types/pokemon'
 import type {
   AppPersistedState,
   CatchPlace,
@@ -20,6 +20,7 @@ import {
 } from '@/types/profile'
 import {
   fetchEvolutionOptions,
+  evolveAbility,
   findEvolutionsAtLevel,
   findEvolutionsAvailableAtLevel,
   findPossibleEvolutions,
@@ -70,6 +71,8 @@ function summaryToSlot(summary: PokemonSummary, level = 5): PokemonSlot {
 
 async function enrichEvolutionOptions(
   matches: EvolutionOption[],
+  slot: PokemonSlot,
+  abilities: PokemonAbility[],
 ): Promise<EvolutionChoice['options']> {
   return Promise.all(
     matches.map(async (m) => {
@@ -83,6 +86,7 @@ async function enrichEvolutionOptions(
         baseStats: form.baseStats,
         minLevel: m.minLevel,
         condition: m.condition,
+        ability: evolveAbility(slot.ability, abilities, form.abilities),
       }
     }),
   )
@@ -414,7 +418,7 @@ export function useProfiles() {
           toLevel: newLevel,
           list,
           source: 'levelUp',
-          options: await enrichEvolutionOptions(matches),
+          options: await enrichEvolutionOptions(matches, slot, pokemon.abilities),
         })
       } catch {
         // ignore fetch errors
@@ -500,7 +504,6 @@ export function useProfiles() {
     (
       slotId: string,
       list: SlotListName,
-      level: number,
       option: EvolutionChoice['options'][number],
     ) => {
       updateSlot(
@@ -512,7 +515,7 @@ export function useProfiles() {
           types: option.types,
           baseStats: option.baseStats,
           sprite: option.sprite,
-          level,
+          ability: option.ability,
         },
         list,
       )
@@ -525,22 +528,15 @@ export function useProfiles() {
       const option = choice.options[optionIndex]
       if (!option) return
 
-      evolveSlotWithOption(choice.slotId, choice.list, choice.toLevel, option)
+      evolveSlotWithOption(choice.slotId, choice.list, option)
       setPendingEvolution(null)
     },
     [evolveSlotWithOption],
   )
 
   const dismissEvolution = useCallback(() => {
-    if (pendingEvolution?.source === 'levelUp') {
-      updateSlot(
-        pendingEvolution.slotId,
-        { level: pendingEvolution.toLevel },
-        pendingEvolution.list,
-      )
-    }
     setPendingEvolution(null)
-  }, [pendingEvolution, updateSlot])
+  }, [])
 
   /** `confirmed` skips the dialog when there is a single evolution by level. */
   const requestEvolution = useCallback(
@@ -557,10 +553,10 @@ export function useProfiles() {
         const matches = find(options, slot.name, slot.level)
         if (matches.length === 0) return
 
-        const enriched = await enrichEvolutionOptions(matches)
+        const enriched = await enrichEvolutionOptions(matches, slot, pokemon.abilities)
 
         if (confirmed && matches.length === 1) {
-          evolveSlotWithOption(slotId, list, slot.level, enriched[0])
+          evolveSlotWithOption(slotId, list, enriched[0])
           return
         }
 

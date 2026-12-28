@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
+  evolveAbility,
   fetchEvolutionOptions,
   findEvolutionsAtLevel,
   findPossibleEvolutions,
@@ -27,7 +28,7 @@ describe('evolutions of a game pack', () => {
     const options = findPossibleEvolutions(await optionsOf('eevee'), 'eevee', 5)
     const conditionOf = (name: string) => options.find((option) => option.toName === name)?.condition
     expect(conditionOf('vaporeon')).toEqual({ kind: 'item', item: 'water-stone' })
-    expect(conditionOf('umbreon')).toEqual({ kind: 'friendship' })
+    expect(conditionOf('umbreon')).toEqual({ kind: 'friendship', timeOfDay: 'night' })
   })
 
   it('waits for the level of the ones that have it', async () => {
@@ -56,6 +57,8 @@ describe('evolutions from PokeAPI', () => {
       min_happiness: null,
       item: null,
       held_item: null,
+      known_move: null,
+      time_of_day: '',
       trigger: { name: 'trade' },
     }
     const pokemon = (name: string, id: number) => ({
@@ -78,5 +81,23 @@ describe('evolutions from PokeAPI', () => {
     }))
     const [option] = findPossibleEvolutions(await optionsOf('kadabra'), 'kadabra', 20)
     expect(option).toMatchObject({ toName: 'alakazam', condition: { kind: 'trade' } })
+  })
+})
+
+describe('evolveAbility', () => {
+  const regular = (slug: string) => ({ slug, isHidden: false })
+  const hidden = (slug: string) => ({ slug, isHidden: true })
+  const EEVEE = [regular('run-away'), regular('adaptability'), hidden('anticipation')]
+  const VAPOREON = [regular('water-absorb'), hidden('hydration')]
+
+  it.each([
+    ['Run Away', 'Water Absorb'],
+    ['Adaptability', 'Water Absorb'],
+    ['Anticipation', 'Hydration'],
+    ['Water Absorb', 'Water Absorb'],
+    ['Levitate', 'Levitate'],
+    [undefined, undefined],
+  ])('turns %s into %s', (before, after) => {
+    expect(evolveAbility(before, EEVEE, VAPOREON)).toBe(after)
   })
 })

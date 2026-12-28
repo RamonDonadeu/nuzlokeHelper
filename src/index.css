@@ -6871,5 +6871,22 @@ tr.threatened-row td:first-child {
 }
 
 .evolution-condition {
+  margin-left: auto;
   font-size: 0.8rem;
+  text-align: right;
+}
+
+.evolution-dialog {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 2rem);
+}
+
+.evolution-dialog .evolution-options {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.evolution-dialog .evolution-option {
+  padding-block: 0.15rem;
 }
