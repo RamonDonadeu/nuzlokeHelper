@@ -4049,7 +4049,7 @@ button.evolution-card {
 
   .mobile-bottom-dock {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     align-items: stretch;
     position: fixed;
     bottom: 0;
@@ -6385,4 +6385,262 @@ tr.threatened-row td:first-child {
   gap: 1rem;
   padding: 4rem 1rem;
   text-align: center;
+}
+
+.route-view {
+  display: grid;
+  grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
+  gap: 0.75rem;
+  height: 100%;
+  min-height: 0;
+}
+
+.route-sidebar,
+.route-panel {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.route-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  overflow: hidden;
+}
+
+.route-sidebar h2,
+.route-panel h2 {
+  font-size: 1.1rem;
+}
+
+.route-source {
+  font-size: 0.8rem;
+}
+
+.route-area-select {
+  display: none;
+}
+
+.route-area-select select {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font: inherit;
+}
+
+.route-area-list {
+  display: grid;
+  gap: 0.25rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  list-style: none;
+}
+
+.route-area {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.route-area--boss {
+  border-color: #8a6d1f;
+}
+
+.route-area:hover {
+  border-color: var(--muted);
+}
+
+.route-area[aria-current='true'] {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 12%, var(--bg-soft));
+}
+
+.route-star {
+  color: #f5c542;
+}
+
+.route-panel,
+.route-panel section {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+}
+
+.route-panel {
+  gap: 1.1rem;
+}
+
+.route-panel h3 {
+  font-size: 0.95rem;
+}
+
+.route-method-title {
+  margin-bottom: 0.35rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.route-encounters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  gap: 0.35rem;
+  list-style: none;
+}
+
+.route-encounter {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.2rem 0.6rem 0.2rem 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--text);
+  text-align: left;
+}
+
+.route-encounter:hover {
+  border-color: var(--muted);
+}
+
+.route-encounter-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8rem;
+}
+
+.route-encounter-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.route-types {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.route-types .type-badge,
+.route-member .type-badge {
+  padding: 0.05rem 0.4rem;
+  font-size: 0.68rem;
+}
+
+.route-sprite {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.route-sprite img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.route-trainer {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+
+.route-trainer--boss {
+  border-color: #8a6d1f;
+}
+
+.route-trainer summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.route-trainer-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.route-trainer-team {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.route-trainer-team img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.route-team {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.35rem 0.7rem 0.7rem;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.route-member {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.route-member-details {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.85rem;
+}
+
+.route-moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.2rem;
+  list-style: none;
+}
+
+.route-moves li {
+  padding: 0.05rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--neutral);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 900px) {
+  .route-view {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .route-area-list {
+    display: none;
+  }
+
+  .route-area-select {
+    display: grid;
+  }
+
+  .route-panel {
+    overflow: visible;
+  }
 }
