@@ -13,6 +13,8 @@ export interface ProfileRosterExport {
   deathBox: PokemonSlot[]
   moveLearnTMs: string[]
   moveLearnRelearnPool: string[]
+  /** Missing in files exported before areas were tracked. */
+  lostAreaIds?: string[]
 }
 
 export type ProfileRosterImportFailure =
@@ -67,6 +69,7 @@ export function buildProfileRosterExport(profile: RunProfile): ProfileRosterExpo
     deathBox: profile.deathBox,
     moveLearnTMs: profile.settings.moveLearnTMs ?? [],
     moveLearnRelearnPool: profile.settings.moveLearnRelearnPool ?? [],
+    lostAreaIds: profile.settings.lostAreaIds ?? [],
   }
 }
 
@@ -126,6 +129,7 @@ export function parseProfileRosterExport(raw: string): {
       deathBox: parsed.deathBox,
       moveLearnTMs: parsed.moveLearnTMs,
       moveLearnRelearnPool: parsed.moveLearnRelearnPool,
+      lostAreaIds: isStringArray(parsed.lostAreaIds) ? parsed.lostAreaIds : [],
     },
     failure: null,
   }
@@ -152,9 +156,13 @@ export function applyProfileRosterImport(
   profile: RunProfile,
   data: ProfileRosterExport,
 ): RunProfile {
-  const moveSettings: Pick<ProfileSettings, 'moveLearnTMs' | 'moveLearnRelearnPool'> = {
+  const importedSettings: Pick<
+    ProfileSettings,
+    'moveLearnTMs' | 'moveLearnRelearnPool' | 'lostAreaIds'
+  > = {
     moveLearnTMs: [...data.moveLearnTMs],
     moveLearnRelearnPool: [...data.moveLearnRelearnPool],
+    lostAreaIds: [...(data.lostAreaIds ?? [])],
   }
 
   return {
@@ -164,7 +172,7 @@ export function applyProfileRosterImport(
     deathBox: cloneSlots(data.deathBox),
     settings: {
       ...profile.settings,
-      ...moveSettings,
+      ...importedSettings,
     },
     updatedAt: new Date().toISOString(),
   }

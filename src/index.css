@@ -6441,6 +6441,10 @@ tr.threatened-row td:first-child {
   list-style: none;
 }
 
+.route-area > .muted {
+  flex: none;
+}
+
 .route-area {
   display: flex;
   justify-content: space-between;
@@ -6487,6 +6491,75 @@ tr.threatened-row td:first-child {
   font-size: 0.95rem;
 }
 
+.route-catch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.88rem;
+}
+
+.route-catch--caught {
+  border-color: color-mix(in srgb, var(--positive) 45%, var(--border));
+}
+
+.route-catch-pokemon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.route-catch-pokemon img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.route-status--caught {
+  color: var(--positive);
+}
+
+.route-status--lost {
+  color: var(--negative);
+}
+
+.route-encounter-row {
+  min-width: 0;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.route-catch-button {
+  flex: none;
+  width: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+
+.route-catch-button--used img,
+.route-catch-pokemon--fallen img {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.route-catch-button:hover {
+  border-color: var(--primary);
+}
+
+.route-catch-button img {
+  display: block;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: auto;
+}
+
 .route-method-title {
   margin-bottom: 0.35rem;
   color: var(--muted);
@@ -6495,12 +6568,14 @@ tr.threatened-row td:first-child {
 
 .route-encounters {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
   gap: 0.35rem;
   list-style: none;
 }
 
 .route-encounter {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 0.4rem;

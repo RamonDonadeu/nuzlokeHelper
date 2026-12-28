@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { PokemonSummary } from '@/types/pokemon'
 import type {
   AppPersistedState,
+  CatchPlace,
   EvolutionChoice,
   PokemonSlot,
   ProfileConfig,
@@ -264,6 +265,21 @@ export function useProfiles() {
       })),
     )
   }, [])
+
+  /** Goes to the PC when the team is full. */
+  const catchPokemon = useCallback(
+    (summary: PokemonSummary, level: number, caughtAt: CatchPlace) => {
+      const slot = { ...summaryToSlot(summary, level), caughtAt }
+      setState((s) =>
+        updateActiveProfile(s, (p) =>
+          p.team.length < MAX_TEAM_SIZE
+            ? { ...p, team: [...p.team, slot] }
+            : { ...p, box: [...p.box, slot] },
+        ),
+      )
+    },
+    [],
+  )
 
   const removeFromTeam = useCallback((slotId: string) => {
     setState((s) =>
@@ -618,6 +634,7 @@ export function useProfiles() {
     opponentTeam: activeProfile.opponentTeam,
     addToTeam,
     addToBox,
+    catchPokemon,
     removeFromTeam,
     sendAllTeamToBox,
     moveToBox,
