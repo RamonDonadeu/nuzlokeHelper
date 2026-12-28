@@ -18,6 +18,7 @@ import { SearchMatchup } from '@/features/search/components/SearchMatchup'
 import { StatComparison } from '@/features/search/components/StatComparison'
 import { BattleView } from '@/features/battle/components/BattleView'
 import { MoveLearnView } from '@/features/moveLearn/components/MoveLearnView'
+import { RouteView } from '@/features/route/components/RouteView'
 import { TeamPanel } from '@/features/team/components/TeamPanel'
 import { TeamInfoView } from '@/features/team/components/TeamInfoView'
 import { TeamView } from '@/features/team/components/TeamView'
@@ -44,7 +45,7 @@ import {
 } from '@/lib/localizedNames'
 import { findSlotInProfile } from '@/types/profile'
 
-type Tab = 'types' | 'pc' | 'battle' | 'moves'
+type Tab = 'types' | 'pc' | 'battle' | 'moves' | 'route'
 type SearchResultFilter = 'pokemon' | 'moves' | 'abilities' | 'items'
 
 const SEARCH_CATEGORY_ORDER: SearchResultFilter[] = ['pokemon', 'moves', 'abilities', 'items']
@@ -179,6 +180,7 @@ function AppContent({
   const selectedSlotId = teamSlotId ?? pcSlotId
   const isBattleRoute = location.pathname === '/battle'
   const isMoveLearnRoute = location.pathname === '/move-learn'
+  const isRouteRoute = location.pathname === '/route'
   const isTeamRoute = location.pathname === '/team' || Boolean(teamSlotId)
   const isTeamInfoRoute =
     location.pathname === '/team-info' ||
@@ -193,6 +195,8 @@ function AppContent({
         ? 'battle'
         : isMoveLearnRoute
           ? 'moves'
+          : isRouteRoute
+            ? 'route'
           : isTeamInfoRoute
             ? 'types'
             : null
@@ -257,6 +261,10 @@ function AppContent({
     }
     if (tab === 'moves') {
       navigate('/move-learn')
+      return
+    }
+    if (tab === 'route') {
+      navigate('/route')
       return
     }
     navigate('/team-info')
@@ -788,6 +796,15 @@ function AppContent({
                   onDeleteDeath={removeFromDeathBox}
                   onSetAllToLevelCap={setAllBoxToLevelCap}
                   onEvolve={(id) => void requestEvolution(id)}
+                />
+              }
+            />
+            <Route
+              path="/route"
+              element={
+                <RouteView
+                  settings={activeProfile.settings}
+                  onSelectArea={(routeAreaId) => updateSettings({ routeAreaId })}
                 />
               }
             />

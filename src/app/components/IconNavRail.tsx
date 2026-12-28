@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { useI18n } from '@/i18n'
 
-type Tab = 'types' | 'pc' | 'battle' | 'moves'
+type Tab = 'types' | 'pc' | 'battle' | 'moves' | 'route'
 
 interface IconNavRailProps {
   activeTab: Tab | null
@@ -25,6 +25,15 @@ const TABS: { id: Tab; icon: ReactNode }[] = [
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <rect x="3" y="4" width="18" height="14" rx="2" />
         <path d="M3 10h18" />
+      </svg>
+    ),
+  },
+  {
+    id: 'route',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" />
+        <path d="M9 4v14M15 6v14" />
       </svg>
     ),
   },

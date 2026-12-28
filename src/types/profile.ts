@@ -33,6 +33,8 @@ export interface ProfileSettings {
   moveLearnTMs?: string[]
   /** Moves offered by the move reminder / relearn NPC */
   moveLearnRelearnPool?: string[]
+  /** Area open in the Route tab. */
+  routeAreaId?: string
 }
 
 export interface PokemonSlot {

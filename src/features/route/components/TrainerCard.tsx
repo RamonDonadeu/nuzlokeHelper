@@ -1,0 +1,73 @@
+import { useI18n } from '@/i18n'
+import {
+  routeAbilityName,
+  routeItemName,
+  routeMoveName,
+  routePokemonName,
+} from '@/features/route/lib/routeNames'
+import type { GameTrainer, TrainerPokemon } from '@/types/gameRoutes'
+import type { PokemonSummary } from '@/types/pokemon'
+
+interface TrainerCardProps {
+  trainer: GameTrainer
+  pokemon: Map<string, PokemonSummary>
+}
+
+function TeamMember({ member, summary }: { member: TrainerPokemon; summary?: PokemonSummary }) {
+  const { t, locale } = useI18n()
+  const abilities = (member.abilities ?? []).map((slug) => routeAbilityName(slug, locale))
+  return (
+    <li className="route-member">
+      <span className="route-sprite">
+        {summary?.sprite && <img src={summary.sprite} alt="" loading="lazy" />}
+      </span>
+      <div className="route-member-details">
+        <p>
+          <strong>{routePokemonName(member.species, locale)}</strong>{' '}
+          <span className="muted">{t('team.level', { level: member.level })}</span>{' '}
+          {summary?.types.map((type) => (
+            <span key={type} className={`type-badge type-${type}`}>
+              {type}
+            </span>
+          ))}
+        </p>
+        <p>
+          {abilities.join(` ${t('route.or')} `)}
+          {member.item && ` · ${routeItemName(member.item, locale)}`}
+        </p>
+        <ul className="route-moves">
+          {member.moves?.map((slug) => <li key={slug}>{routeMoveName(slug, locale)}</li>)}
+        </ul>
+      </div>
+    </li>
+  )
+}
+
+export function TrainerCard({ trainer, pokemon }: TrainerCardProps) {
+  const { t } = useI18n()
+  const topLevel = Math.max(...trainer.team.map((member) => member.level))
+  return (
+    <details className={`route-trainer${trainer.boss ? ' route-trainer--boss' : ''}`} open={trainer.boss}>
+      <summary>
+        <span className="route-trainer-name">
+          <span className="muted">{trainer.trainerClass}</span> <strong>{trainer.name}</strong>
+          {trainer.variant !== undefined && (
+            <span className="muted"> · {t('route.variant', { number: trainer.variant })}</span>
+          )}
+        </span>
+        <span className="route-trainer-team" aria-hidden="true">
+          {trainer.team.map((member, index) => {
+            const sprite = pokemon.get(member.species)?.sprite
+            return sprite && <img key={index} src={sprite} alt="" loading="lazy" />
+          })}
+        </span>
+        <span className="muted">{t('team.level', { level: topLevel })}</span>
+      </summary>
+      <ul className="route-team">
+        {trainer.team.map((member, index) => (
+          <TeamMember key={index} member={member} summary={pokemon.get(member.species)} />
+        ))}
+      </ul>
+    </details>
+  )
+}

@@ -2,12 +2,13 @@ export type TranslationKey = {
   appTitle: string
   appSubtitle: string
   common: Record<'confirm' | 'cancel', string>
-  tabs: Record<'types' | 'pc' | 'battle' | 'moves', string>
+  tabs: Record<string, string>
   moveLearn: Record<string, string>
   team: Record<string, string>
   box: Record<string, string>
   profile: Record<string, string>
   game: Record<string, string>
+  route: Record<string, string>
   search: Record<string, string>
   compare: Record<string, string>
   matchup: Record<string, string>
@@ -33,6 +34,7 @@ export const en: TranslationKey = {
   tabs: {
     types: 'Team Info',
     pc: 'PC',
+    route: 'Route',
     battle: 'Battle',
     moves: 'Moves',
   },
@@ -76,6 +78,36 @@ export const en: TranslationKey = {
     setAllToLevelCap: 'Set all to level cap',
     canEvolve: 'Can evolve',
     evolve: 'Evolve',
+  },
+  route: {
+    areas: 'Areas',
+    bossArea: 'Important battle',
+    trainerCount: '{{count}} trainers',
+    wildPokemon: 'Wild Pokémon',
+    noWildPokemon: 'No wild Pokémon here.',
+    comparePokemon: 'Compare with your team',
+    trainers: 'Trainers ({{count}})',
+    noTrainers: 'No trainers here.',
+    variant: 'team {{number}}',
+    or: 'or',
+    loading: 'Loading routes…',
+    unavailable: 'There is no route data for this game yet. For now it is available for Pokémon Z.',
+    error: 'The routes could not be loaded. Reload the page to try again.',
+    source: '{{source}} · {{count}} areas',
+    method_land: 'Grass',
+    method_cave: 'Cave',
+    'method_land-morning': 'Grass (morning)',
+    'method_land-day': 'Grass (day)',
+    'method_land-night': 'Grass (night)',
+    method_surf: 'Surfing',
+    'method_old-rod': 'Old Rod',
+    'method_good-rod': 'Good Rod',
+    'method_super-rod': 'Super Rod',
+    'method_rock-smash': 'Rock Smash',
+    method_headbutt: 'Headbutt',
+    method_contest: 'Contest',
+    method_static: 'Fixed encounters',
+    method_gift: 'Gifts',
   },
   game: {
     loading: 'Loading game data…',
