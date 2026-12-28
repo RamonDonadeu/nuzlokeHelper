@@ -6360,55 +6360,55 @@ tr.threatened-row td:first-child {
   padding: 0.15rem 0.6rem;
 }
 
-.stab-coverage {
+.type-matchup {
   margin-top: 1rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--border);
 }
 
-.stab-coverage dl {
+.type-matchup dl {
   display: grid;
   gap: 0.45rem;
   margin: 0.4rem 0 0;
 }
 
-.stab-coverage-row {
+.type-matchup-row {
   display: grid;
   grid-template-columns: 6.5rem 1fr;
   align-items: start;
   column-gap: 0.75rem;
 }
 
-.stab-coverage-row dt {
+.type-matchup-row dt {
   font-size: 0.85rem;
   font-weight: 600;
   padding-top: 0.1rem;
 }
 
-.stab-coverage-row dd {
+.type-matchup-row dd {
   margin: 0;
 }
 
-.stab-coverage-good dt {
+.type-matchup-good dt {
   color: var(--positive);
 }
 
-.stab-coverage-weak dt {
+.type-matchup-caution dt {
   color: #f59e0b;
 }
 
-.stab-coverage-none-label {
+.type-matchup-empty {
   font-size: 0.8rem;
   font-style: italic;
   color: var(--muted);
 }
 
-.stab-coverage-none dt {
+.type-matchup-bad dt {
   color: var(--negative);
 }
 
 @media (max-width: 520px) {
-  .stab-coverage-row {
+  .type-matchup-row {
     grid-template-columns: 1fr;
     gap: 0.2rem;
   }
