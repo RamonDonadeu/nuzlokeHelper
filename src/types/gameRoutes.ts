@@ -23,8 +23,10 @@ export interface WildEncounter {
   method: EncounterMethod
   minLevel: number
   maxLevel: number
-  /** Percentage within its method. */
+  /** Percentage within its method and part. */
   rate?: number
+  /** Set when the area has several maps with their own odds for the same method. */
+  part?: number
 }
 
 export interface TrainerPokemon {
@@ -40,14 +42,21 @@ export interface TrainerPokemon {
   ev?: number
 }
 
+export interface TrainerVariant {
+  number: number
+  total: number
+  /** Pokémon that only this team has. */
+  species?: string
+}
+
 export interface GameTrainer {
   /** Unique within the game. */
   id: string
   trainerClass: string
   name: string
   boss?: boolean
-  /** Set when the team depends on a choice of the player, such as the starter. */
-  variant?: number
+  /** Set when the game has several teams for this fight, usually to match the starter. */
+  variant?: TrainerVariant
   team: TrainerPokemon[]
 }
 
