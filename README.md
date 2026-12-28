@@ -120,7 +120,7 @@ Or: `npm run docker:prod` (uses `docker-compose.yml` → http://localhost:8080).
 ## Data notes
 
 - Stats and typings come from **PokeAPI** (mainline games through modern generations).
-- Type chart uses the **Gen 6+** chart (includes Fairy).
+- The type chart follows the run's game: Gen 1, Gen 2–5 or Gen 6+.
 - Hackroms use closest mainline equivalent + manual profile settings; hack-specific learnsets/stats overrides are Phase 2.
 
 ## Storage schema (v2)

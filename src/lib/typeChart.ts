@@ -1,9 +1,14 @@
 import type { PokemonType } from '@/types/pokemon'
 import { normalizePokemonTypes } from '@/lib/pokemonTypes'
+import type { GameMechanics, TypeChartVersion } from '@/types/game'
 
 export type Effectiveness = 0 | 0.5 | 1 | 2
+export type TypeRules = Pick<GameMechanics, 'typeChart' | 'hasFairyType'>
 
-const TYPE_CHART: Record<PokemonType, Partial<Record<PokemonType, Effectiveness>>> = {
+type TypeChart = Partial<Record<PokemonType, Partial<Record<PokemonType, Effectiveness>>>>
+
+/** Gen 6+ chart; older charts only list what differs from it. */
+const TYPE_CHART: TypeChart = {
   normal: { rock: 0.5, ghost: 0, steel: 0.5 },
   fire: {
     fire: 0.5,
@@ -158,7 +163,21 @@ const TYPE_CHART: Record<PokemonType, Partial<Record<PokemonType, Effectiveness>
   },
 }
 
-export const ALL_TYPES: PokemonType[] = [
+const CHART_DIFFERENCES: Record<TypeChartVersion, TypeChart> = {
+  gen1: {
+    bug: { poison: 2 },
+    ghost: { psychic: 0 },
+    ice: { fire: 1 },
+    poison: { bug: 2 },
+  },
+  gen2: {
+    dark: { steel: 0.5 },
+    ghost: { steel: 0.5 },
+  },
+  gen6: {},
+}
+
+const ALL_TYPES: PokemonType[] = [
   'normal',
   'fire',
   'water',
@@ -179,31 +198,49 @@ export const ALL_TYPES: PokemonType[] = [
   'fairy',
 ]
 
+function typeExists(type: PokemonType, rules: TypeRules): boolean {
+  if (type === 'fairy') return rules.hasFairyType
+  if (type === 'dark' || type === 'steel') return rules.typeChart !== 'gen1'
+  return true
+}
+
+export function getExistingTypes(rules: TypeRules): PokemonType[] {
+  return ALL_TYPES.filter((type) => typeExists(type, rules))
+}
+
+/** Pure Fairy Pokémon were Normal before the type existed. */
+function typesInGame(rawTypes: readonly unknown[], rules: TypeRules): PokemonType[] {
+  const types = normalizePokemonTypes(rawTypes)
+  const existing = types.filter((type) => typeExists(type, rules))
+  return types.length > 0 && existing.length === 0 ? ['normal'] : existing
+}
+
+function typeEffectiveness(
+  attackType: PokemonType,
+  defenderType: PokemonType,
+  rules: TypeRules,
+): Effectiveness {
+  if (!typeExists(attackType, rules)) return 1
+  return (
+    CHART_DIFFERENCES[rules.typeChart][attackType]?.[defenderType] ??
+    TYPE_CHART[attackType]?.[defenderType] ??
+    1
+  )
+}
+
 export function getDefensiveMultiplier(
   defenderTypes: readonly unknown[],
   attackType: PokemonType,
+  rules: TypeRules,
 ): number | null {
-  const types = normalizePokemonTypes(defenderTypes)
+  const types = typesInGame(defenderTypes, rules)
   if (types.length === 0) return null
 
-  return types.reduce((multiplier, defenderType) => {
-    const effectiveness = TYPE_CHART[attackType]?.[defenderType] ?? 1
-    return multiplier * effectiveness
-  }, 1)
-}
-
-/** Whether an attacking type deals 2× or more to these defender types. */
-export function isDefensivelyWeak(
-  defenderTypes: readonly unknown[],
-  attackType: PokemonType,
-): boolean {
-  const multiplier = getDefensiveMultiplier(defenderTypes, attackType)
-  return multiplier !== null && multiplier >= 2
-}
-
-/** Attack types that deal super-effective (2×+) damage to this Pokémon's types. */
-export function getDefensiveWeaknesses(defenderTypes: readonly unknown[]): PokemonType[] {
-  return ALL_TYPES.filter((attackType) => isDefensivelyWeak(defenderTypes, attackType))
+  return types.reduce(
+    (multiplier, defenderType) =>
+      multiplier * typeEffectiveness(attackType, defenderType, rules),
+    1,
+  )
 }
 
 export interface DefensiveWeaknessGroups {
@@ -212,12 +249,15 @@ export interface DefensiveWeaknessGroups {
 }
 
 /** Super-effective attacking types split into 4× and 2× vs these defender types. */
-export function getDefensiveWeaknessGroups(defenderTypes: readonly unknown[]): DefensiveWeaknessGroups {
+export function getDefensiveWeaknessGroups(
+  defenderTypes: readonly unknown[],
+  rules: TypeRules,
+): DefensiveWeaknessGroups {
   const quadruple: PokemonType[] = []
   const double: PokemonType[] = []
 
-  for (const attackType of ALL_TYPES) {
-    const multiplier = getDefensiveMultiplier(defenderTypes, attackType)
+  for (const attackType of getExistingTypes(rules)) {
+    const multiplier = getDefensiveMultiplier(defenderTypes, attackType, rules)
     if (multiplier === null || multiplier < 2) continue
     if (multiplier >= 4) quadruple.push(attackType)
     else double.push(attackType)
@@ -238,17 +278,18 @@ export interface DefensiveCoverage {
 /** Attacking-type matrix: multipliers use full dual-type product (4×, 2×, 1×, ½×, ¼×, 0×). */
 export function getDefensiveCoverage(
   membersDefenderTypes: readonly unknown[][],
+  rules: TypeRules,
 ): DefensiveCoverage {
   const memberMatrix: DefensiveCoverage['memberMatrix'] = []
   const perMemberWeaknesses: DefensiveCoverage['perMemberWeaknesses'] = membersDefenderTypes.map(
     () => [],
   )
 
-  for (const attackType of ALL_TYPES) {
+  for (const attackType of getExistingTypes(rules)) {
     const memberMultipliers: Array<number | null> = []
 
     membersDefenderTypes.forEach((defenderTypes, index) => {
-      const multiplier = getDefensiveMultiplier(defenderTypes, attackType)
+      const multiplier = getDefensiveMultiplier(defenderTypes, attackType, rules)
       memberMultipliers.push(multiplier)
       if (multiplier !== null && multiplier >= 2) {
         perMemberWeaknesses[index].push({ attackType, multiplier })
@@ -298,14 +339,17 @@ export function getPerMemberImmunities(
  * Mono defender types that no configured move type on the team hits for 2×+.
  * If no moves are set, every type is uncovered.
  */
-export function getUncoveredDefenderTypes(teamMoveTypes: readonly PokemonType[]): PokemonType[] {
-  if (teamMoveTypes.length === 0) return [...ALL_TYPES]
+export function getUncoveredDefenderTypes(
+  teamMoveTypes: readonly PokemonType[],
+  rules: TypeRules,
+): PokemonType[] {
+  if (teamMoveTypes.length === 0) return getExistingTypes(rules)
 
   const moveTypes = [...new Set(teamMoveTypes)]
 
-  return ALL_TYPES.filter((defenderType) => {
+  return getExistingTypes(rules).filter((defenderType) => {
     return !moveTypes.some((moveType) => {
-      const multiplier = getDefensiveMultiplier([defenderType], moveType)
+      const multiplier = getDefensiveMultiplier([defenderType], moveType, rules)
       return multiplier !== null && multiplier >= 2
     })
   })
@@ -366,13 +410,18 @@ export interface StabCoverage {
 }
 
 /** Groups each single defending type by the best multiplier any of the attacker's own types (STAB) gets on it. */
-export function getStabCoverage(attackerTypes: readonly unknown[]): StabCoverage {
-  const stabTypes = normalizePokemonTypes(attackerTypes)
+export function getStabCoverage(
+  attackerTypes: readonly unknown[],
+  rules: TypeRules,
+): StabCoverage {
+  const stabTypes = typesInGame(attackerTypes, rules)
   const coverage: StabCoverage = { superEffective: [], notVeryEffective: [], noEffect: [] }
   if (stabTypes.length === 0) return coverage
 
-  for (const defenderType of ALL_TYPES) {
-    const best = Math.max(...stabTypes.map((attackType) => TYPE_CHART[attackType]?.[defenderType] ?? 1))
+  for (const defenderType of getExistingTypes(rules)) {
+    const best = Math.max(
+      ...stabTypes.map((attackType) => typeEffectiveness(attackType, defenderType, rules)),
+    )
     if (best >= 2) coverage.superEffective.push(defenderType)
     else if (best === 0) coverage.noEffect.push(defenderType)
     else if (best < 1) coverage.notVeryEffective.push(defenderType)

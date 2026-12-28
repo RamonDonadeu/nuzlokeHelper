@@ -14,6 +14,7 @@ import {
   type MoveDetails,
 } from '@/lib/moveTypes'
 import { formatMultiplier, getDefensiveMultiplier } from '@/lib/typeChart'
+import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import type { PokemonType } from '@/types/pokemon'
 import type { PokemonSlot } from '@/types/profile'
 
@@ -49,11 +50,12 @@ function MoveTargetIcons({
   perspective: MovePerspective
   showEffectiveness: boolean
 }) {
+  const { mechanics } = useActiveGame()
   return (
     <div className="battleground-move-targets" aria-hidden="true">
       {targets.map((target) => {
         const multiplier = showEffectiveness
-          ? getDefensiveMultiplier(target.types, moveType)
+          ? getDefensiveMultiplier(target.types, moveType, mechanics)
           : null
         const effectClass = showEffectiveness
           ? perspective === 'offensive'
@@ -93,6 +95,7 @@ function MoveGrid({
   detailsByName: Map<string, MoveDetails | null>
 }) {
   const { t, locale } = useI18n()
+  const { mechanics } = useActiveGame()
   const moveNames = padMoves(slot?.moves)
   const showTargetIcons = (defenderTargets?.length ?? 0) >= 2
 
@@ -113,7 +116,7 @@ function MoveGrid({
         const isDamaging = details !== null && isDamagingMove(details)
         const multiplier =
           isDamaging && moveType && defenderTypes.length > 0
-            ? getDefensiveMultiplier(defenderTypes, moveType)
+            ? getDefensiveMultiplier(defenderTypes, moveType, mechanics)
             : null
         const effectClass = isStatus
           ? 'battleground-move-status'

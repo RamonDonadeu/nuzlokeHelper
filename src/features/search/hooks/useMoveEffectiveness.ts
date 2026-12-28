@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getDefensiveMultiplier } from '@/lib/typeChart'
 import { resolveTeamSpeciesTypes } from '@/lib/pokeapi'
+import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import type { PokemonType } from '@/types/pokemon'
 import type { PokemonSlot } from '@/types/profile'
 
@@ -11,6 +12,7 @@ export interface TeamMoveEffectiveness {
 }
 
 export function useMoveEffectiveness(team: PokemonSlot[], moveType: PokemonType | null) {
+  const { mechanics } = useActiveGame()
   const [rows, setRows] = useState<TeamMoveEffectiveness[]>([])
   const [loading, setLoading] = useState(false)
 
@@ -37,7 +39,7 @@ export function useMoveEffectiveness(team: PokemonSlot[], moveType: PokemonType 
       setRows(
         team.map((member) => {
           const types = typeMap.get(member.slotId) ?? []
-          const multiplier = getDefensiveMultiplier(types, moveType)
+          const multiplier = getDefensiveMultiplier(types, moveType, mechanics)
           return {
             slotId: member.slotId,
             displayName: member.nickname ?? member.displayName,
@@ -51,7 +53,7 @@ export function useMoveEffectiveness(team: PokemonSlot[], moveType: PokemonType 
     return () => {
       cancelled = true
     }
-  }, [team, moveType])
+  }, [team, moveType, mechanics])
 
   return { rows, loading }
 }

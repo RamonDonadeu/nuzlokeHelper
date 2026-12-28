@@ -1,5 +1,5 @@
 import { fetchMoveDetails, getCachedMoveDetails, isDamagingMove, resolveMoveTypes } from '@/lib/moveTypes'
-import { getDefensiveMultiplier } from '@/lib/typeChart'
+import { getDefensiveMultiplier, type TypeRules } from '@/lib/typeChart'
 import type { PokemonType } from '@/types/pokemon'
 import type { PokemonSlot } from '@/types/profile'
 
@@ -162,12 +162,13 @@ export function countEnemyThreatsAgainst(
   defender: PokemonSlot,
   enemies: PokemonSlot[],
   enemyDamagingMoveTypes: Map<string, PokemonType>,
+  rules: TypeRules,
 ): number {
   let threateningEnemies = 0
   for (const enemy of enemies) {
     const { attacks } = getEnemyAttacks(enemy, enemyDamagingMoveTypes)
     for (const attack of attacks) {
-      const multiplier = getDefensiveMultiplier(defender.types, attack.attackType) ?? 1
+      const multiplier = getDefensiveMultiplier(defender.types, attack.attackType, rules) ?? 1
       if (multiplier >= 2) {
         threateningEnemies++
         break
@@ -181,10 +182,11 @@ export function buildThreatCountMap(
   defenders: PokemonSlot[],
   enemies: PokemonSlot[],
   enemyDamagingMoveTypes: Map<string, PokemonType>,
+  rules: TypeRules,
 ): Map<string, number> {
   const map = new Map<string, number>()
   for (const defender of defenders) {
-    map.set(defender.slotId, countEnemyThreatsAgainst(defender, enemies, enemyDamagingMoveTypes))
+    map.set(defender.slotId, countEnemyThreatsAgainst(defender, enemies, enemyDamagingMoveTypes, rules))
   }
   return map
 }
@@ -194,6 +196,7 @@ export function countPlayerThreatsAgainst(
   enemy: PokemonSlot,
   roster: PokemonSlot[],
   teamDamagingMoveTypes: Map<string, PokemonType>,
+  rules: TypeRules,
 ): number {
   let threateningMembers = 0
   for (const member of roster) {
@@ -202,7 +205,7 @@ export function countPlayerThreatsAgainst(
       if (!trimmed) continue
       const moveType = teamDamagingMoveTypes.get(trimmed)
       if (!moveType) continue
-      const multiplier = getDefensiveMultiplier(enemy.types, moveType) ?? 1
+      const multiplier = getDefensiveMultiplier(enemy.types, moveType, rules) ?? 1
       if (multiplier >= 2) {
         threateningMembers++
         break
@@ -216,10 +219,11 @@ export function buildPlayerThreatCountMap(
   enemies: PokemonSlot[],
   roster: PokemonSlot[],
   teamDamagingMoveTypes: Map<string, PokemonType>,
+  rules: TypeRules,
 ): Map<string, number> {
   const map = new Map<string, number>()
   for (const enemy of enemies) {
-    map.set(enemy.slotId, countPlayerThreatsAgainst(enemy, roster, teamDamagingMoveTypes))
+    map.set(enemy.slotId, countPlayerThreatsAgainst(enemy, roster, teamDamagingMoveTypes, rules))
   }
   return map
 }
@@ -235,6 +239,7 @@ export function computeVulnerabilityRows(
   team: PokemonSlot[],
   enemies: PokemonSlot[],
   enemyDamagingMoveTypes: Map<string, PokemonType>,
+  rules: TypeRules,
 ): PlayerVulnerabilityRow[] {
   return team.map((member) => {
     const threats: MoveThreat[] = []
@@ -245,7 +250,7 @@ export function computeVulnerabilityRows(
       const enemyName = enemy.nickname ?? enemy.displayName
 
       for (const attack of attacks) {
-        const multiplier = getDefensiveMultiplier(member.types, attack.attackType) ?? 1
+        const multiplier = getDefensiveMultiplier(member.types, attack.attackType, rules) ?? 1
         if (multiplier > worstMultiplier) worstMultiplier = multiplier
         if (multiplier < 2) continue
 
@@ -304,6 +309,7 @@ export function computeOffensiveCoverageRows(
   roster: PokemonSlot[],
   enemies: PokemonSlot[],
   teamDamagingMoveTypes: Map<string, PokemonType>,
+  rules: TypeRules,
 ): RosterOffensiveRow[] {
   return roster.map((member) => {
     const targets: OffensiveTarget[] = []
@@ -317,7 +323,7 @@ export function computeOffensiveCoverageRows(
         if (!trimmed) continue
         const moveType = teamDamagingMoveTypes.get(trimmed)
         if (!moveType) continue
-        const multiplier = getDefensiveMultiplier(enemy.types, moveType) ?? 1
+        const multiplier = getDefensiveMultiplier(enemy.types, moveType, rules) ?? 1
         if (multiplier > bestMultiplier) bestMultiplier = multiplier
         if (multiplier >= 2) {
           targets.push({
@@ -357,6 +363,7 @@ export function computeCoverageRows(
   team: PokemonSlot[],
   enemies: PokemonSlot[],
   teamDamagingMoveTypes: Map<string, PokemonType>,
+  rules: TypeRules,
 ): EnemyCoverageRow[] {
   return enemies.map((enemy) => {
     const superEffectiveAnswers: CoverageAnswer[] = []
@@ -369,7 +376,7 @@ export function computeCoverageRows(
         if (!trimmed) continue
         const moveType = teamDamagingMoveTypes.get(trimmed)
         if (!moveType) continue
-        const multiplier = getDefensiveMultiplier(enemy.types, moveType) ?? 1
+        const multiplier = getDefensiveMultiplier(enemy.types, moveType, rules) ?? 1
         if (multiplier > bestMultiplier) bestMultiplier = multiplier
         if (multiplier >= 2) {
           superEffectiveAnswers.push({

@@ -1,4 +1,4 @@
-import { getDefensiveMultiplier, formatMultiplier } from '@/lib/typeChart'
+import { getDefensiveMultiplier, formatMultiplier, type TypeRules } from '@/lib/typeChart'
 import { normalizePokemonTypes } from '@/lib/pokemonTypes'
 import type { PokemonSummary, PokemonType } from '@/types/pokemon'
 import type { PokemonSlot } from '@/types/profile'
@@ -25,6 +25,7 @@ export interface MemberThreat {
 export function analyzeThreats(
   team: PokemonSlot[],
   attackerTypes: readonly unknown[],
+  rules: TypeRules,
 ): MemberThreat[] {
   const attackTypes = normalizePokemonTypes(attackerTypes)
   if (attackTypes.length === 0 || team.length === 0) return []
@@ -35,14 +36,14 @@ export function analyzeThreats(
       const contributingTypes: PokemonType[] = []
 
       for (const attackType of attackTypes) {
-        const mult = getDefensiveMultiplier(defenderTypes, attackType)
+        const mult = getDefensiveMultiplier(defenderTypes, attackType, rules)
         if (mult !== null && mult >= 2) contributingTypes.push(attackType)
       }
 
       if (contributingTypes.length === 0) return null
 
       const multiplier = Math.max(
-        ...contributingTypes.map((type) => getDefensiveMultiplier(defenderTypes, type) ?? 1),
+        ...contributingTypes.map((type) => getDefensiveMultiplier(defenderTypes, type, rules) ?? 1),
       )
 
       return {
@@ -60,6 +61,7 @@ export function analyzeEffectiveMoves(
   team: PokemonSlot[],
   defenderTypes: readonly unknown[],
   moveTypes: Map<string, PokemonType | null>,
+  rules: TypeRules,
   options?: { damagingMoves?: Set<string> },
 ): MemberOffensiveCoverage[] {
   const defended = normalizePokemonTypes(defenderTypes)
@@ -73,7 +75,7 @@ export function analyzeEffectiveMoves(
         if (options?.damagingMoves && !options.damagingMoves.has(moveName)) continue
         const moveType = moveTypes.get(moveName)
         if (!moveType) continue
-        const multiplier = getDefensiveMultiplier(defended, moveType)
+        const multiplier = getDefensiveMultiplier(defended, moveType, rules)
         if (multiplier === null || multiplier < 2) continue
         effectiveMoves.push({ moveName, moveType, multiplier })
       }
