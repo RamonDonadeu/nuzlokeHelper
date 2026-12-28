@@ -7,9 +7,15 @@ interface AreaEncountersProps {
   encounters: WildEncounter[]
   pokemon: Map<string, PokemonSummary>
   onSelectPokemon: (slug: string) => void
+  onCatch: (encounter: WildEncounter) => void
 }
 
-export function AreaEncounters({ encounters, pokemon, onSelectPokemon }: AreaEncountersProps) {
+export function AreaEncounters({
+  encounters,
+  pokemon,
+  onSelectPokemon,
+  onCatch,
+}: AreaEncountersProps) {
   const { t, locale } = useI18n()
   const groups = ENCOUNTER_METHODS.flatMap((method) => {
     const ofMethod = encounters.filter((encounter) => encounter.method === method)
@@ -34,7 +40,7 @@ export function AreaEncounters({ encounters, pokemon, onSelectPokemon }: AreaEnc
               const { species, minLevel, maxLevel, rate } = encounter
               const summary = pokemon.get(species)
               return (
-                <li key={`${species}-${minLevel}`}>
+                <li key={`${species}-${minLevel}`} className="route-encounter-row">
                   <button
                     type="button"
                     className="route-encounter"
@@ -58,6 +64,15 @@ export function AreaEncounters({ encounters, pokemon, onSelectPokemon }: AreaEnc
                         </span>
                       ))}
                     </span>
+                  </button>
+                  <button
+                    type="button"
+                    className="route-catch-button"
+                    title={t('route.catch')}
+                    aria-label={t('route.catchName', { name: routePokemonName(species, locale) })}
+                    onClick={() => onCatch(encounter)}
+                  >
+                    <img src="/pokeball.svg" alt="" />
                   </button>
                 </li>
               )

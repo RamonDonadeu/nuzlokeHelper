@@ -93,6 +93,7 @@ function AppContent({
   deathBox,
   addToTeam,
   addToBox,
+  catchPokemon,
   sendAllTeamToBox,
   moveToBox,
   moveToDeath,
@@ -807,8 +808,9 @@ function AppContent({
               path="/route"
               element={
                 <RouteView
-                  settings={activeProfile.settings}
-                  opponentTeam={opponentTeam}
+                  profile={activeProfile}
+                  onCatch={catchPokemon}
+                  onLostAreasChange={(lostAreaIds) => updateSettings({ lostAreaIds })}
                   onOpponentTeamChange={setOpponentTeam}
                   onSelectArea={(routeAreaId) => updateSettings({ routeAreaId })}
                 />

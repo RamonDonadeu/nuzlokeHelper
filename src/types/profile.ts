@@ -35,6 +35,14 @@ export interface ProfileSettings {
   moveLearnRelearnPool?: string[]
   /** Area open in the Route tab. */
   routeAreaId?: string
+  /** Areas whose only encounter fainted or fled. */
+  lostAreaIds?: string[]
+}
+
+export interface CatchPlace {
+  /** Area of the run's game; absent when the place was typed by hand. */
+  areaId?: string
+  name: string
 }
 
 export interface PokemonSlot {
@@ -58,6 +66,7 @@ export interface PokemonSlot {
   currentSpeciesId: number
   /** Catalog game whose own data the types and base stats come from; absent for PokeAPI data. */
   statsGameId?: string
+  caughtAt?: CatchPlace
 }
 
 export type SlotListName = 'team' | 'box' | 'deathBox' | 'opponentTeam'

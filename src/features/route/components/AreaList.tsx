@@ -1,18 +1,27 @@
 import { useEffect, useRef } from 'react'
 import { useI18n } from '@/i18n'
+import type { AreaStatus } from '@/lib/areaCatches'
 import type { GameArea } from '@/types/gameRoutes'
 
 interface AreaListProps {
   areas: GameArea[]
   selectedId: string
+  statusOf: (areaId: string) => AreaStatus
   onSelect: (areaId: string) => void
+}
+
+const STATUS_MARKS: Record<AreaStatus, string> = { free: '', caught: '✓', lost: '✕' }
+const STATUS_LABELS: Record<AreaStatus, string> = {
+  free: '',
+  caught: 'route.statusCaught',
+  lost: 'route.statusLost',
 }
 
 function hasBoss(area: GameArea): boolean {
   return area.trainers.some((trainer) => trainer.boss)
 }
 
-export function AreaList({ areas, selectedId, onSelect }: AreaListProps) {
+export function AreaList({ areas, selectedId, statusOf, onSelect }: AreaListProps) {
   const { t } = useI18n()
   const listRef = useRef<HTMLUListElement>(null)
 
@@ -27,7 +36,7 @@ export function AreaList({ areas, selectedId, onSelect }: AreaListProps) {
         <select value={selectedId} onChange={(event) => onSelect(event.target.value)}>
           {areas.map((area) => (
             <option key={area.id} value={area.id}>
-              {hasBoss(area) ? '★ ' : ''}
+              {STATUS_MARKS[statusOf(area.id)]} {hasBoss(area) ? '★ ' : ''}
               {area.name}
             </option>
           ))}
@@ -43,6 +52,16 @@ export function AreaList({ areas, selectedId, onSelect }: AreaListProps) {
               onClick={() => onSelect(area.id)}
             >
               <span className="route-area-name">
+                {statusOf(area.id) !== 'free' && (
+                  <span
+                    className={`route-status route-status--${statusOf(area.id)}`}
+                    role="img"
+                    aria-label={t(STATUS_LABELS[statusOf(area.id)])}
+                    title={t(STATUS_LABELS[statusOf(area.id)])}
+                  >
+                    {STATUS_MARKS[statusOf(area.id)]}{' '}
+                  </span>
+                )}
                 {hasBoss(area) && (
                   <span className="route-star" role="img" aria-label={t('route.bossArea')}>
                     ★{' '}

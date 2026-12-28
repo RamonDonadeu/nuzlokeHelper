@@ -16,6 +16,7 @@ All data stays in your browser (`localStorage`). Pokémon data is fetched live f
 ### Routes & trainers
 
 - **Route tab** — areas in story order with wild Pokémon and every trainer's team (Pokémon Z for now)
+- **Catches per area** — catch a wild Pokémon from its area, mark lost encounters, and set where any Pokémon was caught in its editor
 - **Fight** — loads a trainer's team as the enemy team in Battle
 
 ### Team & boxes

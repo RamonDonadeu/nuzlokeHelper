@@ -19,6 +19,7 @@ import {
   sortedNaturesForDisplay,
   totalEvCount,
 } from '@/lib/stats'
+import { CatchPlaceField } from '@/features/team/components/CatchPlaceField'
 import { useI18n } from '@/i18n'
 import { MoveInput } from '@/features/search/components/MoveInput'
 import { useAbilityDescriptions } from '@/features/team/hooks/useAbilityDescriptions'
@@ -381,6 +382,7 @@ export function PokemonEditor({
             {slot.nickname && <p className="muted">{displayName}</p>}
             <p className="muted">
               {listLabel} · {t('team.level', { level: slot.level })}
+              {slot.caughtAt && ` · ${t('editor.caughtIn', { place: slot.caughtAt.name })}`}
             </p>
             <div className="type-row">
               {slotTypes.map((type) => (
@@ -516,6 +518,15 @@ export function PokemonEditor({
           >
             {t('editor.evolve')}
           </button>
+        </div>
+      )}
+
+      {list !== 'opponentTeam' && (
+        <div className="editor-section profile-form">
+          <CatchPlaceField
+            value={slot.caughtAt}
+            onChange={(caughtAt) => onSave({ caughtAt })}
+          />
         </div>
       )}
 
