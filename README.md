@@ -9,8 +9,8 @@ All data stays in your browser (`localStorage`). Pokémon data is fetched live f
 ### Run profiles
 
 - **Multiple profiles** — create, switch, and delete run profiles (each with its own team, boxes, settings)
-- **Official game profile** — pick a mainline game/version group for PokeAPI learnset/stat context
-- **Hackrom profile** — pick base mechanics generation (e.g. Gen 3) + Pokémon scope (e.g. up to Gen 9 species)
+- **Game picker** — search the catalog (`src/lib/gameCatalog.ts`); the game sets its generation, type chart and other mechanics
+- **Custom game** — for anything not in the catalog: set the generation, Pokémon scope, Fairy type and physical/special split by hand
 - Stored under `nuzloke-helper-profiles-v2` (migrates legacy `nuzloke-helper-team-v1` automatically)
 
 ### Team & boxes
@@ -109,7 +109,7 @@ Or: `npm run docker:prod` (uses `docker-compose.yml` → http://localhost:8080).
 
 1. `npm run dev` and open the app.
 2. **Migration**: if you had an old team in `nuzloke-helper-team-v1`, it should appear as “My run”.
-3. **Profiles**: create a hackrom profile (Gen 3 mechanics, Gen 9 mons) and an official profile (e.g. Emerald); switch between them.
+3. **Profiles**: create a custom profile (Gen 3 mechanics, Gen 9 mons) and an Emerald one; switch between them.
 4. **Team**: add Pokémon, use +1 level, raise level cap, use “Move all to cap”; confirm evolution modal on level-up evolutions (e.g. Bulbasaur → Ivysaur at 16).
 5. **Boxes**: enable Edit, move a mon to PC box, mark one dead, enable revival and revive to box.
 6. **Showdown**: paste a PokePaste export with EVs/IVs/nature; import to team or opponent tab.
@@ -134,7 +134,7 @@ Or: `npm run docker:prod` (uses `docker-compose.yml` → http://localhost:8080).
     "id": "uuid",
     "name": "My run",
     "settings": {
-      "config": { "kind": "hackrom", "baseGeneration": 3, "pokemonGenerationScope": 9 },
+      "config": { "kind": "game", "gameId": "emerald" },
       "levelCap": 50,
       "allowRevival": false
     },

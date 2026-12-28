@@ -1,16 +1,17 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ProfileRosterImportDialog } from '@/features/profiles/components/ProfileRosterImportDialog'
+import { GameSettings } from '@/features/profiles/components/GameSettings'
 import { useI18n } from '@/i18n'
 import {
   downloadProfileRosterExport,
   profileHasRosterData,
   type ProfileRosterExport,
 } from '@/lib/profileRosterExport'
-import { GENERATION_OPTIONS, OFFICIAL_VERSION_GROUPS } from '@/lib/versionGroups'
+import { getGameLabel } from '@/lib/gameCatalog'
 import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
 import { useToast } from '@/shared/components/Toast'
 import type { ProfileConfig, ProfileSettings, RunProfile } from '@/types/profile'
-import { createDefaultSettings } from '@/types/profile'
+import { createDefaultSettings, getProfileGame } from '@/types/profile'
 
 interface ProfileSettingsModalProps {
   open: boolean
@@ -25,6 +26,8 @@ interface ProfileSettingsModalProps {
   onImportRoster: (data: ProfileRosterExport) => void
 }
 
+const NEW_PROFILE_CONFIG: ProfileConfig = { kind: 'game', gameId: 'emerald' }
+
 export function ProfileSettingsModal({
   open,
   profiles,
@@ -37,13 +40,13 @@ export function ProfileSettingsModal({
   onUpdateConfig,
   onImportRoster,
 }: ProfileSettingsModalProps) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const { showToast } = useToast()
   const titleId = useId()
   const closeRef = useRef<HTMLButtonElement>(null)
   const [showNew, setShowNew] = useState(false)
   const [newName, setNewName] = useState('')
-  const [newKind, setNewKind] = useState<'official' | 'hackrom'>('hackrom')
+  const [newConfig, setNewConfig] = useState<ProfileConfig>(NEW_PROFILE_CONFIG)
   const [pendingDeleteProfileId, setPendingDeleteProfileId] = useState<string | null>(null)
   const [showRosterImport, setShowRosterImport] = useState(false)
 
@@ -84,12 +87,11 @@ export function ProfileSettingsModal({
   }, [open, onClose, showRosterImport])
 
   const handleCreate = () => {
-    const name = newName.trim() || t('profile.name')
-    const settings =
-      newKind === 'official'
-        ? createDefaultSettings({ kind: 'game', gameId: 'emerald' })
-        : createDefaultSettings()
-    onCreate(name, settings)
+    const game = getProfileGame(newConfig)
+    const defaultName = game ? getGameLabel(game, locale) : t('profile.customGame')
+    const name = newName.trim() || defaultName
+    onCreate(name, createDefaultSettings(newConfig))
+    setNewConfig(NEW_PROFILE_CONFIG)
     setNewName('')
     setShowNew(false)
   }
@@ -161,13 +163,7 @@ export function ProfileSettingsModal({
                   onChange={(event) => setNewName(event.target.value)}
                 />
               </label>
-              <label className="control-group">
-                <span className="control-label">{t('profile.runType')}</span>
-                <select value={newKind} onChange={(event) => setNewKind(event.target.value as 'official' | 'hackrom')}>
-                  <option value="hackrom">{t('profile.hackrom')}</option>
-                  <option value="official">{t('profile.official')}</option>
-                </select>
-              </label>
+              <GameSettings config={newConfig} onChange={setNewConfig} />
               <div className="form-actions">
                 <button type="button" className="btn btn-primary" onClick={handleCreate}>
                   {t('profile.create')}
@@ -181,62 +177,7 @@ export function ProfileSettingsModal({
 
           <section className="profile-settings-section profile-form">
             <h3>{t('profile.settings')}</h3>
-            {config.kind === 'game' ? (
-              <label className="control-group">
-                <span className="control-label">{t('profile.game')}</span>
-                <select
-                  value={config.gameId}
-                  onChange={(event) =>
-                    onUpdateConfig({ kind: 'game', gameId: event.target.value })
-                  }
-                >
-                  {OFFICIAL_VERSION_GROUPS.map((game) => (
-                    <option key={game.id} value={game.id}>
-                      {game.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ) : (
-              <>
-                <label className="control-group">
-                  <span className="control-label">{t('profile.baseGen')}</span>
-                  <select
-                    value={config.baseGeneration}
-                    onChange={(event) =>
-                      onUpdateConfig({
-                        ...config,
-                        baseGeneration: Number(event.target.value),
-                      })
-                    }
-                  >
-                    {GENERATION_OPTIONS.map((gen) => (
-                      <option key={gen} value={gen}>
-                        Gen {gen}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="control-group">
-                  <span className="control-label">{t('profile.monScope')}</span>
-                  <select
-                    value={config.pokemonGenerationScope}
-                    onChange={(event) =>
-                      onUpdateConfig({
-                        ...config,
-                        pokemonGenerationScope: Number(event.target.value),
-                      })
-                    }
-                  >
-                    {GENERATION_OPTIONS.map((gen) => (
-                      <option key={gen} value={gen}>
-                        Gen {gen}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </>
-            )}
+            <GameSettings key={activeProfile.id} config={config} onChange={onUpdateConfig} />
 
             <label className="checkbox-row">
               <input

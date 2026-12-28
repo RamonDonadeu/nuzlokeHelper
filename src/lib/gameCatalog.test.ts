@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { findGame, GAME_CATALOG } from '@/lib/gameCatalog'
+import { findGame, GAME_CATALOG, searchGames } from '@/lib/gameCatalog'
 import { compareVersionGroups, versionGroupToGeneration } from '@/lib/versionGroups'
 
 describe('game catalog', () => {
@@ -18,6 +18,15 @@ describe('game catalog', () => {
   it('finds a game by id', () => {
     expect(findGame('emerald')?.label).toBe('Emerald')
     expect(findGame('missing')).toBeUndefined()
+  })
+
+  it('searches by any words of the name', () => {
+    expect(searchGames('')).toHaveLength(GAME_CATALOG.length)
+    expect(searchGames(' white  2').map((game) => game.id)).toEqual(['black-2-white-2'])
+    expect(searchGames('rubi omega').map((game) => game.id)).toEqual([
+      'omega-ruby-alpha-sapphire',
+    ])
+    expect(searchGames('nothing')).toEqual([])
   })
 })
 

@@ -16,6 +16,8 @@ export interface CatalogGame {
   /** Saved in run profiles: never rename or reuse. */
   id: string
   label: string
+  /** Only when the game has its own Spanish title. */
+  spanishLabel?: string
   kind: GameKind
   generation: number
   pokemonGenerationScope: number
