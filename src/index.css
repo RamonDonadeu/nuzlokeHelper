@@ -4741,9 +4741,18 @@ button.evolution-card {
     height: 32px;
   }
 
-  .pokemon-card-actions {
+  .pokemon-card .pokemon-header {
+    flex-wrap: wrap;
+  }
+
+  .pokemon-card .pokemon-card-actions {
+    flex: 1 0 100%;
     flex-direction: row;
     flex-wrap: wrap;
+  }
+
+  .pokemon-card .pokemon-card-actions .btn {
+    flex: 1 1 auto;
   }
 
   .pc-grid {
