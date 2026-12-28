@@ -5,12 +5,14 @@ import {
   routeMoveName,
   routePokemonName,
 } from '@/features/route/lib/routeNames'
-import type { GameTrainer, TrainerPokemon } from '@/types/gameRoutes'
+import type { GameTrainer, TrainerPokemon, TrainerVariant } from '@/types/gameRoutes'
 import type { PokemonSummary } from '@/types/pokemon'
 
 interface TrainerCardProps {
   trainer: GameTrainer
   pokemon: Map<string, PokemonSummary>
+  loading: boolean
+  onFight: () => void
 }
 
 function TeamMember({ member, summary }: { member: TrainerPokemon; summary?: PokemonSummary }) {
@@ -43,16 +45,20 @@ function TeamMember({ member, summary }: { member: TrainerPokemon; summary?: Pok
   )
 }
 
-export function TrainerCard({ trainer, pokemon }: TrainerCardProps) {
-  const { t } = useI18n()
+export function TrainerCard({ trainer, pokemon, loading, onFight }: TrainerCardProps) {
+  const { t, locale } = useI18n()
+  const variantLabel = ({ number, total, species }: TrainerVariant) =>
+    species
+      ? t('route.variantWith', { name: routePokemonName(species, locale) })
+      : t('route.variant', { number, total })
   const topLevel = Math.max(...trainer.team.map((member) => member.level))
   return (
     <details className={`route-trainer${trainer.boss ? ' route-trainer--boss' : ''}`} open={trainer.boss}>
       <summary>
         <span className="route-trainer-name">
           <span className="muted">{trainer.trainerClass}</span> <strong>{trainer.name}</strong>
-          {trainer.variant !== undefined && (
-            <span className="muted"> · {t('route.variant', { number: trainer.variant })}</span>
+          {trainer.variant && (
+            <span className="muted"> · {variantLabel(trainer.variant)}</span>
           )}
         </span>
         <span className="route-trainer-team" aria-hidden="true">
@@ -62,6 +68,17 @@ export function TrainerCard({ trainer, pokemon }: TrainerCardProps) {
           })}
         </span>
         <span className="muted">{t('team.level', { level: topLevel })}</span>
+        <button
+          type="button"
+          className={`btn btn-sm${trainer.boss ? ' btn-primary' : ''}`}
+          disabled={loading}
+          onClick={(event) => {
+            event.preventDefault()
+            onFight()
+          }}
+        >
+          {t(loading ? 'route.fightLoading' : 'route.fight')}
+        </button>
       </summary>
       <ul className="route-team">
         {trainer.team.map((member, index) => (

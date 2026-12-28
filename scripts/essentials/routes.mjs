@@ -173,7 +173,6 @@ function buildTrainers(references, parties, types, game) {
       trainerClass: trainerType.name,
       name,
       ...(BOSS_TYPE.test(type) ? { boss: true } : {}),
-      ...(party > 0 ? { variant: party } : {}),
       team: data[3].map((member) => readTeamMember(member, game)).filter(Boolean),
     })
   }
@@ -214,20 +213,76 @@ function sortByStory(areas) {
   return sorted
 }
 
+/** Each map has its own odds, so maps that share a name keep a table each. */
 function mergeAreas(target, source) {
-  const key = (encounter) => `${encounter.method}:${encounter.species}`
-  for (const encounter of source.encounters) {
-    const same = target.encounters.find((other) => key(other) === key(encounter))
-    if (!same) {
-      target.encounters.push(encounter)
-      continue
-    }
-    same.minLevel = Math.min(same.minLevel, encounter.minLevel)
-    same.maxLevel = Math.max(same.maxLevel, encounter.maxLevel)
-    if (same.rate !== undefined) same.rate = Math.max(same.rate, encounter.rate)
+  const isSame = (a, b) =>
+    a.method === b.method && a.species === b.species && a.rate === b.rate && a.minLevel === b.minLevel
+  const tablesOf = (area, method) =>
+    Object.values(
+      Object.groupBy(
+        area.encounters.filter((encounter) => encounter.method === method),
+        (encounter) => encounter.map,
+      ),
+    )
+  for (const method of new Set(source.encounters.map((encounter) => encounter.method))) {
+    const [table] = tablesOf(source, method)
+    const isKnown = tablesOf(target, method).some(
+      (known) =>
+        known.length === table.length &&
+        table.every((encounter) => known.some((other) => isSame(encounter, other))),
+    )
+    if (!isKnown) target.encounters.push(...table)
   }
   const known = new Set(target.trainers.map((trainer) => trainer.id))
   target.trainers.push(...source.trainers.filter((trainer) => !known.has(trainer.id)))
+}
+
+function numberEncounterTables(encounters) {
+  return encounters.map(({ map, ...encounter }) => {
+    const maps = [
+      ...new Set(
+        encounters
+          .filter((other) => other.method === encounter.method && other.rate !== undefined)
+          .map((other) => other.map),
+      ),
+    ]
+    const hasSeveral = encounter.rate !== undefined && maps.length > 1
+    return hasSeveral ? { ...encounter, part: maps.indexOf(map) + 1 } : encounter
+  })
+}
+
+function removeRepeatedScripted(encounters) {
+  const seen = new Set()
+  return encounters.filter((encounter) => {
+    if (encounter.rate !== undefined) return true
+    const key = `${encounter.method}:${encounter.species}:${encounter.minLevel}`
+    return !seen.has(key) && seen.add(key)
+  })
+}
+
+/**
+ * The game keeps several teams for one fight, usually to match the player's starter. Equal teams are
+ * listed once, and the rest say which Pokémon tells them apart.
+ */
+function describeVariants(trainers) {
+  const groups = Object.values(
+    Object.groupBy(trainers, (trainer) => trainer.id.replace(/-\d+$/, '')),
+  )
+  return groups.flatMap((group) => {
+    const byTeam = new Map(group.toReversed().map((trainer) => [JSON.stringify(trainer.team), trainer]))
+    const distinct = [...byTeam.values()].reverse()
+    if (distinct.length === 1) return distinct
+    return distinct.map((trainer, index) => {
+      const others = distinct.filter((other) => other !== trainer)
+      const own = trainer.team.find(({ species }) =>
+        others.every((other) => other.team.every((member) => member.species !== species)),
+      )
+      return {
+        ...trainer,
+        variant: { number: index + 1, total: distinct.length, ...(own ? { species: own.species } : {}) },
+      }
+    })
+  })
 }
 
 /** Gifts and fixed encounters inside houses belong to the town around them. */
@@ -288,7 +343,7 @@ export function readGameAreas(gameFolder, game, { repeatedPlaceName } = {}) {
         encounters: [
           ...readWildEncounters(encounters.get(mapId), game.speciesByNumber),
           ...readScriptedEncounters(scripts, game.speciesByInternalName),
-        ],
+        ].map((encounter) => ({ ...encounter, map: mapId })),
         trainers: buildTrainers(readTrainerReferences(scripts), parties, types, game),
       }
     })
@@ -298,8 +353,10 @@ export function readGameAreas(gameFolder, game, { repeatedPlaceName } = {}) {
   const areas = joinMapsByName(maps, repeatedPlaceName)
   placeRepeatedTrainersOnce(areas)
   return sortByStory(areas.filter((area) => area.encounters.length + area.trainers.length > 0)).map(
-    ({ town, name, ...area }) => ({
-      ...area,
+    ({ id, town, name, encounters: areaEncounters, trainers }) => ({
+      id,
+      encounters: numberEncounterTables(removeRepeatedScripted(areaEncounters)),
+      trainers: describeVariants(trainers),
       name: name === repeatedPlaceName && town ? `${name} (${town})` : name,
     }),
   )

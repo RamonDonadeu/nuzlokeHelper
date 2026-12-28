@@ -26,8 +26,21 @@ function findDuplicates(ids: string[]): string[] {
   return ids.filter((id, index) => ids.indexOf(id) !== index)
 }
 
+function findWrongRates(area: GameArea): string[] {
+  const totals = new Map<string, number>()
+  for (const { method, part, rate } of area.encounters) {
+    if (rate === undefined) continue
+    const table = part ? `${method} ${part}` : method
+    totals.set(table, (totals.get(table) ?? 0) + rate)
+  }
+  // Each rate is rounded, so a table may be a few points off.
+  return [...totals]
+    .filter(([, total]) => Math.abs(total - 100) > 5)
+    .map(([table, total]) => `has rates that add up to ${total} for ${table}`)
+}
+
 function findAreaProblems(area: GameArea): string[] {
-  const problems: string[] = []
+  const problems = findWrongRates(area)
   if (!area.name) problems.push('has no name')
   if (area.encounters.length + area.trainers.length === 0) problems.push('is empty')
   for (const encounter of area.encounters) {

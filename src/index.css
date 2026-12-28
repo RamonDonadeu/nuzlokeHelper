@@ -6573,6 +6573,30 @@ tr.threatened-row td:first-child {
   cursor: pointer;
 }
 
+.route-trainer summary::before {
+  content: '▸';
+  color: var(--muted);
+}
+
+.route-trainer[open] summary::before {
+  content: '▾';
+}
+
+.route-trainer:hover {
+  border-color: var(--muted);
+}
+
+.route-trainer-icon {
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.2rem;
+  vertical-align: -0.05rem;
+}
+
+.route-member .type-badge {
+  margin-right: 0.2rem;
+}
+
 .route-trainer-name {
   flex: 1;
   min-width: 0;
@@ -6642,5 +6666,15 @@ tr.threatened-row td:first-child {
 
   .route-panel {
     overflow: visible;
+  }
+
+  .route-trainer summary {
+    flex-wrap: wrap;
+  }
+
+  .route-trainer-team {
+    order: 1;
+    flex-basis: 100%;
+    justify-content: flex-start;
   }
 }

@@ -13,6 +13,11 @@ All data stays in your browser (`localStorage`). Pokémon data is fetched live f
 - **Custom game** — for anything not in the catalog: set the generation, Pokémon scope, Fairy type and physical/special split by hand
 - Stored under `nuzloke-helper-profiles-v2` (migrates legacy `nuzloke-helper-team-v1` automatically)
 
+### Routes & trainers
+
+- **Route tab** — areas in story order with wild Pokémon and every trainer's team (Pokémon Z for now)
+- **Fight** — loads a trainer's team as the enemy team in Battle
+
 ### Team & boxes
 
 - **Team builder** — 6 slots with per-Pokémon **+1 level** button
@@ -182,4 +187,4 @@ To skip a release for one push, use a non-releasable commit message (e.g. `chore
 - Gym leader matchup comparison
 - Hackrom manual stat/learnset overrides
 - Item suggestions
-- Route encounter tracker (not planned unless requested)
+- Route data for more games

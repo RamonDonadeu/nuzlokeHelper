@@ -262,10 +262,14 @@ function findKnownSlotForImport(name: string, knownSlots?: PokemonSlot[]): Pokem
 async function resolveImportPokemon(
   name: string,
   knownSlots?: PokemonSlot[],
-): Promise<{ pokemon: PokemonSummary; slug: string }> {
+): Promise<{ pokemon: PokemonSummary; slug: string; statsGameId?: string }> {
   const known = findKnownSlotForImport(name, knownSlots)
   if (known && normalizePokemonTypes(known.types).length > 0) {
-    return { pokemon: summaryFromKnownSlot(known), slug: known.name }
+    return {
+      pokemon: summaryFromKnownSlot(known),
+      slug: known.name,
+      statsGameId: known.statsGameId,
+    }
   }
   return fetchPokemonForImport(name)
 }
@@ -281,7 +285,7 @@ export async function showdownSetsToSlots(
   for (const set of sets) {
     const triedSlugs = pokemonSlugCandidates(set.name)
     try {
-      const { pokemon } = await resolveImportPokemon(set.name, options?.knownSlots)
+      const { pokemon, statsGameId } = await resolveImportPokemon(set.name, options?.knownSlots)
       slots.push({
         slotId: newSlotId(),
         speciesId: pokemon.id,
@@ -299,6 +303,7 @@ export async function showdownSetsToSlots(
         ability: set.ability ? canonicalAbilityName(set.ability) : undefined,
         item: set.item,
         moves: set.moves.length > 0 ? set.moves.slice(0, 4) : undefined,
+        ...(statsGameId ? { statsGameId } : {}),
       })
     } catch (error) {
       failures.push({

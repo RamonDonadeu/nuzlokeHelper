@@ -59,7 +59,11 @@ export default function App() {
     <I18nProvider locale={profiles.locale} setLocale={profiles.setLocale}>
       <ActiveGameProvider config={config}>
         <ToastProvider>
-          <GameDataGate config={config}>
+          <GameDataGate
+            config={config}
+            otherRuns={profiles.profiles.filter(({ id }) => id !== profiles.activeProfile.id)}
+            onSwitchRun={profiles.switchProfile}
+          >
             <AppContent
               {...profiles}
               profileOpen={profileOpen}
@@ -804,6 +808,8 @@ function AppContent({
               element={
                 <RouteView
                   settings={activeProfile.settings}
+                  opponentTeam={opponentTeam}
+                  onOpponentTeamChange={setOpponentTeam}
                   onSelectArea={(routeAreaId) => updateSettings({ routeAreaId })}
                 />
               }

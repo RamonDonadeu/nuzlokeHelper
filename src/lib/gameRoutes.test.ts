@@ -10,7 +10,7 @@ function routesWith(changes: Partial<GameRoutes['areas'][number]> = {}): GameRou
       {
         id: 'route-1',
         name: 'Route 1',
-        encounters: [{ species: 'pidgey', method: 'land', minLevel: 2, maxLevel: 4, rate: 50 }],
+        encounters: [{ species: 'pidgey', method: 'land', minLevel: 2, maxLevel: 4, rate: 100 }],
         trainers: [
           { id: 'rival-1', trainerClass: 'Rival', name: 'Blue', team: [{ species: 'eevee', level: 5 }] },
         ],
@@ -34,7 +34,10 @@ describe('findRouteProblems', () => {
       trainers: [{ id: 'x', trainerClass: '', name: 'X', team: [] }],
     })
     const repeated = { ...routesWith(), areas: [...routesWith().areas, ...routesWith().areas] }
-    for (const routes of [wrongLevels, empty, noTeam, repeated]) {
+    const wrongRates = routesWith({
+      encounters: [{ species: 'pidgey', method: 'land', minLevel: 2, maxLevel: 4, rate: 140 }],
+    })
+    for (const routes of [wrongRates, wrongLevels, empty, noTeam, repeated]) {
       expect(findRouteProblems(routes)).not.toEqual([])
     }
   })

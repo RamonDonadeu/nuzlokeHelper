@@ -11,18 +11,24 @@ interface AreaEncountersProps {
 
 export function AreaEncounters({ encounters, pokemon, onSelectPokemon }: AreaEncountersProps) {
   const { t, locale } = useI18n()
-  const groups = ENCOUNTER_METHODS.map((method) => ({
-    method,
-    encounters: encounters.filter((encounter) => encounter.method === method),
-  })).filter((group) => group.encounters.length > 0)
+  const groups = ENCOUNTER_METHODS.flatMap((method) => {
+    const ofMethod = encounters.filter((encounter) => encounter.method === method)
+    const parts = [...new Set(ofMethod.map((encounter) => encounter.part))]
+    return parts.map((part) => ({
+      key: `${method}-${part ?? 0}`,
+      title:
+        t(`route.method_${method}`) + (part ? ` · ${t('route.part', { number: part })}` : ''),
+      encounters: ofMethod.filter((encounter) => encounter.part === part),
+    }))
+  })
 
   return (
     <section>
       <h3>{t('route.wildPokemon')}</h3>
       {groups.length === 0 && <p className="muted">{t('route.noWildPokemon')}</p>}
       {groups.map((group) => (
-        <div key={group.method} className="route-method">
-          <h4 className="route-method-title">{t(`route.method_${group.method}`)}</h4>
+        <div key={group.key} className="route-method">
+          <h4 className="route-method-title">{group.title}</h4>
           <ul className="route-encounters">
             {group.encounters.map((encounter) => {
               const { species, minLevel, maxLevel, rate } = encounter
