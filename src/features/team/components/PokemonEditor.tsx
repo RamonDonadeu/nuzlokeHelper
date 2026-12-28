@@ -20,6 +20,7 @@ import {
   totalEvCount,
 } from '@/lib/stats'
 import { CatchPlaceField } from '@/features/team/components/CatchPlaceField'
+import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import { useI18n } from '@/i18n'
 import { MoveInput } from '@/features/search/components/MoveInput'
 import { useAbilityDescriptions } from '@/features/team/hooks/useAbilityDescriptions'
@@ -163,6 +164,7 @@ export function PokemonEditor({
   requestedMode,
 }: PokemonEditorProps) {
   const { t, locale } = useI18n()
+  const { mechanics } = useActiveGame()
   const [mode, setMode] = useState<EditorMode>(() => sessionEditorMode)
   const [showBaseStats, setShowBaseStats] = useState(() => sessionShowBaseStats)
   const [speciesAbilities, setSpeciesAbilities] = useState<PokemonAbility[]>([])
@@ -465,7 +467,7 @@ export function PokemonEditor({
         {loadingAbilities ? (
           <p className="muted">{t('editor.loadingAbilities')}</p>
         ) : speciesAbilities.length > 0 ? (
-          <div className="ability-list">
+          <div className="ability-list" hidden={!mechanics.hasAbilities}>
             <h4>{t('pokemon.abilities')}</h4>
             <ul>
               {speciesAbilities.map((speciesAbility) => {
@@ -530,7 +532,7 @@ export function PokemonEditor({
         </div>
       )}
 
-      <div className="editor-section">
+      <div className="editor-section" hidden={!mechanics.hasNatures}>
         <h3>{t('editor.nature')}</h3>
         <select
           value={nature}
@@ -545,7 +547,7 @@ export function PokemonEditor({
         </select>
       </div>
 
-      <div className="editor-section">
+      <div className="editor-section" hidden={!mechanics.hasAbilities}>
         <h3>{t('editor.ability')}</h3>
         {loadingAbilities ? (
           <p className="muted">{t('editor.loadingAbilities')}</p>

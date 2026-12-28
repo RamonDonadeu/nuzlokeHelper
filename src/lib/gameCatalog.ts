@@ -75,7 +75,71 @@ const OFFICIAL_GAMES: CatalogGame[] = [
   officialGame('legends-za', 'Legends: Z-A', 9, { hasAbilities: false }),
 ]
 
+interface UnofficialGame {
+  id: string
+  label: string
+  generation: number
+  pokemonGenerationScope?: number
+  mechanics?: Partial<GameMechanics>
+}
+
+const FAIRY: Partial<GameMechanics> = { hasFairyType: true, typeChart: 'gen6' }
+
+/** Learnsets and texts come from an official game of the same generation. */
+const VERSION_GROUP_OF_GENERATION: Record<number, string> = {
+  3: 'emerald',
+  4: 'platinum',
+  5: 'black-2-white-2',
+  6: 'omega-ruby-alpha-sapphire',
+  7: 'ultra-sun-ultra-moon',
+  8: 'sword-shield',
+  9: 'scarlet-violet',
+}
+
+function unofficialGame(kind: 'hackrom' | 'fangame', game: UnofficialGame): CatalogGame {
+  return {
+    kind,
+    pokemonGenerationScope: game.generation,
+    versionGroup: VERSION_GROUP_OF_GENERATION[game.generation],
+    ...game,
+  }
+}
+
+/** The generation is the one a hack plays with, not the one of the game it was built on. */
+const ROM_HACKS: CatalogGame[] = [
+  { id: 'ancestral-x', label: 'Ancestral X', generation: 6 },
+  { id: 'blaze-black-volt-white', label: 'Blaze Black / Volt White', generation: 5 },
+  {
+    id: 'blaze-black-2-volt-white-2-redux',
+    label: 'Blaze Black 2 / Volt White 2 Redux',
+    generation: 5,
+    mechanics: FAIRY,
+  },
+  { id: 'emerald-kaizo', label: 'Emerald Kaizo', generation: 3 },
+  { id: 'heart-and-soul', label: 'Heart & Soul', generation: 9 },
+  { id: 'inclement-emerald', label: 'Inclement Emerald', generation: 8 },
+  {
+    id: 'luminescent-platinum',
+    label: 'Luminescent Platinum',
+    generation: 8,
+  },
+  { id: 'photonic-sun-prismatic-moon', label: 'Photonic Sun / Prismatic Moon', generation: 7 },
+  { id: 'platinum-kaizo', label: 'Platinum Kaizo', generation: 4 },
+  { id: 'pokemon-null', label: 'Pokémon Null', generation: 9 },
+  { id: 'pokemon-unbound', label: 'Pokémon Unbound', generation: 8 },
+  { id: 'radical-red', label: 'Radical Red', generation: 9 },
+  { id: 'renegade-platinum', label: 'Renegade Platinum', generation: 4, mechanics: FAIRY },
+  { id: 'rising-ruby-sinking-sapphire', label: 'Rising Ruby / Sinking Sapphire', generation: 6 },
+  { id: 'run-and-bun', label: 'Run & Bun', generation: 8 },
+  { id: 'sacred-gold-storm-silver', label: 'Sacred Gold / Storm Silver', generation: 4 },
+  { id: 'sterling-silver', label: 'Sterling Silver', generation: 4 },
+  { id: 'vintage-white', label: 'Vintage White', generation: 5 },
+].map((game) => unofficialGame('hackrom', game))
+
 const FANGAMES: CatalogGame[] = [
+  unofficialGame('fangame', { id: 'pokemon-insurgence', label: 'Pokémon Insurgence', generation: 6 }),
+  unofficialGame('fangame', { id: 'pokemon-reborn', label: 'Pokémon Reborn', generation: 7 }),
+  unofficialGame('fangame', { id: 'pokemon-uranium', label: 'Pokémon Uranium', generation: 6 }),
   {
     id: 'pokemon-z',
     label: 'Pokémon Z (Eric Lostie)',
@@ -86,7 +150,11 @@ const FANGAMES: CatalogGame[] = [
   },
 ]
 
-export const GAME_CATALOG: readonly CatalogGame[] = [...OFFICIAL_GAMES, ...FANGAMES]
+export const GAME_CATALOG: readonly CatalogGame[] = [
+  ...OFFICIAL_GAMES,
+  ...ROM_HACKS,
+  ...FANGAMES,
+]
 
 const GAMES_BY_ID = new Map(GAME_CATALOG.map((game) => [game.id, game]))
 

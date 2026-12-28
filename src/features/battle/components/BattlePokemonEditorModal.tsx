@@ -30,6 +30,7 @@ import {
   MAX_IV,
   sortedNaturesForDisplay,
 } from '@/lib/stats'
+import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import { useI18n } from '@/i18n'
 import { STAT_KEYS, STAT_LABELS, type PokemonAbility, type PokemonStats } from '@/types/pokemon'
 import { formatPokemonName } from '@/types/pokemon'
@@ -116,6 +117,7 @@ export function BattlePokemonEditorModal({
 }: BattlePokemonEditorModalProps) {
   const defaultIvValue = String(defaultIv)
   const { t, locale } = useI18n()
+  const { mechanics } = useActiveGame()
   const maxLevel = Math.min(MAX_LEVEL_CAP, levelCap)
   const defaultLevel = editorDefaultLevel(existingSlot, levelCap)
   const [species, setSpecies] = useState(existingSlot?.name ?? '')
@@ -215,6 +217,7 @@ export function BattlePokemonEditorModal({
           const currentCanonical = canonicalAbilityName(prev)
           const matched = slugs.find((slug) => canonicalAbilityName(slug) === currentCanonical)
           if (matched) return canonicalAbilityName(matched)
+          if (prev && speciesSlug === existingSlot?.name) return prev
           if (slugs.length > 0) return canonicalAbilityName(slugs[0])
           return ''
         })
@@ -289,6 +292,10 @@ export function BattlePokemonEditorModal({
   }, [allowSpeciesEdit, open, existingSlot])
 
   if (!open) return null
+
+  const isListed = abilitySlugs.some((slug) => canonicalAbilityName(slug) === ability)
+  // An ability saved under another game stays, even when this one would not offer it.
+  const abilityOptions = ability && !isListed ? [ability, ...abilitySlugs] : abilitySlugs
 
   const setMove = (index: number, value: string) => {
     setMoves((prev) => prev.map((move, i) => (i === index ? value : move)))
@@ -563,7 +570,7 @@ export function BattlePokemonEditorModal({
                 </button>
               </div>
             </label>
-            <label className="control-group">
+            <label className="control-group" hidden={!mechanics.hasNatures}>
               <span className="control-label">{t('editor.nature')}</span>
               <select className="battle-editor-input" value={nature} onChange={(event) => setNature(event.target.value)}>
                 {natureOptions.map((value) => (
@@ -574,7 +581,7 @@ export function BattlePokemonEditorModal({
               </select>
             </label>
           </div>
-          <label className="control-group">
+          <label className="control-group" hidden={!mechanics.hasAbilities}>
             <span className="control-label">{t('battle.editorAbility')}</span>
             <select
               className="battle-editor-input"
@@ -592,7 +599,7 @@ export function BattlePokemonEditorModal({
                       : t('battle.editorAbilitySelectSpecies')}
                 </option>
               ) : (
-                abilitySlugs.map((slug) => {
+                abilityOptions.map((slug) => {
                   const speciesAbility = speciesAbilities.find((entry) => entry.slug === slug)
                   const label = getLocalizedAbilityName(slug, locale)
                   const hiddenSuffix = speciesAbility?.isHidden ? ` (${t('pokemon.hidden')})` : ''
@@ -606,7 +613,7 @@ export function BattlePokemonEditorModal({
               )}
             </select>
           </label>
-          <label className="control-group">
+          <label className="control-group" hidden={!mechanics.hasHeldItems}>
             <span className="control-label">{t('battle.editorItem')}</span>
             <div className="move-input-wrap battle-editor-input-wrap" ref={itemWrapRef}>
               <input

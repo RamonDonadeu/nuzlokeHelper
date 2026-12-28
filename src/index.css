@@ -4388,6 +4388,12 @@ button.evolution-card {
   color: var(--text);
 }
 
+.control-group[hidden],
+.ability-list[hidden],
+.editor-section[hidden] {
+  display: none;
+}
+
 .control-group {
   display: grid;
   gap: 0.25rem;
@@ -4486,6 +4492,10 @@ button.evolution-card {
 
 .game-picker-option[aria-current='true'] .game-picker-name::after {
   content: ' ✓';
+}
+
+.game-note {
+  font-size: 0.85rem;
 }
 
 .game-mechanics {

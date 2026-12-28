@@ -2,6 +2,7 @@ import type { Locale } from '@/i18n'
 import type { PokemonType } from '@/types/pokemon'
 import type { PokemonSlot } from '@/types/profile'
 import { findGameMove } from '@/lib/gameSpecies'
+import { applyGenerationToMove, getMoveTypeInGame } from '@/lib/generationRules'
 import { resolveMoveSlug } from '@/lib/localizedNames'
 import { compareVersionGroups } from '@/lib/versionGroups'
 
@@ -60,10 +61,11 @@ export function getCachedMoveDetails(moveName: string): MoveDetails | null {
   return withGameMove(slug, detailsMemoryCache.get(slug) ?? null)
 }
 
-/** The active game's own values win; its made-up moves have nothing in PokeAPI to add to. */
+/** The active game's own values win, then those of its generation; its made-up moves have nothing in PokeAPI to add to. */
 function withGameMove(slug: string, official: MoveDetails | null): MoveDetails | null {
   const move = findGameMove(slug)
-  if (!move || (!official && !move.name)) return official
+  if (!move) return official && applyGenerationToMove(slug, official)
+  if (!official && !move.name) return null
   const { type, damageClass, power, accuracy, pp } = move
   const base = official ?? {
     slug: move.slug,
@@ -234,7 +236,7 @@ export async function resolveMoveTypes(moveNames: string[]): Promise<Map<string,
       continue
     }
     if (memoryCache.has(slug)) {
-      result.set(name, memoryCache.get(slug) ?? null)
+      result.set(name, getMoveTypeInGame(slug, memoryCache.get(slug) ?? null))
       continue
     }
     toFetch.push(name)
@@ -248,7 +250,7 @@ export async function resolveMoveTypes(moveNames: string[]): Promise<Map<string,
       const type = details?.type ?? null
       detailsMemoryCache.set(slug, details)
       memoryCache.set(slug, type)
-      result.set(name, type)
+      result.set(name, getMoveTypeInGame(slug, type))
     }),
   )
 

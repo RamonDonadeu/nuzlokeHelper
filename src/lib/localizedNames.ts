@@ -1,5 +1,6 @@
 import { formatPokemonName } from '@/types/pokemon'
 import type { Locale } from '@/i18n'
+import { isAbilityInGame, isMoveInGame } from '@/lib/generationRules'
 import bundledAbilityNames from '@/data/abilityNames.json'
 
 const POKEAPI_BASE = 'https://pokeapi.co/api/v2'
@@ -495,7 +496,7 @@ export async function searchMoves(
 
   const matches: MoveSearchResult[] = []
   for (const entry of moveIndex.bySlug.values()) {
-    if (!moveMatchesQuery(entry.slug, normalized)) continue
+    if (!isMoveInGame(entry.slug) || !moveMatchesQuery(entry.slug, normalized)) continue
     matches.push({
       slug: entry.slug,
       displayName: locale === 'es' ? entry.es : entry.en,
@@ -553,7 +554,7 @@ export async function searchAbilities(
 
   const matches: AbilitySearchResult[] = []
   for (const entry of abilityIndex.bySlug.values()) {
-    if (!localizedEntryMatches(entry, normalized)) continue
+    if (!isAbilityInGame(entry.slug) || !localizedEntryMatches(entry, normalized)) continue
     matches.push({
       slug: entry.slug,
       displayName: locale === 'es' ? entry.es : entry.en,

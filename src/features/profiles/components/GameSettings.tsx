@@ -1,9 +1,10 @@
 import { GamePicker } from '@/features/profiles/components/GamePicker'
 import { useI18n } from '@/i18n'
 import { getGenerationMechanics, getProfileMechanics } from '@/lib/gameMechanics'
+import { hasGameSpecies } from '@/lib/gameSpecies'
 import { GENERATION_OPTIONS } from '@/lib/versionGroups'
 import type { GameMechanics, TypeChartVersion } from '@/types/game'
-import type { CustomProfileConfig, ProfileConfig } from '@/types/profile'
+import { getProfileGame, type CustomProfileConfig, type ProfileConfig } from '@/types/profile'
 
 interface GameSettingsProps {
   config: ProfileConfig
@@ -115,6 +116,9 @@ function MechanicsSummary({ mechanics }: { mechanics: GameMechanics }) {
 }
 
 export function GameSettings({ config, onChange }: GameSettingsProps) {
+  const { t } = useI18n()
+  const game = getProfileGame(config)
+  const usesOfficialData = game && game.kind !== 'official' && !hasGameSpecies(game.id)
   return (
     <>
       <GamePicker config={config} onChange={onChange} />
@@ -123,6 +127,7 @@ export function GameSettings({ config, onChange }: GameSettingsProps) {
       ) : (
         <MechanicsSummary mechanics={getProfileMechanics(config)} />
       )}
+      {usesOfficialData && <p className="muted game-note">{t('profile.officialDataNote')}</p>}
     </>
   )
 }

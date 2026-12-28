@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { applyGameData, findSlotsToSync } from '@/features/profiles/lib/gameDataSync'
-import { getActiveGameSpeciesId } from '@/lib/gameSpecies'
+import { getActiveDataKey } from '@/lib/activeGameData'
 import { fetchPokemon } from '@/lib/pokeapi'
 import type { PokemonSummary } from '@/types/pokemon'
 import type { RunProfile } from '@/types/profile'
@@ -17,7 +17,7 @@ export function useGameDataSync(
   const attempted = useRef(new Set<string>())
 
   useEffect(() => {
-    const gameId = getActiveGameSpeciesId()
+    const gameId = getActiveDataKey()
     const names = new Set(
       findSlotsToSync(profile, gameId)
         .map((slot) => slot.name)

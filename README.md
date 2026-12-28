@@ -125,9 +125,9 @@ Or: `npm run docker:prod` (uses `docker-compose.yml` → http://localhost:8080).
 
 ## Data notes
 
-- Stats and typings come from **PokeAPI** (mainline games through modern generations).
+- Stats, typings and moves come from **PokeAPI**, adjusted to the generation of the run (`node scripts/generate-generation-history.mjs` refreshes the table).
 - The type chart follows the run's game: Gen 1, Gen 2–5 or Gen 6+.
-- Hackroms use closest mainline equivalent + manual profile settings; hack-specific learnsets/stats overrides are Phase 2.
+- ROM hacks use the official data of the generation they play with, plus the Fairy type and physical/special split of each hack. Their own stats and learnsets need a data pack.
 
 ## Game data packs
 

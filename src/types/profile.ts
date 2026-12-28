@@ -64,7 +64,7 @@ export interface PokemonSlot {
   moves?: string[]
   /** Current evolution stage species id (may differ from speciesId if evolved) */
   currentSpeciesId: number
-  /** Catalog game whose own data the types and base stats come from; absent for PokeAPI data. */
+  /** Data the types and base stats come from: a game's own or a generation's; absent for today's. */
   statsGameId?: string
   caughtAt?: CatchPlace
 }

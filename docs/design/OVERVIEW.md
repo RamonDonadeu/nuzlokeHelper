@@ -18,6 +18,7 @@ Nuzlocke Helper is a browser app that helps play a Nuzlocke run: team and boxes,
 - `src/data/games/<id>/`: data packs (`routes.json`, `species.json`), loaded only when that game is open.
 - `scripts/convert-essentials.mjs`: builds a pack from a local copy of a Pokémon Essentials game.
 - `src/lib/gameSpecies.ts`: holds the active pack outside React.
+- `src/lib/generationRules.ts`: types, stats, moves and content of older generations, from `src/data/generationHistory.json`; applied on top of PokeAPI when the game has no pack.
 - `src/app/components/GameDataGate.tsx`: renders the app only once the loaded pack matches the run.
 - `src/features/profiles/hooks/useGameDataSync.ts`: saved Pokémon carry `statsGameId`; when the run's game changes, this hook corrects their types and base stats.
 - `src/features/route/` and `src/lib/areaCatches.ts`: the Route tab and the catch rules per area.
@@ -28,8 +29,7 @@ Nuzlocke Helper is a browser app that helps play a Nuzlocke run: team and boxes,
 
 ## Open questions
 
-- Official games still use today's PokeAPI types, stats, moves and suggestions, whatever their generation. Planned in MyJira NH-7, NH-8 and NH-11.
-- ROM hacks are not in the catalog yet (NH-9).
+- ROM hacks and fangames other than Pokémon Z use official Pokémon data and have no routes yet.
 - Which game gets route data next.
 
 ## Decision log
