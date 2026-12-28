@@ -75,7 +75,18 @@ const OFFICIAL_GAMES: CatalogGame[] = [
   officialGame('legends-za', 'Legends: Z-A', 9, { hasAbilities: false }),
 ]
 
-export const GAME_CATALOG: readonly CatalogGame[] = OFFICIAL_GAMES
+const FANGAMES: CatalogGame[] = [
+  {
+    id: 'pokemon-z',
+    label: 'Pokémon Z (Eric Lostie)',
+    kind: 'fangame',
+    generation: 9,
+    pokemonGenerationScope: 9,
+    versionGroup: 'scarlet-violet',
+  },
+]
+
+export const GAME_CATALOG: readonly CatalogGame[] = [...OFFICIAL_GAMES, ...FANGAMES]
 
 const GAMES_BY_ID = new Map(GAME_CATALOG.map((game) => [game.id, game]))
 
