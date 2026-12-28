@@ -27,9 +27,19 @@ function kindOf(option: PickerOption | undefined): GameKind | null {
   return option && option !== 'custom' ? option.kind : null
 }
 
+function toCustomConfig(config: ProfileConfig): ProfileConfig {
+  const game = getProfileGame(config)
+  if (!game) return config.kind === 'custom' ? config : DEFAULT_CUSTOM_CONFIG
+  return {
+    kind: 'custom',
+    baseGeneration: game.generation,
+    pokemonGenerationScope: game.pokemonGenerationScope,
+    ...(game.mechanics ? { mechanics: game.mechanics } : {}),
+  }
+}
+
 function toConfig(option: PickerOption, current: ProfileConfig): ProfileConfig {
-  if (option !== 'custom') return { kind: 'game', gameId: option.id }
-  return current.kind === 'custom' ? current : DEFAULT_CUSTOM_CONFIG
+  return option === 'custom' ? toCustomConfig(current) : { kind: 'game', gameId: option.id }
 }
 
 export function GamePicker({ config, onChange }: GamePickerProps) {
@@ -44,12 +54,14 @@ export function GamePicker({ config, onChange }: GamePickerProps) {
 
   const options = useMemo<PickerOption[]>(() => [...searchGames(query), 'custom'], [query])
   const currentGame = getProfileGame(config)
-  const currentLabel = currentGame ? getGameLabel(currentGame, locale) : t('profile.customGame')
+  const unlistedLabel = config.kind === 'game' ? config.gameId : t('profile.customGame')
+  const currentLabel = currentGame ? getGameLabel(currentGame, locale) : unlistedLabel
   const currentKey = config.kind === 'game' ? config.gameId : 'custom'
 
   useEffect(() => {
     if (!open) return
     inputRef.current?.focus()
+    popupRef.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'center' })
     popupRef.current?.scrollIntoView({ block: 'nearest' })
   }, [open])
 
@@ -70,6 +82,9 @@ export function GamePicker({ config, onChange }: GamePickerProps) {
     resetKey: query,
     onSelect: select,
   })
+
+  const hasMatches = options.length > 1
+  const canSelectWithEnter = highlightedIndex >= 0 || (hasMatches && query.trim() !== '')
 
   return (
     <div
@@ -108,8 +123,12 @@ export function GamePicker({ config, onChange }: GamePickerProps) {
             placeholder={t('profile.gameSearch')}
             aria-label={t('profile.gameSearch')}
             onChange={(event) => setQuery(event.target.value)}
-            onKeyDown={handleKeyDown}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' && !canSelectWithEnter) event.preventDefault()
+              else handleKeyDown(event)
+            }}
           />
+          {!hasMatches && <p className="muted">{t('profile.gameNoMatches')}</p>}
           <ul ref={listRef} className="game-picker-list">
             {options.map((option, index) => {
               const kind = kindOf(option)
@@ -123,7 +142,7 @@ export function GamePicker({ config, onChange }: GamePickerProps) {
                   <button
                     type="button"
                     className={`game-picker-option${index === highlightedIndex ? ' is-highlighted' : ''}`}
-                    aria-current={key === currentKey}
+                    aria-current={key === currentKey ? 'true' : undefined}
                     onClick={() => select(option)}
                   >
                     <span className="game-picker-name">

@@ -4255,6 +4255,7 @@ button.evolution-card {
 }
 
 .profile-settings-body {
+  padding-right: 0.5rem;
   overflow-y: auto;
   padding-top: 0.75rem;
   display: grid;
@@ -4446,7 +4447,18 @@ button.evolution-card {
 .game-picker-list {
   max-height: 16rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
   list-style: none;
+}
+
+/* The custom game stays in view below the scrolling games. */
+.game-picker-list li:last-child {
+  position: sticky;
+  bottom: 0;
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
 }
 
 .game-picker-group {
@@ -4468,7 +4480,12 @@ button.evolution-card {
 }
 
 .game-picker-option[aria-current='true'] {
+  background: color-mix(in srgb, var(--primary) 12%, var(--bg-elevated));
   box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.game-picker-option[aria-current='true'] .game-picker-name::after {
+  content: ' ✓';
 }
 
 .game-mechanics {

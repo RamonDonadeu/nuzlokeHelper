@@ -18,10 +18,12 @@ const TYPE_CHART_LABELS: Record<TypeChartVersion, string> = {
 
 function GenerationSelect({
   label,
+  hint,
   value,
   onChange,
 }: {
   label: string
+  hint?: string
   value: number
   onChange: (generation: number) => void
 }) {
@@ -35,6 +37,7 @@ function GenerationSelect({
           </option>
         ))}
       </select>
+      {hint && <span className="control-label">{hint}</span>}
     </label>
   )
 }
@@ -55,6 +58,7 @@ function CustomGameFields({
     <>
       <GenerationSelect
         label={t('profile.baseGen')}
+        hint={t('profile.baseGenHint')}
         value={config.baseGeneration}
         onChange={(baseGeneration) =>
           onChange({ ...config, baseGeneration, mechanics: undefined })
