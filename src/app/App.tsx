@@ -804,6 +804,8 @@ function AppContent({
               element={
                 <RouteView
                   settings={activeProfile.settings}
+                  opponentTeam={opponentTeam}
+                  onOpponentTeamChange={setOpponentTeam}
                   onSelectArea={(routeAreaId) => updateSettings({ routeAreaId })}
                 />
               }

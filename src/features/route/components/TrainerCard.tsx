@@ -11,6 +11,8 @@ import type { PokemonSummary } from '@/types/pokemon'
 interface TrainerCardProps {
   trainer: GameTrainer
   pokemon: Map<string, PokemonSummary>
+  loading: boolean
+  onFight: () => void
 }
 
 function TeamMember({ member, summary }: { member: TrainerPokemon; summary?: PokemonSummary }) {
@@ -43,7 +45,7 @@ function TeamMember({ member, summary }: { member: TrainerPokemon; summary?: Pok
   )
 }
 
-export function TrainerCard({ trainer, pokemon }: TrainerCardProps) {
+export function TrainerCard({ trainer, pokemon, loading, onFight }: TrainerCardProps) {
   const { t } = useI18n()
   const topLevel = Math.max(...trainer.team.map((member) => member.level))
   return (
@@ -62,6 +64,17 @@ export function TrainerCard({ trainer, pokemon }: TrainerCardProps) {
           })}
         </span>
         <span className="muted">{t('team.level', { level: topLevel })}</span>
+        <button
+          type="button"
+          className={`btn btn-sm${trainer.boss ? ' btn-primary' : ''}`}
+          disabled={loading}
+          onClick={(event) => {
+            event.preventDefault()
+            onFight()
+          }}
+        >
+          {t(loading ? 'route.fightLoading' : 'route.fight')}
+        </button>
       </summary>
       <ul className="route-team">
         {trainer.team.map((member, index) => (
