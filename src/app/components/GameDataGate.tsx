@@ -6,13 +6,23 @@ import {
   getActiveGameSpeciesId,
   hasGameSpecies,
 } from '@/lib/gameSpecies'
-import { getProfileGame, type ProfileConfig } from '@/types/profile'
+import { getProfileGame, type ProfileConfig, type RunProfile } from '@/types/profile'
 
 /**
  * Lookups read the active game's species outside React, so the app only renders once they match the
  * run, and starts afresh when they change.
  */
-export function GameDataGate({ config, children }: { config: ProfileConfig; children: ReactNode }) {
+export function GameDataGate({
+  config,
+  otherRuns,
+  onSwitchRun,
+  children,
+}: {
+  config: ProfileConfig
+  otherRuns: RunProfile[]
+  onSwitchRun: (profileId: string) => void
+  children: ReactNode
+}) {
   const { t } = useI18n()
   const game = getProfileGame(config)
   const neededId = game && hasGameSpecies(game.id) ? game.id : null
@@ -48,6 +58,11 @@ export function GameDataGate({ config, children }: { config: ProfileConfig; chil
         <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>
           {t('game.reload')}
         </button>
+        {otherRuns.map((run) => (
+          <button key={run.id} type="button" className="btn" onClick={() => onSwitchRun(run.id)}>
+            {t('game.openRun', { name: run.name })}
+          </button>
+        ))}
       </div>
     )
   }

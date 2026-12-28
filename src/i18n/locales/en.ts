@@ -120,6 +120,7 @@ export const en: TranslationKey = {
     loading: 'Loading game data…',
     loadError: "The game's data could not be loaded. Your run is safe.",
     reload: 'Reload',
+    openRun: 'Open {{name}}',
   },
   profile: {
     switch: 'Profile',

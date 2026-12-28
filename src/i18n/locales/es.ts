@@ -96,6 +96,7 @@ export const es: TranslationKey = {
     loading: 'Cargando los datos del juego…',
     loadError: 'No se han podido cargar los datos del juego. Tu partida está a salvo.',
     reload: 'Recargar',
+    openRun: 'Abrir {{name}}',
   },
   profile: {
     switch: 'Perfil',
