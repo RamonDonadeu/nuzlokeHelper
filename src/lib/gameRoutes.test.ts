@@ -46,6 +46,24 @@ describe('shipped route data', () => {
     expect(await loadGameRoutes('missing')).toBeNull()
   })
 
+  it('has the first gym of Pokémon Z as the game defines it', async () => {
+    const routes = await loadGameRoutes('pokemon-z')
+    const leader = routes?.areas
+      .flatMap((area) => area.trainers)
+      .find((trainer) => trainer.id === 'lider1-canola-0')
+    expect(leader?.boss).toBe(true)
+    expect(leader?.team[0]).toEqual({
+      species: 'croagunk',
+      level: 14,
+      abilities: ['dry-skin'],
+      item: 'payapa-berry',
+      moves: ['fake-out', 'rock-smash', 'sucker-punch', 'venoshock'],
+      nature: 'Quirky',
+      iv: 10,
+      ev: 21,
+    })
+  })
+
   it('is valid for every game that has it', async () => {
     for (const { id } of GAME_CATALOG.filter((game) => hasGameRoutes(game.id))) {
       const routes = await loadGameRoutes(id)
