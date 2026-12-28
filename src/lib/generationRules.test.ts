@@ -1,7 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { getActiveDataKey } from '@/lib/activeGameData'
 import { getProfileGenerationRules } from '@/lib/gameMechanics'
-import { applyGenerationToPokemon, setActiveGenerationRules } from '@/lib/generationRules'
+import {
+  applyGenerationToMove,
+  applyGenerationToPokemon,
+  setActiveGenerationRules,
+  type MoveValues,
+} from '@/lib/generationRules'
 import type { PokemonSummary, PokemonType } from '@/types/pokemon'
 import type { ProfileConfig } from '@/types/profile'
 
@@ -69,5 +74,45 @@ describe('Pokémon per generation', () => {
     playGame('scarlet-violet')
     expect(applyGenerationToPokemon(KIRLIA)).toEqual(KIRLIA)
     expect(getActiveDataKey()).toBeNull()
+  })
+})
+
+describe('moves per generation', () => {
+  const move = (type: PokemonType, damageClass: MoveValues['damageClass'], power = 80): MoveValues => ({
+    type,
+    damageClass,
+    power,
+    accuracy: 100,
+    pp: 15,
+  })
+
+  it('takes the category from the type before the split', () => {
+    playGame('emerald')
+    expect(applyGenerationToMove('shadow-ball', move('ghost', 'special')).damageClass).toBe('physical')
+    expect(applyGenerationToMove('crunch', move('dark', 'physical')).damageClass).toBe('special')
+    expect(applyGenerationToMove('toxic', move('poison', 'status')).damageClass).toBe('status')
+    playGame('platinum')
+    expect(applyGenerationToMove('crunch', move('dark', 'physical')).damageClass).toBe('physical')
+  })
+
+  it('gives back old types and power', () => {
+    playGame('red-blue')
+    expect(applyGenerationToMove('bite', move('dark', 'physical', 60)).type).toBe('normal')
+    playGame('emerald')
+    expect(applyGenerationToMove('bite', move('dark', 'physical', 60)).type).toBe('dark')
+    expect(applyGenerationToMove('surf', move('water', 'special', 90)).power).toBe(95)
+    expect(applyGenerationToMove('charm', move('fairy', 'status')).type).toBe('normal')
+    playGame('x-y')
+    expect(applyGenerationToMove('surf', move('water', 'special', 90)).power).toBe(90)
+  })
+
+  it('uses the category of each move in a hack with the split', () => {
+    play({
+      kind: 'custom',
+      baseGeneration: 3,
+      pokemonGenerationScope: 9,
+      mechanics: { hasPhysicalSpecialSplit: true },
+    })
+    expect(applyGenerationToMove('crunch', move('dark', 'physical')).damageClass).toBe('physical')
   })
 })

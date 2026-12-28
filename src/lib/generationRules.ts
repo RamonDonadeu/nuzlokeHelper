@@ -105,6 +105,16 @@ export function applyGenerationToMove<T extends MoveValues>(slug: string, move: 
   }
 }
 
+export function getMoveTypeInGame(slug: string, type: PokemonType | null): PokemonType | null {
+  return applyGenerationToMove(slug, {
+    type,
+    power: null,
+    accuracy: null,
+    pp: null,
+    damageClass: null,
+  }).type
+}
+
 function isWithin(generation: number | undefined): boolean {
   return !active || generation === undefined || generation <= active.contentGeneration
 }
