@@ -98,13 +98,23 @@ function readLevelMoves(value, moveIndex) {
   return moves
 }
 
+/** Methods whose number is also a level, besides the ones called Level. */
+const LEVEL_METHODS = new Set([
+  'AtkDefEqual',
+  'AttackGreater',
+  'Cascoon',
+  'DefenseGreater',
+  'Ninjask',
+  'Silcoon',
+])
+
 function readEvolutions(value, slugOf) {
   const parts = value ? value.split(',') : []
   const evolutions = []
   for (let index = 0; index + 1 < parts.length; index += 3) {
     const to = slugOf(parts[index])
     if (!to) continue
-    const isLevel = parts[index + 1].startsWith('Level')
+    const isLevel = parts[index + 1].startsWith('Level') || LEVEL_METHODS.has(parts[index + 1])
     const level = isLevel ? Number(parts[index + 2]) : Number.NaN
     evolutions.push({ to, method: parts[index + 1], ...(level > 0 ? { level } : {}) })
   }
