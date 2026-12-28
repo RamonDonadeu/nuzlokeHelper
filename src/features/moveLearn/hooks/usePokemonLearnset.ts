@@ -27,25 +27,28 @@ export function usePokemonLearnset(slot: PokemonSlot | null) {
       return
     }
 
-    const controller = new AbortController()
+    // The request is shared with other callers, so leaving must not abort it.
+    let cancelled = false
     setLoading(true)
     setError(null)
 
-    void fetchPokemonLearnset(identifier, { signal: controller.signal })
+    void fetchPokemonLearnset(identifier)
       .then((data) => {
-        if (!controller.signal.aborted) {
+        if (!cancelled) {
           setLearnset(data)
           setLoading(false)
         }
       })
       .catch((err: unknown) => {
-        if (controller.signal.aborted) return
+        if (cancelled) return
         setLearnset(null)
         setLoading(false)
         setError(err instanceof Error ? err.message : 'Failed to load learnset')
       })
 
-    return () => controller.abort()
+    return () => {
+      cancelled = true
+    }
   }, [identifier])
 
   return { learnset, loading, error }
