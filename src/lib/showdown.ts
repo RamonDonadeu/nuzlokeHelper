@@ -127,40 +127,27 @@ export function splitShowdownBlocks(text: string): string[] {
   return blocks
 }
 
-function parseHeaderLine(header: string): Pick<ParsedShowdownSet, 'name' | 'nickname' | 'item'> {
-  const trimmed = header.trim()
+function toSpeciesSlug(name: string): string {
+  return name.trim().toLowerCase().replace(/\s+/g, '-')
+}
 
-  // Nickname (Species) @ Item — item is optional (including bare trailing @)
-  const nicknameMatch = trimmed.match(/^(.+?)\s*\(([^)]+)\)(?:\s*@(?:\s*(.*))?)?$/)
+/** Reads `Nickname (Species) (Gender) @ Item`, where only the species is required. */
+function parseHeaderLine(header: string): Pick<ParsedShowdownSet, 'name' | 'nickname' | 'item'> {
+  const atIndex = header.search(/(?:^|\s)@[^@]*$/)
+  const itemPart = atIndex >= 0 ? header.slice(header.indexOf('@', atIndex) + 1) : undefined
+  const namePart = (atIndex >= 0 ? header.slice(0, atIndex) : header)
+    .trim()
+    .replace(/\s*\([MFN]\)$/i, '')
+
+  const nicknameMatch = namePart.match(/^(.+?)\s*\(([^)]+)\)$/)
   if (nicknameMatch) {
     return {
       nickname: nicknameMatch[1].trim(),
-      name: nicknameMatch[2].trim().toLowerCase().replace(/\s+/g, '-'),
-      item: parseItem(nicknameMatch[3]),
-    }
-  }
-
-  const atIndex = trimmed.indexOf('@')
-  if (atIndex >= 0) {
-    const namePart = trimmed.slice(0, atIndex).trim()
-    const itemPart = trimmed.slice(atIndex + 1).trim()
-    const parenFallback = namePart.match(/^(.+?)\s*\(([^)]+)\)$/)
-    if (parenFallback) {
-      return {
-        nickname: parenFallback[1].trim(),
-        name: parenFallback[2].trim().toLowerCase().replace(/\s+/g, '-'),
-        item: parseItem(itemPart),
-      }
-    }
-    return {
-      name: namePart.toLowerCase().replace(/\s+/g, '-'),
+      name: toSpeciesSlug(nicknameMatch[2]),
       item: parseItem(itemPart),
     }
   }
-
-  return {
-    name: trimmed.toLowerCase().replace(/\s+/g, '-'),
-  }
+  return { name: toSpeciesSlug(namePart), item: parseItem(itemPart) }
 }
 
 export function parseShowdownPaste(text: string): ParsedShowdownSet[] {

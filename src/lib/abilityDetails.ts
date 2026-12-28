@@ -1,3 +1,4 @@
+import { keepShownLanguages } from '@/lib/shownLanguages'
 import type { Locale } from '@/i18n'
 
 import {
@@ -144,7 +145,7 @@ function parseAbilityDetails(data: PokeApiAbility): CachedAbilityDetails {
 
     shortEffectEn,
 
-    flavorEntries,
+    flavorEntries: keepShownLanguages(flavorEntries),
 
   }
 
@@ -415,6 +416,12 @@ function persistEntry(entry: CachedAbilityDetails): void {
 
 
     existing.entries[entry.slug] = entry
+
+    for (const stored of Object.values(existing.entries)) {
+
+      stored.flavorEntries = keepShownLanguages(stored.flavorEntries)
+
+    }
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(existing))
 

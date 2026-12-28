@@ -1,105 +1,72 @@
+import { useEffect } from 'react'
+import { useI18n } from '@/i18n'
+import type { EvolutionCondition } from '@/lib/evolution'
+import { displayItemName, getLocalizedPokemonNameBySlug } from '@/lib/localizedNames'
 import type { EvolutionChoice } from '@/types/profile'
 
-import { useI18n } from '@/i18n'
-
-
-
 interface EvolutionPromptProps {
-
   choice: EvolutionChoice
-
   onEvolve: (optionIndex: number) => void
-
   onDismiss: () => void
-
 }
-
-
 
 export function EvolutionPrompt({ choice, onEvolve, onDismiss }: EvolutionPromptProps) {
-
-  const { t } = useI18n()
-
-  const name = choice.options[0]?.displayName ?? ''
-
+  const { t, locale } = useI18n()
   const isManual = choice.source === 'manual'
+  const name = choice.pokemonName
 
-  const showLevelChange = choice.fromLevel !== choice.toLevel
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onDismiss()
+    }
+    document.addEventListener('keydown', closeOnEscape)
+    return () => document.removeEventListener('keydown', closeOnEscape)
+  }, [onDismiss])
 
-
+  const describe = ({ kind, level, item, timeOfDay }: EvolutionCondition): string => {
+    const itemName = item && displayItemName(item, locale)
+    if (kind === 'level') return t('evolution.byLevel', { level: level ?? '' })
+    if (kind === 'item' && itemName) return t('evolution.byItem', { item: itemName })
+    if (kind === 'trade') {
+      return itemName ? t('evolution.byTradeWith', { item: itemName }) : t('evolution.byTrade')
+    }
+    if (kind === 'friendship') {
+      if (timeOfDay === 'day') return t('evolution.byFriendshipDay')
+      return t(timeOfDay === 'night' ? 'evolution.byFriendshipNight' : 'evolution.byFriendship')
+    }
+    return t(kind === 'move' ? 'evolution.byMove' : 'evolution.byOther')
+  }
 
   return (
-
     <div className="modal-backdrop" role="dialog" aria-modal="true">
-
-      <div className="modal card">
-
-        <h3>
-
-          {isManual && choice.options.length > 1
-
-            ? t('evolution.chooseTitle')
-
-            : t('evolution.prompt', { name })}
-
-        </h3>
-
-        {showLevelChange && (
-
+      <div className="modal card evolution-dialog">
+        <h3>{t(isManual ? 'evolution.manualTitle' : 'evolution.prompt', { name })}</h3>
+        {choice.fromLevel !== choice.toLevel && (
           <p className="muted">
-
-            Lv {choice.fromLevel} → {choice.toLevel}
-
+            {t('team.level', { level: choice.fromLevel })} → {choice.toLevel}
           </p>
-
         )}
-
-
-
-        {!isManual && choice.options.length > 1 && <p>{t('evolution.pickStage')}</p>}
-
-
+        {choice.options.length > 1 && <p>{t('evolution.pickStage')}</p>}
 
         <div className="evolution-options">
-
-          {choice.options.map((opt, index) => (
-
+          {choice.options.map((option, index) => (
             <button
-
-              key={opt.speciesId}
-
+              key={option.speciesId}
               type="button"
-
               className="evolution-option btn"
-
               onClick={() => onEvolve(index)}
-
             >
-
-              <img src={opt.sprite} alt="" />
-
-              <span>{opt.displayName}</span>
-
+              <img src={option.sprite} alt="" />
+              <span>{getLocalizedPokemonNameBySlug(option.name, locale)}</span>
+              <span className="muted evolution-condition">{describe(option.condition)}</span>
             </button>
-
           ))}
-
         </div>
 
-
-
         <button type="button" className="btn btn-ghost btn-block" onClick={onDismiss}>
-
-          {isManual ? t('evolution.cancel') : t('evolution.no')}
-
+          {t(isManual ? 'evolution.cancel' : 'evolution.no')}
         </button>
-
       </div>
-
     </div>
-
   )
-
 }
-
-

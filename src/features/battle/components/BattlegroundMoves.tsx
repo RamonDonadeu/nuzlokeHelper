@@ -15,6 +15,7 @@ import {
 } from '@/lib/moveTypes'
 import { formatMultiplier, getDefensiveMultiplier } from '@/lib/typeChart'
 import { useActiveGame } from '@/shared/hooks/useActiveGame'
+import { TypeBadge } from '@/shared/components/TypeBadge'
 import type { PokemonType } from '@/types/pokemon'
 import type { PokemonSlot } from '@/types/profile'
 
@@ -145,9 +146,11 @@ function MoveGrid({
               className={['battleground-move-cell', effectClass].join(' ')}
             >
               <div className="battleground-move-top">
-                <span className={`type-badge type-${moveType ?? 'unknown'}`}>
-                  {moveType ?? '?'}
-                </span>
+                {moveType ? (
+                  <TypeBadge type={moveType} />
+                ) : (
+                  <span className="type-badge type-unknown">?</span>
+                )}
                 {showTargetIcons && moveType && isDamaging ? (
                   <MoveTargetIcons
                     targets={defenderTargets!}

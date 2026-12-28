@@ -5,6 +5,7 @@ import type { PokemonSlot } from '@/types/profile'
 import { PCComparison } from '@/features/pc/components/PCComparison'
 import { useEvolutionBadges } from '@/features/team/hooks/useBoxEvolutionBadges'
 import { useI18n } from '@/i18n'
+import { TypeBadge } from '@/shared/components/TypeBadge'
 
 type PCSubView = 'box' | 'death'
 
@@ -108,9 +109,7 @@ export function PCView({
                 )}
                 <div className="type-row">
                   {member.types.map((type) => (
-                    <span key={type} className={`type-badge type-${type}`}>
-                      {type}
-                    </span>
+                    <TypeBadge key={type} type={type} />
                   ))}
                 </div>
               </button>

@@ -8,6 +8,8 @@ export type TranslationKey = {
   box: Record<string, string>
   profile: Record<string, string>
   game: Record<string, string>
+  typeNames: Record<string, string>
+  storage: Record<string, string>
   learnset: Record<string, string>
   route: Record<string, string>
   search: Record<string, string>
@@ -40,6 +42,10 @@ export const en: TranslationKey = {
     moves: 'Moves',
   },
   team: {
+    faintConfirmTitle: 'Mark as fainted?',
+    faintConfirm: '{{name}} will go to the death box.',
+    faintConfirmNoRevival:
+      '{{name}} will go to the death box. This run does not allow reviving.',
     title: 'Your Team',
     slots: '{{count}}/{{max}} slots',
     avgBst: 'avg BST {{value}}',
@@ -149,6 +155,30 @@ export const en: TranslationKey = {
     special: 'Spec.',
     none: 'None in this game.',
     error: 'The moves could not be loaded. Close and open this section to try again.',
+  },
+  storage: {
+    saveFailed:
+      'Your changes are not being saved: the browser has no space left or blocks storage. Export your roster from the profile settings before closing.',
+  },
+  typeNames: {
+    normal: 'Normal',
+    fire: 'Fire',
+    water: 'Water',
+    electric: 'Electric',
+    grass: 'Grass',
+    ice: 'Ice',
+    fighting: 'Fighting',
+    poison: 'Poison',
+    ground: 'Ground',
+    flying: 'Flying',
+    psychic: 'Psychic',
+    bug: 'Bug',
+    rock: 'Rock',
+    ghost: 'Ghost',
+    dragon: 'Dragon',
+    dark: 'Dark',
+    steel: 'Steel',
+    fairy: 'Fairy',
   },
   game: {
     loading: 'Loading game data…',
@@ -348,6 +378,8 @@ export const en: TranslationKey = {
     fitReason_bad_mixed: 'lowers an attacking stat or speed',
   },
   editor: {
+    nickname: 'Nickname',
+    nicknamePlaceholder: 'No nickname',
     backToRoute: 'Back to the route',
     caughtAt: 'Caught in',
     caughtIn: 'caught in {{place}}',
@@ -422,11 +454,20 @@ export const en: TranslationKey = {
     defMemberSafe: 'Neutral to {{type}} ({{mult}})',
   },
   evolution: {
+    manualTitle: 'Evolve {{name}}',
+    byLevel: 'Level {{level}}',
+    byItem: 'With {{item}}',
+    byTrade: 'By trade',
+    byTradeWith: 'By trade, holding {{item}}',
+    byFriendship: 'By friendship',
+    byFriendshipDay: 'By friendship, by day',
+    byFriendshipNight: 'By friendship, at night',
+    byMove: 'Knowing a certain move',
+    byOther: 'Special condition',
     prompt: 'Did {{name}} evolve?',
     yes: 'Yes, evolve',
     no: 'No, stay as is',
-    pickStage: 'Choose evolution',
-    chooseTitle: 'Choose evolution',
+    pickStage: 'What does it evolve into?',
     cancel: 'Cancel',
   },
   locale: 'Language',

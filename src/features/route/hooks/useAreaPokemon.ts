@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { ensureEditorIndexes } from '@/lib/localizedNames'
 import { fetchPokemon } from '@/lib/pokeapi'
 import type { GameArea } from '@/types/gameRoutes'
 import type { PokemonSummary } from '@/types/pokemon'
@@ -13,20 +12,6 @@ function listAreaSpecies(area: GameArea): string[] {
 /** Sprites and types of every Pokémon in the area. Missing entries are still loading or failed. */
 export function useAreaPokemon(area: GameArea): Map<string, PokemonSummary> {
   const [pokemon, setPokemon] = useState<Map<string, PokemonSummary>>(new Map())
-  const [, setNamesReady] = useState(false)
-
-  useEffect(() => {
-    let cancelled = false
-    void ensureEditorIndexes().then(
-      () => {
-        if (!cancelled) setNamesReady(true)
-      },
-      () => undefined,
-    )
-    return () => {
-      cancelled = true
-    }
-  }, [])
 
   useEffect(() => {
     let cancelled = false

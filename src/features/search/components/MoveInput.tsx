@@ -5,6 +5,7 @@ import { useSuggestionKeyboard } from '@/shared/hooks/useSuggestionKeyboard'
 import { canonicalMoveName, displayMoveName } from '@/lib/localizedNames'
 import { fetchMoveDetails, getCachedMoveDetails } from '@/lib/moveTypes'
 import type { PokemonType } from '@/types/pokemon'
+import { TypeBadge } from '@/shared/components/TypeBadge'
 
 interface MoveInputProps {
   value: string
@@ -126,14 +127,11 @@ export const MoveInput = forwardRef<HTMLInputElement, MoveInputProps>(function M
     onSelect: (result) => handleSelect(result.canonicalName),
   })
 
-  const handleBlur = () => {
-    window.setTimeout(() => {
-      if (wrapRef.current?.contains(document.activeElement)) return
-      setFocused(false)
-      if (commitOnBlur) {
-        commitValue(text)
-      }
-    }, 150)
+  // Committed at once: by the next click the form may already belong to another Pokémon.
+  const handleBlur = (event: React.FocusEvent) => {
+    if (wrapRef.current?.contains(event.relatedTarget)) return
+    setFocused(false)
+    if (commitOnBlur) commitValue(text)
   }
 
   return (
@@ -234,7 +232,7 @@ export const MoveInput = forwardRef<HTMLInputElement, MoveInputProps>(function M
           )}
         </div>
         {isBattle && showTypeBadge && moveType ? (
-          <span className={`type-badge type-${moveType}`}>{moveType}</span>
+          <TypeBadge type={moveType} />
         ) : null}
       </div>
     </label>

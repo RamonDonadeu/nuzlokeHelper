@@ -4741,9 +4741,18 @@ button.evolution-card {
     height: 32px;
   }
 
-  .pokemon-card-actions {
+  .pokemon-card .pokemon-header {
+    flex-wrap: wrap;
+  }
+
+  .pokemon-card .pokemon-card-actions {
+    flex: 1 0 100%;
     flex-direction: row;
     flex-wrap: wrap;
+  }
+
+  .pokemon-card .pokemon-card-actions .btn {
+    flex: 1 1 auto;
   }
 
   .pc-grid {
@@ -6851,4 +6860,33 @@ tr.threatened-row td:first-child {
 
 .learnset-row--later {
   color: var(--muted);
+}
+
+.save-failed {
+  padding: 0.6rem 1rem;
+  background: #7f1d1d;
+  color: #fff;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.evolution-condition {
+  margin-left: auto;
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.evolution-dialog {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 2rem);
+}
+
+.evolution-dialog .evolution-options {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.evolution-dialog .evolution-option {
+  padding-block: 0.15rem;
 }

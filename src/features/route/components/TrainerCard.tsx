@@ -7,6 +7,7 @@ import {
 import { moveLabel } from '@/lib/moveLabel'
 import type { GameTrainer, TrainerPokemon, TrainerVariant } from '@/types/gameRoutes'
 import type { PokemonSummary } from '@/types/pokemon'
+import { TypeBadge } from '@/shared/components/TypeBadge'
 
 interface TrainerCardProps {
   trainer: GameTrainer
@@ -28,9 +29,7 @@ function TeamMember({ member, summary }: { member: TrainerPokemon; summary?: Pok
           <strong>{routePokemonName(member.species, locale)}</strong>{' '}
           <span className="muted">{t('team.level', { level: member.level })}</span>{' '}
           {summary?.types.map((type) => (
-            <span key={type} className={`type-badge type-${type}`}>
-              {type}
-            </span>
+            <TypeBadge key={type} type={type} />
           ))}
         </p>
         <p>

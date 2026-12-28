@@ -95,10 +95,6 @@ export function teamHasAnyMoves(team: PokemonSlot[]): boolean {
   return team.some((member) => (member.moves ?? []).some((move) => move.trim().length > 0))
 }
 
-export function formatThreatTypes(types: PokemonType[]): string {
-  return types.join(' / ')
-}
-
 export { formatMultiplier }
 
 export function candidateDisplayName(candidate: PokemonSummary): string {

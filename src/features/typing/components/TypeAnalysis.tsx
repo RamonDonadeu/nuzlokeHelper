@@ -15,6 +15,7 @@ import {
 import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import type { PokemonSlot } from '@/types/profile'
 import type { PokemonType } from '@/types/pokemon'
+import { TypeBadge } from '@/shared/components/TypeBadge'
 
 interface TypeAnalysisProps {
   team: PokemonSlot[]
@@ -173,9 +174,7 @@ function DefenseCoverageView({
                     <ul className="coverage-type-badges">
                       {quads.map((entry) => (
                         <li key={entry.attackType}>
-                          <span className={`type-badge type-${entry.attackType}`}>
-                            {entry.attackType}
-                          </span>
+                          <TypeBadge type={entry.attackType} />
                           <span className="coverage-threat-mult coverage-defense-x4">
                             {formatMultiplier(entry.multiplier)}
                           </span>
@@ -202,9 +201,7 @@ function DefenseCoverageView({
                     <ul className="coverage-type-badges">
                       {immunities.map((entry) => (
                         <li key={entry.attackType}>
-                          <span className={`type-badge type-${entry.attackType}`}>
-                            {entry.attackType}
-                          </span>
+                          <TypeBadge type={entry.attackType} />
                         </li>
                       ))}
                     </ul>
@@ -229,7 +226,7 @@ function DefenseCoverageView({
             <ul className="coverage-type-badges">
               {uncoveredDefenderTypes.map((defenderType) => (
                 <li key={defenderType}>
-                  <span className={`type-badge type-${defenderType}`}>{defenderType}</span>
+                  <TypeBadge type={defenderType} />
                 </li>
               ))}
             </ul>
@@ -252,7 +249,7 @@ function DefenseCoverageView({
             return {
               className: defenseTierClass(null),
               label: multiplierCellLabel(null),
-              title: t('types.defMemberUnknown', { type: rowType }),
+              title: t('types.defMemberUnknown', { type: t(`typeNames.${rowType}`) }),
             }
           }
           const titleKey =
@@ -270,7 +267,7 @@ function DefenseCoverageView({
           return {
             className: defenseTierClass(multiplier),
             label: multiplierCellLabel(multiplier),
-            title: t(titleKey, { type: rowType, mult: formatMultiplier(multiplier) }),
+            title: t(titleKey, { type: t(`typeNames.${rowType}`), mult: formatMultiplier(multiplier) }),
           }
         }}
       />
@@ -333,7 +330,7 @@ function CoverageMatrix<M extends { slotId: string; name: string; sprite: string
             {rows.map((row) => (
               <tr key={row.type}>
                 <th scope="row" className="matrix-type-col">
-                  <span className={`type-badge type-${row.type} matrix-type-label`}>{row.type}</span>
+                  <TypeBadge type={row.type} className="matrix-type-label" />
                 </th>
                 {members.map((member, index) => {
                   const multiplier = row.memberMultipliers[index]

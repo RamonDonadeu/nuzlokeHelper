@@ -7,10 +7,7 @@ import { getDefensiveWeaknessGroups } from '@/lib/typeChart'
 import type { MoveDetails } from '@/lib/moveTypes'
 import type { PokemonType } from '@/types/pokemon'
 import type { PokemonSlot } from '@/types/profile'
-
-function TypeBadge({ type }: { type: PokemonType }) {
-  return <span className={`type-badge type-${type}`}>{type}</span>
-}
+import { TypeBadge } from '@/shared/components/TypeBadge'
 
 function WeaknessTypes({ quadruple, double }: { quadruple: PokemonType[]; double: PokemonType[] }) {
   const { t } = useI18n()

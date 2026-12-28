@@ -1,5 +1,5 @@
 import { RoleNatureBadges } from '@/features/team/components/RoleNatureBadges'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { EvolutionStage, PokemonAbility, PokemonStats } from '@/types/pokemon'
 import { STAT_KEYS, STAT_LABELS } from '@/types/pokemon'
 import type { PokemonSlot, SlotListName } from '@/types/profile'
@@ -24,6 +24,8 @@ import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import { useI18n } from '@/i18n'
 import { MoveInput } from '@/features/search/components/MoveInput'
 import { useAbilityDescriptions } from '@/features/team/hooks/useAbilityDescriptions'
+import { NicknameField } from '@/features/team/components/NicknameField'
+import { useHasPossibleEvolution } from '@/features/team/hooks/useHasPossibleEvolution'
 import { useEvolutionBadges } from '@/features/team/hooks/useBoxEvolutionBadges'
 import {
   canonicalAbilityName,
@@ -33,6 +35,7 @@ import {
   getLocalizedPokemonNameBySlug,
   resolveAbilitySlug,
 } from '@/lib/localizedNames'
+import { TypeBadge } from '@/shared/components/TypeBadge'
 
 interface PokemonEditorProps {
   slot: PokemonSlot
@@ -244,20 +247,24 @@ export function PokemonEditor({
   const evTotal = totalEvCount(parsedEvs)
   const evOverCap = evTotal > MAX_EV_TOTAL
 
+  const pendingSave = useRef<(() => void) | null>(null)
+
   useEffect(() => {
+    pendingSave.current = null
     if (evOverCap) return
     if (draftMatchesSlot(slot, ivDraft, evDraft, nature, ability, moves)) return
 
-    const timer = window.setTimeout(() => {
-      if (evOverCap) return
-      const patch = buildEditorPatch(ivDraft, evDraft, nature, ability, moves)
-      if (!draftMatchesSlot(slot, ivDraft, evDraft, nature, ability, moves)) {
-        onSave(patch)
-      }
-    }, AUTO_SAVE_MS)
-
+    const save = () => {
+      pendingSave.current = null
+      onSave(buildEditorPatch(ivDraft, evDraft, nature, ability, moves))
+    }
+    pendingSave.current = save
+    const timer = window.setTimeout(save, AUTO_SAVE_MS)
     return () => window.clearTimeout(timer)
   }, [slot, ivDraft, evDraft, nature, ability, moves, evOverCap, onSave])
+
+  // Leaving before the timer fires must not lose the last edit.
+  useEffect(() => () => pendingSave.current?.(), [slot.slotId])
 
   const baseStats = slot.baseStats ?? EMPTY_BASE_STATS
   const slotTypes = normalizePokemonTypes(slot.types)
@@ -297,7 +304,9 @@ export function PokemonEditor({
     [canShowEvolution, slot.slotId, slot.name, slot.level],
   )
   const evolvableSlotIds = useEvolutionBadges(evolutionBadgeSlots)
-  const canEvolve = canShowEvolution && evolvableSlotIds.has(slot.slotId)
+  const isLevelReached = canShowEvolution && evolvableSlotIds.has(slot.slotId)
+  const hasPossibleEvolution = useHasPossibleEvolution(slot.name, slot.level)
+  const canEvolve = canShowEvolution && hasPossibleEvolution
 
   const handleIvChange = (key: keyof PokemonStats, value: string) => {
     setIvDraft((prev) => ({ ...prev, [key]: value }))
@@ -388,9 +397,7 @@ export function PokemonEditor({
             </p>
             <div className="type-row">
               {slotTypes.map((type) => (
-                <span key={type} className={`type-badge type-${type}`}>
-                  {type}
-                </span>
+                <TypeBadge key={type} type={type} />
               ))}
             </div>
           </div>
@@ -512,7 +519,9 @@ export function PokemonEditor({
       <>
       {canEvolve && onEvolve && (
         <div className="editor-evolution-row">
-          <span className="editor-evolve-badge">{t('editor.canEvolve')}</span>
+          {isLevelReached && (
+            <span className="editor-evolve-badge">{t('editor.canEvolve')}</span>
+          )}
           <button
             type="button"
             className="btn btn-sm editor-evolve-btn"
@@ -525,6 +534,11 @@ export function PokemonEditor({
 
       {list !== 'opponentTeam' && (
         <div className="editor-section profile-form">
+          <NicknameField
+            key={slot.slotId}
+            value={slot.nickname}
+            onChange={(nickname) => onSave({ nickname })}
+          />
           <CatchPlaceField
             value={slot.caughtAt}
             onChange={(caughtAt) => onSave({ caughtAt })}

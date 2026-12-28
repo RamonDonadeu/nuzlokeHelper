@@ -1,3 +1,4 @@
+import { keepShownLanguages } from '@/lib/shownLanguages'
 import type { Locale } from '@/i18n'
 import { resolveItemSlug } from '@/lib/localizedNames'
 
@@ -37,7 +38,10 @@ function loadDetailsStorageCache(): void {
     if (!raw) return
     const parsed = JSON.parse(raw) as Record<string, ItemDetails | null>
     for (const [slug, details] of Object.entries(parsed)) {
-      detailsMemoryCache.set(slug, details)
+      detailsMemoryCache.set(
+        slug,
+        details && { ...details, flavorEntries: keepShownLanguages(details.flavorEntries) },
+      )
     }
   } catch {
     // ignore
@@ -83,7 +87,7 @@ async function fetchItemDetailsBySlug(slug: string, signal?: AbortSignal): Promi
     name: data.name ?? slug,
     category: data.category?.name ?? null,
     shortEffectEn,
-    flavorEntries,
+    flavorEntries: keepShownLanguages(flavorEntries),
   }
 }
 

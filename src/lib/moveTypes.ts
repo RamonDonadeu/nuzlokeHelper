@@ -4,6 +4,7 @@ import type { PokemonSlot } from '@/types/profile'
 import { findGameMove } from '@/lib/gameSpecies'
 import { applyGenerationToMove, getMoveTypeInGame } from '@/lib/generationRules'
 import { resolveMoveSlug } from '@/lib/localizedNames'
+import { keepShownLanguages } from '@/lib/shownLanguages'
 import { compareVersionGroups } from '@/lib/versionGroups'
 
 const POKEAPI_BASE = 'https://pokeapi.co/api/v2'
@@ -120,7 +121,10 @@ function loadDetailsStorageCache(): void {
     if (!raw) return
     const parsed = JSON.parse(raw) as Record<string, MoveDetails | null>
     for (const [slug, details] of Object.entries(parsed)) {
-      detailsMemoryCache.set(slug, details)
+      detailsMemoryCache.set(
+        slug,
+        details && { ...details, flavorEntries: keepShownLanguages(details.flavorEntries) },
+      )
       if (details?.type) {
         memoryCache.set(slug, details.type)
       }
@@ -188,7 +192,7 @@ async function fetchMoveDetailsBySlug(slug: string, signal?: AbortSignal): Promi
         ? damageClass
         : null,
     shortEffectEn,
-    flavorEntries,
+    flavorEntries: keepShownLanguages(flavorEntries),
   }
 }
 

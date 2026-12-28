@@ -2,14 +2,13 @@ import { useI18n } from '@/i18n'
 import { getStabCoverage } from '@/lib/typeChart'
 import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import type { PokemonType } from '@/types/pokemon'
+import { TypeBadge } from '@/shared/components/TypeBadge'
 
 function TypeList({ types }: { types: PokemonType[] }) {
   return (
     <span className="type-row">
       {types.map((type) => (
-        <span key={type} className={`type-badge type-${type}`}>
-          {type}
-        </span>
+        <TypeBadge key={type} type={type} />
       ))}
     </span>
   )

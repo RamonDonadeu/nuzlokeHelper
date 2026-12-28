@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
-import { ensureMoveIndex } from '@/lib/localizedNames'
+import { ensureEditorIndexes } from '@/lib/localizedNames'
 
-/** Renders again once move names can be shown in the player's language. */
-export function useMoveNames(): void {
+/** Renders again once moves and items can be shown in the player's language. */
+export function useNameIndexes(): void {
   const [, setReady] = useState(false)
 
   useEffect(() => {
     let cancelled = false
-    ensureMoveIndex().then(
+    ensureEditorIndexes().then(
       () => {
         if (!cancelled) setReady(true)
       },

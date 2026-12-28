@@ -18,10 +18,11 @@ import { fetchPokemon } from '@/lib/pokeapi'
 import {
   canonicalAbilityName,
   displayItemName,
+  canonicalItemName,
+  canonicalMoveName,
   displayMoveName,
   ensureEditorIndexes,
   getLocalizedAbilityName,
-  resolveItemSlug,
 } from '@/lib/localizedNames'
 import {
   defaultNature,
@@ -252,10 +253,13 @@ export function BattlePokemonEditorModal({
     setSpeciesFocused(false)
   }, [])
 
-  const selectItem = useCallback((canonicalName: string) => {
-    setItem(canonicalName)
-    setItemFocused(false)
-  }, [])
+  const selectItem = useCallback(
+    (canonicalName: string) => {
+      setItem(displayItemName(canonicalName, locale))
+      setItemFocused(false)
+    },
+    [locale],
+  )
 
   const speciesResetKey = `${speciesQuery}\0${speciesResults.map((result) => result.name).join('\0')}`
   const itemResetKey = `${itemQuery}\0${itemResults.map((result) => result.slug).join('\0')}`
@@ -377,8 +381,8 @@ export function BattlePokemonEditorModal({
         ivs: parseStatDraft(ivDraft),
         evs: parseStatDraft(evDraft),
         ability: canonicalAbilityName(ability.trim()) || undefined,
-        item: item.trim() || undefined,
-        moves: moves.map((move) => move.trim()).filter(Boolean),
+        item: canonicalItemName(item) || undefined,
+        moves: moves.map((move) => canonicalMoveName(move.trim())).filter(Boolean),
       }
       onSubmit(nextSlot)
     } catch {
@@ -388,10 +392,7 @@ export function BattlePokemonEditorModal({
     }
   }
 
-  const normalizeItemInput = (value: string) => {
-    const slug = resolveItemSlug(value)
-    return slug ? slug : value.trim()
-  }
+  const normalizeItemInput = (value: string) => displayItemName(value.trim(), locale)
 
   const handleBlurWithDelay = (
     setFocused: (value: boolean) => void,

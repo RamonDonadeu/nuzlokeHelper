@@ -120,3 +120,41 @@ describe('profile game lookups', () => {
     expect([getProfileGeneration(custom), getProfileVersionGroup(custom)]).toEqual([5, 'gen-5'])
   })
 })
+
+describe('saving when the storage is full', () => {
+  function limitStorage(maxLength: number) {
+    const entries: Record<string, string> = {}
+    const size = () => Object.values(entries).join('').length
+    Object.defineProperties(entries, {
+      getItem: { value: (key: string) => entries[key] ?? null },
+      removeItem: { value: (key: string) => delete entries[key] },
+      setItem: {
+        value: (key: string, value: string) => {
+          if (size() - (entries[key]?.length ?? 0) + value.length > maxLength) throw new Error('quota')
+          entries[key] = value
+        },
+      },
+    })
+    vi.stubGlobal('localStorage', entries)
+    return entries
+  }
+
+  it('drops the caches to make room for the runs', () => {
+    const entries = limitStorage(3000)
+    entries['nuzlokeHelper:moveDetails:v2'] = 'x'.repeat(2900)
+    entries.other = 'kept'
+    const state = loadAppState()
+    expect(saveAppState(state)).toBe(true)
+    expect(entries[STORAGE_KEY]).toBe(JSON.stringify(state))
+    expect(Object.keys(entries).sort()).toEqual([STORAGE_KEY, 'other'].sort())
+  })
+
+  it('reports it instead of failing, and keeps the last saved run', () => {
+    const entries = limitStorage(1000)
+    const state = loadAppState()
+    const saved = entries[STORAGE_KEY]
+    const huge = { ...state, profiles: [{ ...state.profiles[0], name: 'x'.repeat(2000) }] }
+    expect(saveAppState(huge)).toBe(false)
+    expect(entries[STORAGE_KEY]).toBe(saved)
+  })
+})
