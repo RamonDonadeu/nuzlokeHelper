@@ -1,6 +1,7 @@
 import type { EvolutionStage } from '@/types/pokemon'
 import { useI18n } from '@/i18n'
 import { getLocalizedPokemonNameBySlug } from '@/lib/localizedNames'
+import { TypeBadge } from '@/shared/components/TypeBadge'
 
 interface EvolutionLineProps {
   evolutions: EvolutionStage[]
@@ -36,9 +37,7 @@ export function EvolutionLine({
               <strong>{stageDisplayName}</strong>
               <div className="type-row">
                 {stage.types.map((type) => (
-                  <span key={type} className={`type-badge type-${type}`}>
-                    {type}
-                  </span>
+                  <TypeBadge key={type} type={type} />
                 ))}
               </div>
               <p>BST {stage.totalStats}</p>

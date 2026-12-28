@@ -13,6 +13,7 @@ import {
   getLocalizedPokemonNameBySlug,
   getSpeciesSlugFromUrl,
 } from '@/lib/localizedNames'
+import { TypeBadge } from '@/shared/components/TypeBadge'
 
 interface PokemonCardProps {
   pokemon: PokemonSummary
@@ -65,9 +66,7 @@ export function PokemonCard({
           <p className="muted">#{pokemon.id.toString().padStart(4, '0')}</p>
           <div className="type-row">
             {pokemon.types.map((type) => (
-              <span key={type} className={`type-badge type-${type}`}>
-                {type}
-              </span>
+              <TypeBadge key={type} type={type} />
             ))}
           </div>
           {pokemon.alternateFormNames && pokemon.alternateFormNames.length > 0 && (

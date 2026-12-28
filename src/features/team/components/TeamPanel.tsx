@@ -6,6 +6,7 @@ import { calculateAllStats } from '@/lib/stats'
 import { totalStats } from '@/types/pokemon'
 import { useEvolutionBadges } from '@/features/team/hooks/useBoxEvolutionBadges'
 import { useI18n } from '@/i18n'
+import { TypeBadge } from '@/shared/components/TypeBadge'
 
 interface TeamPanelProps {
   team: PokemonSlot[]
@@ -158,9 +159,7 @@ export function TeamPanel({
                     </span>
                     <span className="type-row">
                       {member.types.map((type) => (
-                        <span key={type} className={`type-badge type-${type}`}>
-                          {type}
-                        </span>
+                        <TypeBadge key={type} type={type} />
                       ))}
                     </span>
                   </div>

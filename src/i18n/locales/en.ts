@@ -8,6 +8,7 @@ export type TranslationKey = {
   box: Record<string, string>
   profile: Record<string, string>
   game: Record<string, string>
+  typeNames: Record<string, string>
   storage: Record<string, string>
   learnset: Record<string, string>
   route: Record<string, string>
@@ -154,6 +155,26 @@ export const en: TranslationKey = {
   storage: {
     saveFailed:
       'Your changes are not being saved: the browser has no space left or blocks storage. Export your roster from the profile settings before closing.',
+  },
+  typeNames: {
+    normal: 'Normal',
+    fire: 'Fire',
+    water: 'Water',
+    electric: 'Electric',
+    grass: 'Grass',
+    ice: 'Ice',
+    fighting: 'Fighting',
+    poison: 'Poison',
+    ground: 'Ground',
+    flying: 'Flying',
+    psychic: 'Psychic',
+    bug: 'Bug',
+    rock: 'Rock',
+    ghost: 'Ghost',
+    dragon: 'Dragon',
+    dark: 'Dark',
+    steel: 'Steel',
+    fairy: 'Fairy',
   },
   game: {
     loading: 'Loading game data…',

@@ -7,7 +7,7 @@ import { fetchPokemonLearnset, type PokemonMoveLearnEntry } from '@/lib/learnset
 import { groupLearnset, type LearnsetOwner, type LevelMoveStatus } from '@/lib/learnsetGroups'
 import { moveLabel } from '@/lib/moveLabel'
 import { useActiveGame } from '@/shared/hooks/useActiveGame'
-import { useMoveNames } from '@/shared/hooks/useMoveNames'
+import { TypeBadge } from '@/shared/components/TypeBadge'
 
 const STATUS_LABELS: Record<LevelMoveStatus, string> = {
   known: 'learnset.known',
@@ -61,7 +61,7 @@ function MoveTable({ rows, showStatus }: { rows: MoveRow[]; showStatus: boolean 
                   )}
                 </td>
                 <td>
-                  {move?.type && <span className={`type-badge type-${move.type}`}>{move.type}</span>}
+                  {move?.type && <TypeBadge type={move.type} />}
                 </td>
                 <td>
                   {move && (move.power ?? '—')}
@@ -84,7 +84,6 @@ function LearnsetContent({ pokemonName, owner }: { pokemonName: string; owner?: 
   const { versionGroup } = useActiveGame()
   const [learnset, setLearnset] = useState<PokemonMoveLearnEntry[] | null>(null)
   const [failed, setFailed] = useState(false)
-  useMoveNames()
 
   useEffect(() => {
     let cancelled = false

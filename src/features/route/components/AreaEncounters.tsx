@@ -2,6 +2,7 @@ import { useI18n } from '@/i18n'
 import { formatLevels, routePokemonName } from '@/features/route/lib/routeNames'
 import { ENCOUNTER_METHODS, type WildEncounter } from '@/types/gameRoutes'
 import type { PokemonSummary } from '@/types/pokemon'
+import { TypeBadge } from '@/shared/components/TypeBadge'
 
 interface AreaEncountersProps {
   encounters: WildEncounter[]
@@ -62,9 +63,7 @@ export function AreaEncounters({
                     </span>
                     <span className="route-types">
                       {summary?.types.map((type) => (
-                        <span key={type} className={`type-badge type-${type}`}>
-                          {type}
-                        </span>
+                        <TypeBadge key={type} type={type} />
                       ))}
                     </span>
                   </button>

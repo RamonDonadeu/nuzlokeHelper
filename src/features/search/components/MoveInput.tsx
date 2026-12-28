@@ -5,6 +5,7 @@ import { useSuggestionKeyboard } from '@/shared/hooks/useSuggestionKeyboard'
 import { canonicalMoveName, displayMoveName } from '@/lib/localizedNames'
 import { fetchMoveDetails, getCachedMoveDetails } from '@/lib/moveTypes'
 import type { PokemonType } from '@/types/pokemon'
+import { TypeBadge } from '@/shared/components/TypeBadge'
 
 interface MoveInputProps {
   value: string
@@ -234,7 +235,7 @@ export const MoveInput = forwardRef<HTMLInputElement, MoveInputProps>(function M
           )}
         </div>
         {isBattle && showTypeBadge && moveType ? (
-          <span className={`type-badge type-${moveType}`}>{moveType}</span>
+          <TypeBadge type={moveType} />
         ) : null}
       </div>
     </label>

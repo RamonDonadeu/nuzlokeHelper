@@ -28,6 +28,7 @@ import type { MoveDetails } from '@/lib/moveTypes'
 import { formatMultiplier, multiplierTier } from '@/lib/typeChart'
 import type { PokemonType } from '@/types/pokemon'
 import type { PokemonSlot } from '@/types/profile'
+import { TypeBadge } from '@/shared/components/TypeBadge'
 
 function collectPrepMoveNames(
   enemies: PokemonSlot[],
@@ -69,10 +70,6 @@ interface BattlePrepPanelProps {
   started: boolean
   mode?: BattlePrepPanelMode
   defaultTab?: BattlePrepTab
-}
-
-function TypeBadge({ type }: { type: PokemonType }) {
-  return <span className={`type-badge type-${type}`}>{type}</span>
 }
 
 export function BattlePrepPanel({

@@ -1,3 +1,4 @@
+import { TypeBadge } from '@/shared/components/TypeBadge'
 import { useI18n } from '@/i18n'
 import { displayMoveName } from '@/lib/localizedNames'
 import { getMoveDescription, type MoveDetails } from '@/lib/moveTypes'
@@ -29,9 +30,11 @@ export function MoveDetailCard({ move, displayName, compact }: MoveDetailCardPro
     <div className={`move-detail-grid${compact ? ' move-detail-grid-compact' : ''}`}>
       <div className="move-detail-name-row">
         <strong>{moveName}</strong>
-        <span className={`type-badge type-${move.type ?? 'unknown'}`}>
-          {move.type ?? t('search.moveUnknown')}
-        </span>
+        {move.type ? (
+          <TypeBadge type={move.type} />
+        ) : (
+          <span className="type-badge type-unknown">?</span>
+        )}
       </div>
       <p className="muted move-detail-line">
         {t('search.moveDamageClass')}: {damageClassLabel(move.damageClass, t)}

@@ -7,7 +7,6 @@ const POKEAPI_BASE = 'https://pokeapi.co/api/v2'
 const CACHE_VERSION = 2
 const STORAGE_KEY = 'nuzlokeHelper:localizedNames:v2'
 const BATCH_SIZE = 25
-const LIST_LIMIT = 5000
 
 export interface LocalizedEntry {
   slug: string
@@ -23,9 +22,6 @@ interface NameIndex {
 interface CachedPayload {
   version: number
   species: LocalizedEntry[]
-  moves: LocalizedEntry[]
-  abilities: LocalizedEntry[]
-  items: LocalizedEntry[]
   pokemonSpeciesMap: Record<string, string>
 }
 
@@ -58,8 +54,6 @@ export function hydrateIndexesFromStorage(): void {
   if (!cache) return
 
   if (cache.species.length) speciesIndex = buildIndex(cache.species)
-  if (cache.moves.length) moveIndex = buildIndex(cache.moves)
-  if (cache.items.length) itemIndex = buildIndex(cache.items)
   if (cache.pokemonSpeciesMap && Object.keys(cache.pokemonSpeciesMap).length > 0) {
     pokemonSpeciesMap = new Map(Object.entries(cache.pokemonSpeciesMap))
   }
@@ -79,22 +73,24 @@ function buildIndex(entries: LocalizedEntry[]): NameIndex {
   const bySlug = new Map<string, LocalizedEntry>()
   const aliasToSlug = new Map<string, string>()
 
+  const addAliases = (slug: string, aliases: string[]) => {
+    for (const alias of aliases) {
+      const key = normalizeForMatch(alias)
+      if (key && !aliasToSlug.has(key)) aliasToSlug.set(key, slug)
+    }
+  }
+
   for (const entry of entries) {
     bySlug.set(entry.slug, entry)
-    const aliases = new Set([
+    addAliases(entry.slug, [
       entry.slug,
       entry.en,
-      entry.es,
       formatPokemonName(entry.slug),
       entry.en.replace(/\s+/g, '-'),
     ])
-    for (const alias of aliases) {
-      const key = normalizeForMatch(alias)
-      if (key && !aliasToSlug.has(key)) {
-        aliasToSlug.set(key, entry.slug)
-      }
-    }
   }
+  // Runs store English names, so a Spanish name never takes the place of an English one.
+  for (const entry of entries) addAliases(entry.slug, [entry.es])
 
   return { bySlug, aliasToSlug }
 }
@@ -112,9 +108,6 @@ function readCache(): CachedPayload | null {
     return {
       version: CACHE_VERSION,
       species: parsed.species ?? [],
-      moves: parsed.moves ?? [],
-      abilities: parsed.abilities ?? [],
-      items: parsed.items ?? [],
       pokemonSpeciesMap: parsed.pokemonSpeciesMap ?? {},
     }
   } catch {
@@ -143,10 +136,6 @@ interface PokeApiListPage {
   next: string | null
 }
 
-interface PokeApiResourceList {
-  results: Array<{ name: string }>
-}
-
 async function fetchAllResourceUrls(path: string): Promise<string[]> {
   const urls: string[] = []
   let nextUrl: string | null = `${POKEAPI_BASE}/${path}?limit=100`
@@ -160,20 +149,10 @@ async function fetchAllResourceUrls(path: string): Promise<string[]> {
   return urls
 }
 
-async function fetchAllResourceNames(path: string): Promise<string[]> {
-  const page = await fetchJson<PokeApiResourceList>(`${POKEAPI_BASE}/${path}?limit=${LIST_LIMIT}`)
-  return page.results.map((entry) => entry.name)
-}
-
 function localizedFromResource(data: PokeApiNamedResource): LocalizedEntry {
   const en = data.names.find((entry) => entry.language.name === 'en')?.name ?? formatPokemonName(data.name)
   const es = data.names.find((entry) => entry.language.name === 'es')?.name ?? en
   return { slug: data.name, en, es }
-}
-
-function localizedFromSlug(slug: string): LocalizedEntry {
-  const display = formatPokemonName(slug)
-  return { slug, en: display, es: display }
 }
 
 async function fetchLocalizedEntries(urls: string[]): Promise<LocalizedEntry[]> {
@@ -231,9 +210,6 @@ export async function ensureSpeciesIndex(): Promise<void> {
     writeCache({
       version: CACHE_VERSION,
       species: entries,
-      moves: existing?.moves ?? [],
-      abilities: existing?.abilities ?? [],
-      items: existing?.items ?? [],
       pokemonSpeciesMap: existing?.pokemonSpeciesMap ?? {},
     })
   })()
@@ -241,32 +217,23 @@ export async function ensureSpeciesIndex(): Promise<void> {
   return speciesLoadPromise
 }
 
-export async function ensureMoveIndex(): Promise<void> {
-  if (moveIndex) return
-  if (moveLoadPromise) return moveLoadPromise
+/** Pairs of slug and Spanish name; English is written from the slug, as runs store it. */
+type SpanishNames = Array<[slug: string, es: string]>
 
-  moveLoadPromise = (async () => {
-    const cache = readCache()
-    if (cache?.moves.length) {
-      moveIndex = buildIndex(cache.moves)
-      return
-    }
+function buildSpanishIndex(names: SpanishNames): NameIndex {
+  return buildIndex(names.map(([slug, es]) => ({ slug, en: formatPokemonName(slug), es })))
+}
 
-    const names = await fetchAllResourceNames('move')
-    const entries = names.map(localizedFromSlug)
-    moveIndex = buildIndex(entries)
-
-    const existing = readCache()
-    writeCache({
-      version: CACHE_VERSION,
-      species: existing?.species ?? [],
-      moves: entries,
-      abilities: existing?.abilities ?? [],
-      items: existing?.items ?? [],
-      pokemonSpeciesMap: existing?.pokemonSpeciesMap ?? {},
-    })
-  })()
-
+export function ensureMoveIndex(): Promise<void> {
+  moveLoadPromise ??= import('@/data/moveNames.json').then(
+    (names) => {
+      moveIndex = buildSpanishIndex(names.default as SpanishNames)
+    },
+    (error: unknown) => {
+      moveLoadPromise = null
+      throw error
+    },
+  )
   return moveLoadPromise
 }
 
@@ -302,9 +269,6 @@ export async function ensurePokemonSpeciesMap(pokemonSlugs: string[]): Promise<v
     writeCache({
       version: CACHE_VERSION,
       species: existing?.species ?? [],
-      moves: existing?.moves ?? [],
-      abilities: existing?.abilities ?? [],
-      items: existing?.items ?? [],
       pokemonSpeciesMap: Object.fromEntries(map.entries()),
     })
   })()
@@ -317,32 +281,16 @@ export async function ensureSearchIndexes(): Promise<void> {
   hydrateIndexesFromStorage()
 }
 
-export async function ensureItemIndex(): Promise<void> {
-  if (itemIndex) return
-  if (itemLoadPromise) return itemLoadPromise
-
-  itemLoadPromise = (async () => {
-    const cache = readCache()
-    if (cache?.items.length) {
-      itemIndex = buildIndex(cache.items)
-      return
-    }
-
-    const names = await fetchAllResourceNames('item')
-    const entries = names.map(localizedFromSlug)
-    itemIndex = buildIndex(entries)
-
-    const existing = readCache()
-    writeCache({
-      version: CACHE_VERSION,
-      species: existing?.species ?? [],
-      moves: existing?.moves ?? [],
-      abilities: existing?.abilities ?? [],
-      items: entries,
-      pokemonSpeciesMap: existing?.pokemonSpeciesMap ?? {},
-    })
-  })()
-
+export function ensureItemIndex(): Promise<void> {
+  itemLoadPromise ??= import('@/data/itemNames.json').then(
+    (names) => {
+      itemIndex = buildSpanishIndex(names.default as SpanishNames)
+    },
+    (error: unknown) => {
+      itemLoadPromise = null
+      throw error
+    },
+  )
   return itemLoadPromise
 }
 
@@ -602,6 +550,12 @@ export async function searchItems(query: string, locale: Locale, limit = 10): Pr
 /** Preload move/ability indexes for editor localization. */
 export async function ensureEditorIndexes(): Promise<void> {
   await Promise.all([ensureMoveIndex(), ensureAbilityIndex(), ensureItemIndex()])
+}
+
+/** Canonical English name for storage, whatever language it was typed in. */
+export function canonicalItemName(input: string): string {
+  const slug = resolveItemSlug(input)
+  return slug ? formatPokemonName(slug) : input.trim()
 }
 
 /** Display a stored move name (English or localized input) in the current locale. */

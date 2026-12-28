@@ -4,6 +4,7 @@ import { BattlegroundStats } from '@/features/battle/components/BattlegroundStat
 import type { PokemonSlot } from '@/types/profile'
 import { useI18n } from '@/i18n'
 import { Fragment, useMemo, useState } from 'react'
+import { TypeBadge } from '@/shared/components/TypeBadge'
 
 interface BattlegroundPanelProps {
   started: boolean
@@ -64,9 +65,7 @@ function ActivePokemonCard({
           </div>
           <div className="type-row">
             {slot.types.map((type) => (
-              <span key={`${slot.slotId}-${type}`} className={`type-badge type-${type}`}>
-                {type}
-              </span>
+              <TypeBadge key={`${slot.slotId}-${type}`} type={type} />
             ))}
           </div>
           {canAct ? (

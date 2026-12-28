@@ -2,7 +2,6 @@ import { useI18n } from '@/i18n'
 import {
   candidateDisplayName,
   formatMultiplier,
-  formatThreatTypes,
   teamHasAnyMoves,
   type MemberOffensiveCoverage,
   type MemberThreat,
@@ -10,6 +9,7 @@ import {
 import { displayMoveName } from '@/lib/localizedNames'
 import type { PokemonSummary } from '@/types/pokemon'
 import type { PokemonSlot } from '@/types/profile'
+import { TypeBadge } from '@/shared/components/TypeBadge'
 
 interface SearchMatchupProps {
   team: PokemonSlot[]
@@ -52,7 +52,7 @@ export function SearchMatchup({
                     <ul className="matchup-move-list">
                       {member.effectiveMoves.map((move) => (
                         <li key={move.moveName} className="matchup-move-item">
-                          <span className={`type-badge type-${move.moveType}`}>{move.moveType}</span>
+                          <TypeBadge type={move.moveType} />
                           <span>
                             {displayMoveName(move.moveName, locale)}{' '}
                             <span
@@ -86,7 +86,7 @@ export function SearchMatchup({
                     </div>
                     <p className="muted matchup-threat-detail">
                       {t('matchup.threatenedDetail', {
-                        types: formatThreatTypes(threat.attackTypes),
+                        types: threat.attackTypes.map((type) => t(`typeNames.${type}`)).join(' / '),
                         mult: formatMultiplier(threat.multiplier),
                       })}
                     </p>

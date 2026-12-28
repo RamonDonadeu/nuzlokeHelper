@@ -9,6 +9,7 @@ import { PCView } from '@/features/pc/components/PCView'
 import { PokemonCard } from '@/features/search/components/PokemonCard'
 import { PokemonEditor } from '@/features/team/components/PokemonEditor'
 import { GameDataGate } from '@/app/components/GameDataGate'
+import { useNameIndexes } from '@/shared/hooks/useNameIndexes'
 import { useGameDataSync } from '@/features/profiles/hooks/useGameDataSync'
 import { IconNavRail } from '@/app/components/IconNavRail'
 import { LanguageSelector } from '@/shared/components/LanguageSelector'
@@ -125,6 +126,7 @@ function AppContent({
   setProfileOpen: (open: boolean) => void
 }) {
   useGameDataSync(activeProfile, updateProfileById)
+  useNameIndexes()
   const { t, locale } = useI18n()
   const { showToast, showErrorToast } = useToast()
   const location = useLocation()

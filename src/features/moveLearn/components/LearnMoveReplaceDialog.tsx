@@ -3,6 +3,7 @@ import { useMovesDetails } from '@/features/search/hooks/useMovesDetails'
 import { useI18n } from '@/i18n'
 import { displayMoveName } from '@/lib/localizedNames'
 import { MOVE_SLOT_COUNT, movesToSlots } from '@/features/moveLearn/lib/moveSlots'
+import { TypeBadge } from '@/shared/components/TypeBadge'
 
 interface LearnMoveReplaceDialogProps {
   pokemonName: string
@@ -64,9 +65,7 @@ export function LearnMoveReplaceDialog({
           </span>
           <strong>{newMoveDisplay}</strong>
           {detailsByName[newMoveName]?.type ? (
-            <span className={`type-badge type-${detailsByName[newMoveName].type}`}>
-              {detailsByName[newMoveName].type}
-            </span>
+            <TypeBadge type={detailsByName[newMoveName].type} />
           ) : null}
         </p>
 
@@ -90,7 +89,7 @@ export function LearnMoveReplaceDialog({
                     <>
                       <strong>{display}</strong>
                       {type ? (
-                        <span className={`type-badge type-${type}`}>{type}</span>
+                        <TypeBadge type={type} />
                       ) : null}
                     </>
                   ) : (

@@ -3,6 +3,7 @@ import { MoveDetailCard } from '@/features/search/components/MoveDetailCard'
 import { useMovesDetails } from '@/features/search/hooks/useMovesDetails'
 import { useI18n } from '@/i18n'
 import { displayMoveName } from '@/lib/localizedNames'
+import { TypeBadge } from '@/shared/components/TypeBadge'
 
 export interface MoveLearnMoveItem {
   moveName: string
@@ -89,7 +90,7 @@ export function MoveLearnMoveGrid({
       <div className="move-learn-move-compact-top">
         <strong className="move-learn-move-compact-name">{display}</strong>
         {type ? (
-          <span className={`type-badge type-${type}`}>{type}</span>
+          <TypeBadge type={type} />
         ) : (
           <span className="type-badge type-unknown muted">{t('search.moveUnknown')}</span>
         )}
@@ -216,7 +217,7 @@ export function MoveLearnMoveGrid({
               ) : null}
               <strong className="move-learn-move-compact-name">{display}</strong>
               {type ? (
-                <span className={`type-badge type-${type}`}>{type}</span>
+                <TypeBadge type={type} />
               ) : (
                 <span className="type-badge type-unknown muted">{t('search.moveUnknown')}</span>
               )}

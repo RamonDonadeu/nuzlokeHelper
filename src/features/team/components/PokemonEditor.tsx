@@ -33,6 +33,7 @@ import {
   getLocalizedPokemonNameBySlug,
   resolveAbilitySlug,
 } from '@/lib/localizedNames'
+import { TypeBadge } from '@/shared/components/TypeBadge'
 
 interface PokemonEditorProps {
   slot: PokemonSlot
@@ -392,9 +393,7 @@ export function PokemonEditor({
             </p>
             <div className="type-row">
               {slotTypes.map((type) => (
-                <span key={type} className={`type-badge type-${type}`}>
-                  {type}
-                </span>
+                <TypeBadge key={type} type={type} />
               ))}
             </div>
           </div>
