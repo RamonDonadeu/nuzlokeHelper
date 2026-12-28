@@ -13,7 +13,7 @@ import {
   clampLevelCap,
   createProfile,
   findSlotInProfile,
-  getProfileGeneration,
+  getProfileVersionGroup,
   MAX_TEAM_SIZE,
   MIN_POKEMON_LEVEL,
 } from '@/types/profile'
@@ -165,15 +165,7 @@ export function useProfiles() {
     }
   }, [slotsMissingTypesKey])
 
-  const generation = useMemo(
-    () => getProfileGeneration(activeProfile.settings),
-    [activeProfile.settings],
-  )
-
-  const versionGroup = useMemo(() => {
-    const config = activeProfile.settings.config
-    return config.kind === 'official' ? config.versionGroup : `gen-${config.baseGeneration}`
-  }, [activeProfile.settings.config])
+  const versionGroup = getProfileVersionGroup(activeProfile.settings.config)
 
   const setLocale = useCallback((locale: 'en' | 'es') => {
     setState((s) => ({ ...s, locale }))
@@ -601,7 +593,6 @@ export function useProfiles() {
     setLocale,
     profiles: state.profiles,
     activeProfile,
-    generation,
     versionGroup,
     switchProfile,
     createNewProfile,

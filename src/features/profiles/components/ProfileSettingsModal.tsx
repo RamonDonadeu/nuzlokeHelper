@@ -87,16 +87,8 @@ export function ProfileSettingsModal({
     const name = newName.trim() || t('profile.name')
     const settings =
       newKind === 'official'
-        ? createDefaultSettings({
-            kind: 'official',
-            versionGroup: 'emerald',
-            gameLabel: 'Emerald',
-          })
-        : createDefaultSettings({
-            kind: 'hackrom',
-            baseGeneration: 3,
-            pokemonGenerationScope: 9,
-          })
+        ? createDefaultSettings({ kind: 'game', gameId: 'emerald' })
+        : createDefaultSettings()
     onCreate(name, settings)
     setNewName('')
     setShowNew(false)
@@ -189,21 +181,14 @@ export function ProfileSettingsModal({
 
           <section className="profile-settings-section profile-form">
             <h3>{t('profile.settings')}</h3>
-            {config.kind === 'official' ? (
+            {config.kind === 'game' ? (
               <label className="control-group">
                 <span className="control-label">{t('profile.game')}</span>
                 <select
-                  value={config.versionGroup}
-                  onChange={(event) => {
-                    const game = OFFICIAL_VERSION_GROUPS.find((item) => item.id === event.target.value)
-                    if (game) {
-                      onUpdateConfig({
-                        kind: 'official',
-                        versionGroup: game.id,
-                        gameLabel: game.label,
-                      })
-                    }
-                  }}
+                  value={config.gameId}
+                  onChange={(event) =>
+                    onUpdateConfig({ kind: 'game', gameId: event.target.value })
+                  }
                 >
                   {OFFICIAL_VERSION_GROUPS.map((game) => (
                     <option key={game.id} value={game.id}>
