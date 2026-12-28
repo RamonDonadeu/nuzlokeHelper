@@ -2,6 +2,7 @@ import { BattlePrepMoveLabel } from '@/features/battle/components/BattlePrepMove
 import { BattlePrepAbilityCell, BattlePrepItemCell } from '@/features/battle/components/BattlePrepSlotMeta'
 import { useI18n } from '@/i18n'
 import type { AbilityDescriptionDisplay } from '@/features/team/hooks/useAbilityDescriptions'
+import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import { getDefensiveWeaknessGroups } from '@/lib/typeChart'
 import type { MoveDetails } from '@/lib/moveTypes'
 import type { PokemonType } from '@/types/pokemon'
@@ -74,6 +75,7 @@ export function BattlePrepRosterDetails({
   offenseEmpty,
 }: BattlePrepRosterDetailsProps) {
   const { t } = useI18n()
+  const { mechanics } = useActiveGame()
 
   return (
     <>
@@ -92,7 +94,7 @@ export function BattlePrepRosterDetails({
         ) : null}
         <ul className="battle-prep-roster-list">
           {members.map((member) => {
-            const weaknesses = getDefensiveWeaknessGroups(member.types)
+            const weaknesses = getDefensiveWeaknessGroups(member.types, mechanics)
             const configuredMoves = (member.moves ?? []).map((move) => move.trim()).filter(Boolean)
             const hasWeaknesses = weaknesses.quadruple.length > 0 || weaknesses.double.length > 0
             const hasAbility = Boolean(member.ability?.trim())

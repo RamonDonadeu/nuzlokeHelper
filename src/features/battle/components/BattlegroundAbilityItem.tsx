@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BattleHoverTooltip } from '@/features/battle/components/BattleHoverTooltip'
 import { useAbilityDescriptions } from '@/features/team/hooks/useAbilityDescriptions'
-import { useProfiles } from '@/features/profiles/hooks/useProfiles'
+import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import { useI18n } from '@/i18n'
 import { fetchItemDetails, getItemDescription } from '@/lib/itemDetails'
 import { displayAbilityName, displayItemName, resolveAbilitySlug } from '@/lib/localizedNames'
@@ -102,7 +102,7 @@ function AbilityItemCell({
 }
 
 export function BattlegroundAbilityItem({ left, right }: BattlegroundAbilityItemProps) {
-  const { versionGroup } = useProfiles()
+  const { versionGroup } = useActiveGame()
   const { locale } = useI18n()
 
   const abilitySlugs = useMemo(() => {

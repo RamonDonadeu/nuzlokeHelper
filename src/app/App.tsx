@@ -20,6 +20,7 @@ import { TeamPanel } from '@/features/team/components/TeamPanel'
 import { TeamInfoView } from '@/features/team/components/TeamInfoView'
 import { TeamView } from '@/features/team/components/TeamView'
 import { ToastProvider, useToast } from '@/shared/components/Toast'
+import { ActiveGameProvider } from '@/shared/hooks/useActiveGame'
 import { I18nProvider, useI18n } from '@/i18n'
 import { usePokemonDetails } from '@/features/search/hooks/usePokemonDetails'
 import { useMoveDetails } from '@/features/search/hooks/useMoveDetails'
@@ -51,9 +52,11 @@ export default function App() {
 
   return (
     <I18nProvider locale={profiles.locale} setLocale={profiles.setLocale}>
-      <ToastProvider>
-        <AppContent {...profiles} />
-      </ToastProvider>
+      <ActiveGameProvider config={profiles.activeProfile.settings.config}>
+        <ToastProvider>
+          <AppContent {...profiles} />
+        </ToastProvider>
+      </ActiveGameProvider>
     </I18nProvider>
   )
 }

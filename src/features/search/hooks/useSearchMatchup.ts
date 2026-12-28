@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import type { PokemonSummary } from '@/types/pokemon'
 import type { PokemonSlot } from '@/types/profile'
 import { getCachedMoveDetails, isDamagingMove, resolveMoveTypes } from '@/lib/moveTypes'
@@ -10,6 +11,7 @@ import {
 } from '@/lib/searchMatchup'
 
 export function useSearchMatchup(team: PokemonSlot[], candidate: PokemonSummary | null) {
+  const { mechanics } = useActiveGame()
   const [loading, setLoading] = useState(false)
   const [offenses, setOffenses] = useState<MemberOffensiveCoverage[]>([])
   const [threats, setThreats] = useState<MemberThreat[]>([])
@@ -48,9 +50,9 @@ export function useSearchMatchup(team: PokemonSlot[], candidate: PokemonSummary 
         moveNames.filter((name) => isDamagingMove(getCachedMoveDetails(name))),
       )
 
-      setThreats(analyzeThreats(team, candidate.types))
+      setThreats(analyzeThreats(team, candidate.types, mechanics))
       setOffenses(
-        analyzeEffectiveMoves(team, candidate.types, moveTypes, { damagingMoves }),
+        analyzeEffectiveMoves(team, candidate.types, moveTypes, mechanics, { damagingMoves }),
       )
       setLoading(false)
     })()
@@ -58,7 +60,7 @@ export function useSearchMatchup(team: PokemonSlot[], candidate: PokemonSummary 
     return () => {
       cancelled = true
     }
-  }, [team, candidate, candidateKey, moveNamesKey])
+  }, [team, candidate, candidateKey, moveNamesKey, mechanics])
 
   const threatenedSlotIds = useMemo(
     () => new Set(threats.map((threat) => threat.slotId)),

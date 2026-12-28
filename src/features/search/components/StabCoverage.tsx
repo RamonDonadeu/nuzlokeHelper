@@ -1,5 +1,6 @@
 import { useI18n } from '@/i18n'
 import { getStabCoverage } from '@/lib/typeChart'
+import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import type { PokemonType } from '@/types/pokemon'
 
 function TypeList({ types }: { types: PokemonType[] }) {
@@ -16,7 +17,8 @@ function TypeList({ types }: { types: PokemonType[] }) {
 
 export function StabCoverage({ types }: { types: readonly PokemonType[] }) {
   const { t } = useI18n()
-  const coverage = getStabCoverage(types)
+  const { mechanics } = useActiveGame()
+  const coverage = getStabCoverage(types, mechanics)
 
   const rows = [
     { key: 'superEffective', label: t('pokemon.stabSuperEffective'), types: coverage.superEffective, tone: 'good' },

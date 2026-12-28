@@ -12,6 +12,7 @@ import {
   getPerMemberDoubleWeaknesses,
   getPerMemberImmunities,
 } from '@/lib/typeChart'
+import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import type { PokemonSlot } from '@/types/profile'
 import type { PokemonType } from '@/types/pokemon'
 
@@ -26,6 +27,7 @@ function multiplierCellLabel(multiplier: number | null): string {
 
 export function TypeAnalysis({ team }: TypeAnalysisProps) {
   const { t } = useI18n()
+  const { mechanics } = useActiveGame()
   const [memberSpeciesTypes, setMemberSpeciesTypes] = useState<Map<string, PokemonType[]>>(new Map())
   const [teamMoveTypes, setTeamMoveTypes] = useState<PokemonType[]>([])
   const [loading, setLoading] = useState(false)
@@ -84,8 +86,8 @@ export function TypeAnalysis({ team }: TypeAnalysisProps) {
   )
 
   const defensiveCoverage = useMemo(
-    () => getDefensiveCoverage(defenseMembers.map((member) => member.defenderTypes)),
-    [defenseMembers],
+    () => getDefensiveCoverage(defenseMembers.map((member) => member.defenderTypes), mechanics),
+    [defenseMembers, mechanics],
   )
 
   if (team.length === 0) {
@@ -136,6 +138,7 @@ function DefenseCoverageView({
   coverage: ReturnType<typeof getDefensiveCoverage>
   teamMoveTypes: PokemonType[]
 }) {
+  const { mechanics } = useActiveGame()
   const perMemberDoubleWeak = useMemo(
     () => getPerMemberDoubleWeaknesses(coverage.perMemberWeaknesses),
     [coverage.perMemberWeaknesses],
@@ -146,8 +149,8 @@ function DefenseCoverageView({
     [coverage.memberMatrix],
   )
   const uncoveredDefenderTypes = useMemo(
-    () => getUncoveredDefenderTypes(teamMoveTypes),
-    [teamMoveTypes],
+    () => getUncoveredDefenderTypes(teamMoveTypes, mechanics),
+    [teamMoveTypes, mechanics],
   )
 
   const hasDoubleWeakness = perMemberDoubleWeak.some((entries) => entries.length > 0)

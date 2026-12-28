@@ -4,6 +4,7 @@ import type { PokemonType } from '@/types/pokemon'
 import type { PokemonSlot } from '@/types/profile'
 import { MAX_TEAM_SIZE } from '@/types/profile'
 import { useBattleState } from '@/features/battle/hooks/useBattleState'
+import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import { useI18n } from '@/i18n'
 import { BattleTeamColumn } from '@/features/battle/components/BattleTeamColumn'
 import { BattlegroundPanel } from '@/features/battle/components/BattlegroundPanel'
@@ -67,6 +68,7 @@ export function BattleView({
     navigate(location.pathname, { replace: true, state: null })
   }, []) // eslint-disable-line react-hooks/exhaustive-deps -- run once on mount when navigated from search
 
+  const { mechanics } = useActiveGame()
   const leftSlots = Array.from({ length: MAX_TEAM_SIZE }, (_, index) => team[index] ?? null)
   const sortedPc = useMemo(() => sortPcByTotalStats(pc), [pc])
   const pcSwitchIncoming = pcSwitchSlotId ? (pc.find((m) => m.slotId === pcSwitchSlotId) ?? null) : null
@@ -104,13 +106,13 @@ export function BattleView({
 
   const threatCountsBySlotId = useMemo(() => {
     if (enemies.length === 0) return new Map<string, number>()
-    return buildThreatCountMap(playerRoster, enemies, enemyDamagingMoveTypes)
-  }, [enemies, enemyDamagingMoveTypes, playerRoster])
+    return buildThreatCountMap(playerRoster, enemies, enemyDamagingMoveTypes, mechanics)
+  }, [enemies, enemyDamagingMoveTypes, mechanics, playerRoster])
 
   const enemyThreatCountsBySlotId = useMemo(() => {
     if (enemies.length === 0 || team.length === 0) return new Map<string, number>()
-    return buildPlayerThreatCountMap(enemies, team, teamDamagingMoveTypes)
-  }, [enemies, team, teamDamagingMoveTypes])
+    return buildPlayerThreatCountMap(enemies, team, teamDamagingMoveTypes, mechanics)
+  }, [enemies, mechanics, team, teamDamagingMoveTypes])
 
   const importKnownSlots = useMemo(() => [...team, ...pc, ...enemies], [enemies, pc, team])
 
