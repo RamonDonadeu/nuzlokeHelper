@@ -1,3 +1,4 @@
+import { findGameLearnset } from '@/lib/gameSpecies'
 import { canonicalMoveName, resolveMoveSlug } from '@/lib/localizedNames'
 import {
   compareVersionGroups,
@@ -73,6 +74,9 @@ export async function fetchPokemonLearnset(
   pokemonIdentifier: string | number,
   options?: { signal?: AbortSignal },
 ): Promise<PokemonMoveLearnEntry[]> {
+  const gameLearnset = findGameLearnset(pokemonIdentifier)
+  if (gameLearnset) return gameLearnset
+
   const slug = String(pokemonIdentifier).trim().toLowerCase()
   const cacheKey = learnsetCacheKey(slug)
   const cached = learnsetCache.get(cacheKey)

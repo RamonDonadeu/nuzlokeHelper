@@ -1,6 +1,7 @@
 import type { Locale } from '@/i18n'
 import type { PokemonType } from '@/types/pokemon'
 import type { PokemonSlot } from '@/types/profile'
+import { findGameMove } from '@/lib/gameSpecies'
 import { resolveMoveSlug } from '@/lib/localizedNames'
 import { compareVersionGroups } from '@/lib/versionGroups'
 
@@ -56,7 +57,21 @@ export function isDamagingMove(details: MoveDetails | null | undefined): boolean
 export function getCachedMoveDetails(moveName: string): MoveDetails | null {
   loadDetailsStorageCache()
   const slug = slugForMoveName(moveName)
-  return detailsMemoryCache.get(slug) ?? null
+  return withGameMove(slug, detailsMemoryCache.get(slug) ?? null)
+}
+
+/** The active game's own values win; its made-up moves have nothing in PokeAPI to add to. */
+function withGameMove(slug: string, official: MoveDetails | null): MoveDetails | null {
+  const move = findGameMove(slug)
+  if (!move || (!official && !move.name)) return official
+  const { type, damageClass, power, accuracy, pp } = move
+  const base = official ?? {
+    slug: move.slug,
+    name: move.name ?? move.slug,
+    shortEffectEn: '',
+    flavorEntries: [],
+  }
+  return { ...base, type, damageClass, power, accuracy, pp }
 }
 
 /** In-game flavor for the locale, then English short_effect, then latest English flavor. */
@@ -213,6 +228,11 @@ export async function resolveMoveTypes(moveNames: string[]): Promise<Map<string,
 
   for (const name of unique) {
     const slug = slugForMoveName(name)
+    const gameMove = findGameMove(slug)
+    if (gameMove) {
+      result.set(name, gameMove.type)
+      continue
+    }
     if (memoryCache.has(slug)) {
       result.set(name, memoryCache.get(slug) ?? null)
       continue
@@ -245,12 +265,13 @@ export async function fetchMoveDetails(
   loadStorageCache()
   loadDetailsStorageCache()
   const slug = slugForMoveName(moveName)
-  if (detailsMemoryCache.has(slug)) return detailsMemoryCache.get(slug) ?? null
+  const isMadeUpMove = Boolean(findGameMove(slug)?.name)
+  if (isMadeUpMove || detailsMemoryCache.has(slug)) return getCachedMoveDetails(moveName)
 
   const details = await fetchMoveDetailsBySlug(slug, options?.signal)
   detailsMemoryCache.set(slug, details)
   memoryCache.set(slug, details?.type ?? null)
   persistDetailsCache()
   persistCache()
-  return details
+  return withGameMove(slug, details)
 }

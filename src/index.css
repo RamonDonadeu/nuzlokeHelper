@@ -6378,3 +6378,11 @@ tr.threatened-row td:first-child {
     gap: 0.2rem;
   }
 }
+
+.game-data-status {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 4rem 1rem;
+  text-align: center;
+}

@@ -13,6 +13,7 @@ import {
   pokemonMatchScore as localizedPokemonMatchScore,
   pokemonMatchesQuery,
 } from '@/lib/localizedNames'
+import { findGameEvolutionLine, findGamePokemon, listGamePokemon } from '@/lib/gameSpecies'
 import { normalizePokemonTypes } from '@/lib/pokemonTypes'
 
 const POKEAPI_BASE = 'https://pokeapi.co/api/v2'
@@ -153,6 +154,17 @@ async function fetchPokemonResource(
 }
 
 export async function fetchPokemon(
+  identifier: string | number,
+  options?: { signal?: AbortSignal },
+): Promise<PokemonSummary> {
+  const gamePokemon = findGamePokemon(identifier)
+  if (gamePokemon) return gamePokemon
+
+  const pokemon = await fetchOfficialPokemon(identifier, options)
+  return findGamePokemon(pokemon.id) ?? pokemon
+}
+
+async function fetchOfficialPokemon(
   identifier: string | number,
   options?: { signal?: AbortSignal },
 ): Promise<PokemonSummary> {
@@ -298,6 +310,8 @@ export async function resolveTeamSpeciesTypes(
 }
 
 export async function fetchPokemonList(): Promise<NamedPokemonListItem[]> {
+  const gamePokemon = listGamePokemon()
+  if (gamePokemon) return gamePokemon
   if (pokemonListCache) return pokemonListCache
 
   const firstPage = await fetchJson<{ results: NamedPokemonListItem[]; next: string | null }>(
@@ -357,6 +371,9 @@ export async function fetchEvolutionChain(
   speciesUrl: string,
   options?: { signal?: AbortSignal },
 ): Promise<EvolutionStage[]> {
+  const gameLine = findGameEvolutionLine(speciesUrl)
+  if (gameLine) return toEvolutionStages(await Promise.all(gameLine.map(({ slug }) => fetchPokemon(slug))))
+
   const species = await fetchJson<PokeApiSpecies>(speciesUrl, options?.signal)
   const chain = await fetchJson<PokeApiEvolutionChain>(species.evolution_chain.url, options?.signal)
   const names = flattenEvolutionChain(chain.chain)
@@ -364,6 +381,10 @@ export async function fetchEvolutionChain(
   const uniqueNames = [...new Set(names)]
   const stages = await Promise.all(uniqueNames.map((name) => fetchPokemon(name, options)))
 
+  return toEvolutionStages(stages)
+}
+
+function toEvolutionStages(stages: PokemonSummary[]): EvolutionStage[] {
   return stages.map((stage) => ({
     id: stage.id,
     name: stage.name,

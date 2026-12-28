@@ -1,5 +1,6 @@
 import type { PokemonStats, PokemonType } from '@/types/pokemon'
 import { formatPokemonName } from '@/types/pokemon'
+import { findGameEvolutionLine, findGamePokemon } from '@/lib/gameSpecies'
 import { fetchPokemon } from '@/lib/pokeapi'
 
 export interface EvolutionOption {
@@ -54,7 +55,28 @@ function walkChain(link: PokeApiEvolutionLink, results: EvolutionOption[]): void
   }
 }
 
+function findGameEvolutionOptions(speciesUrl: string): EvolutionOption[] | null {
+  const line = findGameEvolutionLine(speciesUrl)
+  if (!line) return null
+  return line.flatMap((species) =>
+    species.evolutions.flatMap(({ to, method, level }) => {
+      const target = findGamePokemon(to)
+      if (!target) return []
+      return {
+        fromName: species.slug,
+        toSpeciesId: target.id,
+        toName: target.name,
+        displayName: target.displayName,
+        minLevel: level ?? null,
+        trigger: level ? 'level-up' : method,
+      }
+    }),
+  )
+}
+
 export async function fetchEvolutionOptions(speciesUrl: string): Promise<EvolutionOption[]> {
+  const gameOptions = findGameEvolutionOptions(speciesUrl)
+  if (gameOptions) return gameOptions
   if (evolutionCache.has(speciesUrl)) return evolutionCache.get(speciesUrl)!
 
   const species = await fetchJson<PokeApiSpecies>(speciesUrl)
