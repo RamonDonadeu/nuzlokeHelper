@@ -133,8 +133,8 @@ function toSpeciesSlug(name: string): string {
 
 /** Reads `Nickname (Species) (Gender) @ Item`, where only the species is required. */
 function parseHeaderLine(header: string): Pick<ParsedShowdownSet, 'name' | 'nickname' | 'item'> {
-  const atIndex = header.lastIndexOf('@')
-  const itemPart = atIndex >= 0 ? header.slice(atIndex + 1) : undefined
+  const atIndex = header.search(/(?:^|\s)@[^@]*$/)
+  const itemPart = atIndex >= 0 ? header.slice(header.indexOf('@', atIndex) + 1) : undefined
   const namePart = (atIndex >= 0 ? header.slice(0, atIndex) : header)
     .trim()
     .replace(/\s*\([MFN]\)$/i, '')

@@ -127,14 +127,11 @@ export const MoveInput = forwardRef<HTMLInputElement, MoveInputProps>(function M
     onSelect: (result) => handleSelect(result.canonicalName),
   })
 
-  const handleBlur = () => {
-    window.setTimeout(() => {
-      if (wrapRef.current?.contains(document.activeElement)) return
-      setFocused(false)
-      if (commitOnBlur) {
-        commitValue(text)
-      }
-    }, 150)
+  // Committed at once: by the next click the form may already belong to another Pokémon.
+  const handleBlur = (event: React.FocusEvent) => {
+    if (wrapRef.current?.contains(event.relatedTarget)) return
+    setFocused(false)
+    if (commitOnBlur) commitValue(text)
   }
 
   return (

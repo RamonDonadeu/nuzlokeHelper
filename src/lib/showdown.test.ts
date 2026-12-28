@@ -13,6 +13,8 @@ describe('set headers', () => {
     ['Weezing (F) @ Leftovers', 'weezing', undefined, 'Leftovers'],
     ['Lola (Weezing) (F) @ Leftovers', 'weezing', 'Lola', 'Leftovers'],
     ['Lola (Weezing) @ Leftovers', 'weezing', 'Lola', 'Leftovers'],
+    ['M@x (Pikachu)', 'pikachu', 'M@x', undefined],
+    ['M@x (Pikachu) @ Light Ball', 'pikachu', 'M@x', 'Light Ball'],
     ['Mr. Mime @', 'mr.-mime', undefined, undefined],
     ['Tapu Koko @ Life Orb', 'tapu-koko', undefined, 'Life Orb'],
   ])('reads %s', (line, name, nickname, item) => {
