@@ -123,6 +123,16 @@ Or: `npm run docker:prod` (uses `docker-compose.yml` → http://localhost:8080).
 - The type chart follows the run's game: Gen 1, Gen 2–5 or Gen 6+.
 - Hackroms use closest mainline equivalent + manual profile settings; hack-specific learnsets/stats overrides are Phase 2.
 
+## Game data packs
+
+`src/data/games/<catalog id>/` holds the areas, trainers and species of a game that PokeAPI does not cover. Packs of Pokémon Essentials fangames are built from a local copy of the game:
+
+```bash
+node scripts/convert-essentials.mjs "<game folder>" pokemon-z "Pokémon Z v2.19" "Bastión Pokémon"
+```
+
+The last argument is the name that every gym map shares, so each one is listed with its town. Packs hold facts only (levels, moves, stats), never artwork or texts. Pokémon Z is a fangame by Eric Lostie.
+
 ## Storage schema (v2)
 
 ```json
