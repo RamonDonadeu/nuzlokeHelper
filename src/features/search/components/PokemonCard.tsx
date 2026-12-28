@@ -4,6 +4,7 @@ import { useI18n } from '@/i18n'
 import { EvolutionLine } from '@/features/team/components/EvolutionLine'
 import { PokemonStatGrid } from '@/features/team/components/PokemonStatGrid'
 import { StabCoverage } from '@/features/search/components/StabCoverage'
+import { LearnsetPanel } from '@/features/learnset/LearnsetPanel'
 import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import { useAbilityDescriptions } from '@/features/team/hooks/useAbilityDescriptions'
 import {
@@ -135,6 +136,8 @@ export function PokemonCard({
           })}
         </ul>
       </div>
+
+      <LearnsetPanel key={pokemon.name} pokemonName={pokemon.name} />
 
       {evolutions && evolutions.length > 0 && (
         <EvolutionLine

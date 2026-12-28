@@ -1,9 +1,7 @@
 import type { Locale } from '@/i18n'
-import { findGameMove } from '@/lib/gameSpecies'
 import {
   displayAbilityName,
   displayItemName,
-  displayMoveName,
   getLocalizedPokemonNameBySlug,
 } from '@/lib/localizedNames'
 import { formatPokemonName } from '@/types/pokemon'
@@ -15,10 +13,6 @@ function readable(slug: string, localized: string): string {
 
 export function routePokemonName(slug: string, locale: Locale): string {
   return getLocalizedPokemonNameBySlug(slug, locale)
-}
-
-export function routeMoveName(slug: string, locale: Locale): string {
-  return findGameMove(slug)?.name ?? readable(slug, displayMoveName(slug, locale))
 }
 
 export function routeAbilityName(slug: string, locale: Locale): string {

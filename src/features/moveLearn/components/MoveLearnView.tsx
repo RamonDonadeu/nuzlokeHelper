@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { LearnsetPanel } from '@/features/learnset/LearnsetPanel'
 import { MoveLearnResults } from '@/features/moveLearn/components/MoveLearnResults'
 import { MoveLearnMoveGrid } from '@/features/moveLearn/components/MoveLearnMoveGrid'
 import { MovePoolEditor } from '@/features/moveLearn/components/MovePoolEditor'
@@ -75,6 +76,10 @@ export function MoveLearnView({
 
   const selectedSlot = selectedEntry?.slot ?? null
   const tms = settings.moveLearnTMs ?? []
+  const learnsetOwner = useMemo(
+    () => selectedSlot && { level: selectedSlot.level, moves: selectedSlot.moves ?? [] },
+    [selectedSlot],
+  )
 
   const { learnset, loading: learnsetLoading, error: learnsetError } =
     usePokemonLearnset(selectedSlot)
@@ -253,6 +258,11 @@ export function MoveLearnView({
                     unavailableHint=""
                     sourceLabel={sourceLabel}
                     onLearn={handleLearnRequest}
+                  />
+                  <LearnsetPanel
+                    key={selectedSlot.slotId}
+                    pokemonName={selectedSlot.name}
+                    owner={learnsetOwner ?? undefined}
                   />
                 </>
               )}

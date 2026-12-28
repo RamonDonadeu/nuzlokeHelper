@@ -8,6 +8,7 @@ export type TranslationKey = {
   box: Record<string, string>
   profile: Record<string, string>
   game: Record<string, string>
+  learnset: Record<string, string>
   route: Record<string, string>
   search: Record<string, string>
   compare: Record<string, string>
@@ -131,6 +132,23 @@ export const en: TranslationKey = {
     method_contest: 'Contest',
     method_static: 'Fixed encounters',
     method_gift: 'Gifts',
+  },
+  learnset: {
+    title: 'All the moves it can learn',
+    byLevel: 'By level',
+    taught: 'By TM, HM or tutor',
+    level: 'Lv',
+    move: 'Move',
+    type: 'Type',
+    status: 'Status',
+    known: 'Knows it',
+    relearnable: 'Can relearn',
+    onEvolution: 'Evo.',
+    later: 'Learns later',
+    physical: 'Phys.',
+    special: 'Spec.',
+    none: 'None in this game.',
+    error: 'The moves could not be loaded. Close and open this section to try again.',
   },
   game: {
     loading: 'Loading game data…',
@@ -618,7 +636,7 @@ export const en: TranslationKey = {
   moveLearn: {
     title: 'Move learn',
     subtitle:
-      'List your TMs, pick a Pokémon, and see TM teachable moves plus relearn options from its PokeAPI level-up learnset.',
+      'List your TMs, pick a Pokémon, and see TM teachable moves plus relearn options in your game.',
     tmPoolTitle: 'TMs & HMs you have',
     tmPoolHint: 'Add every TM/HM move available in your bag.',
     tmPoolEmpty: 'No moves added yet.',

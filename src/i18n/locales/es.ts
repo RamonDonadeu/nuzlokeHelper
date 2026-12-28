@@ -108,6 +108,23 @@ export const es: TranslationKey = {
     method_static: 'Encuentros fijos',
     method_gift: 'Regalos',
   },
+  learnset: {
+    title: 'Todos los movimientos que puede aprender',
+    byLevel: 'Por nivel',
+    taught: 'Por MT, MO o tutor',
+    level: 'Nv',
+    move: 'Movimiento',
+    type: 'Tipo',
+    status: 'Estado',
+    known: 'Ya lo sabe',
+    relearnable: 'Puede recordarlo',
+    onEvolution: 'Evo.',
+    later: 'Lo aprenderá',
+    physical: 'Fís.',
+    special: 'Esp.',
+    none: 'Ninguno en este juego.',
+    error: 'No se han podido cargar los movimientos. Cierra y abre esta sección para volver a intentarlo.',
+  },
   game: {
     loading: 'Cargando los datos del juego…',
     loadError: 'No se han podido cargar los datos del juego. Tu partida está a salvo.',
@@ -601,7 +618,7 @@ export const es: TranslationKey = {
   moveLearn: {
     title: 'Aprender movimientos',
     subtitle:
-      'Lista tus MTs, elige un Pokémon y mira movimientos enseñables por MT y reaprendibles según su tabla por nivel en PokeAPI.',
+      'Lista tus MTs, elige un Pokémon y mira movimientos enseñables por MT y reaprendibles en tu juego.',
     tmPoolTitle: 'MTs y MOs que tienes',
     tmPoolHint: 'Añade cada movimiento de MT/MO disponible en la mochila.',
     tmPoolEmpty: 'Aún no hay movimientos.',

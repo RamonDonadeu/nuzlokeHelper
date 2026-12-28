@@ -6256,13 +6256,29 @@ tr.threatened-row td:first-child {
     overflow: hidden;
   }
 
-  .move-learn-layout {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, auto) minmax(0, 1fr);
+  .app-layout.app-layout-move-learn {
+    overflow-y: auto;
   }
 
-  .move-learn-sidebar {
-    max-height: 42vh;
+  .app-layout-move-learn .main-content,
+  .move-learn-view,
+  .move-learn-layout,
+  .move-learn-sidebar,
+  .move-learn-roster,
+  .move-learn-main,
+  .move-learn-main-panel,
+  .move-learn-detail-scroll {
+    flex: none;
+    overflow: visible;
+  }
+
+  .move-learn-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .move-learn-roster-list {
+    flex: none;
+    max-height: 13rem;
   }
 }
 
@@ -6762,4 +6778,77 @@ tr.threatened-row td:first-child {
     flex-basis: 100%;
     justify-content: flex-start;
   }
+}
+
+.learnset {
+  margin-top: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.learnset > summary {
+  padding: 0.6rem 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.learnset > :not(summary) {
+  margin: 0 0.8rem 0.6rem;
+}
+
+.learnset-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.learnset-table th {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.learnset-table th,
+.learnset-table td {
+  text-align: left;
+  padding: 0.3rem 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.learnset-mark,
+.learnset-legend {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .learnset-mark {
+    display: inline;
+  }
+
+  .learnset-legend {
+    display: block;
+    font-size: 0.8rem;
+  }
+
+  .learnset-status {
+    display: none;
+  }
+
+  .move-learn-main-panel {
+    padding: 0.6rem;
+  }
+
+  .learnset > :not(summary) {
+    margin-inline: 0.4rem;
+  }
+}
+
+.learnset-row--known .learnset-mark,
+.learnset-row--known .learnset-status {
+  color: var(--positive);
+}
+
+.learnset-row--later {
+  color: var(--muted);
 }
