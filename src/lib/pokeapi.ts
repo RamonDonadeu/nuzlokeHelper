@@ -14,6 +14,7 @@ import {
   pokemonMatchesQuery,
 } from '@/lib/localizedNames'
 import { findGameEvolutionLine, findGamePokemon, listGamePokemon } from '@/lib/gameSpecies'
+import { applyGenerationToPokemon } from '@/lib/generationRules'
 import { normalizePokemonTypes } from '@/lib/pokemonTypes'
 
 const POKEAPI_BASE = 'https://pokeapi.co/api/v2'
@@ -161,7 +162,7 @@ export async function fetchPokemon(
   if (gamePokemon) return gamePokemon
 
   const pokemon = await fetchOfficialPokemon(identifier, options)
-  return findGamePokemon(pokemon.id) ?? pokemon
+  return findGamePokemon(pokemon.id) ?? applyGenerationToPokemon(pokemon)
 }
 
 async function fetchOfficialPokemon(
@@ -250,7 +251,7 @@ async function fetchRegionalVarietyFromSpecies(
     if (!match) return null
 
     const data = await fetchJson<PokeApiPokemon>(match.pokemon.url, options?.signal)
-    return rememberPokemonSummary(toSummary(data))
+    return applyGenerationToPokemon(rememberPokemonSummary(toSummary(data)))
   } catch {
     return null
   }

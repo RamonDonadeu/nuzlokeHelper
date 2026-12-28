@@ -3,9 +3,10 @@ import { useI18n } from '@/i18n'
 import {
   activateGameSpecies,
   clearActiveGameSpecies,
-  getActiveGameSpeciesId,
   hasGameSpecies,
 } from '@/lib/gameSpecies'
+import { getProfileGenerationRules } from '@/lib/gameMechanics'
+import { setActiveGenerationRules, type GenerationRules } from '@/lib/generationRules'
 import { getProfileGame, type ProfileConfig, type RunProfile } from '@/types/profile'
 
 /**
@@ -27,7 +28,10 @@ export function GameDataGate({
   const game = getProfileGame(config)
   const neededId = game && hasGameSpecies(game.id) ? game.id : null
   const versionGroup = game?.versionGroup ?? ''
-  const [readyId, setReadyId] = useState<string | null>(getActiveGameSpeciesId)
+  // A pack already is the game's own data, so no generation applies on top of it.
+  const rulesKey = neededId ? '' : JSON.stringify(getProfileGenerationRules(config))
+  const neededKey = neededId ?? rulesKey
+  const [readyKey, setReadyKey] = useState<string | null>(null)
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
@@ -35,12 +39,15 @@ export function GameDataGate({
     setFailed(false)
     if (neededId === null) {
       clearActiveGameSpecies()
-      setReadyId(null)
+      setActiveGenerationRules(JSON.parse(rulesKey) as GenerationRules)
+      setReadyKey(neededKey)
       return
     }
     activateGameSpecies(neededId, versionGroup, () => !cancelled).then(
       () => {
-        if (!cancelled) setReadyId(neededId)
+        if (cancelled) return
+        setActiveGenerationRules(null)
+        setReadyKey(neededKey)
       },
       () => {
         if (!cancelled) setFailed(true)
@@ -49,7 +56,7 @@ export function GameDataGate({
     return () => {
       cancelled = true
     }
-  }, [neededId, versionGroup])
+  }, [neededId, neededKey, rulesKey, versionGroup])
 
   if (failed) {
     return (
@@ -66,12 +73,12 @@ export function GameDataGate({
       </div>
     )
   }
-  if (readyId !== neededId) {
+  if (readyKey !== neededKey) {
     return (
       <p className="game-data-status" role="status">
         {t('game.loading')}
       </p>
     )
   }
-  return <Fragment key={neededId ?? 'official'}>{children}</Fragment>
+  return <Fragment key={neededKey}>{children}</Fragment>
 }

@@ -1,4 +1,5 @@
-import { findGameMove, getActiveGameSpeciesId } from '@/lib/gameSpecies'
+import { getActiveDataKey } from '@/lib/activeGameData'
+import { findGameMove } from '@/lib/gameSpecies'
 import { canonicalAbilityName, canonicalMoveName } from '@/lib/localizedNames'
 import { fetchPokemon } from '@/lib/pokeapi'
 import { defaultNature } from '@/lib/stats'
@@ -39,7 +40,7 @@ async function toSlot(member: TrainerPokemon): Promise<PokemonSlot> {
     nature: member.nature ?? defaultNature(),
     ivs: sameForEveryStat(member.iv),
     evs: sameForEveryStat(member.ev),
-    statsGameId: getActiveGameSpeciesId() ?? undefined,
+    statsGameId: getActiveDataKey() ?? undefined,
   }
 }
 

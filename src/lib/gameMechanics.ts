@@ -1,3 +1,4 @@
+import type { GenerationRules } from '@/lib/generationRules'
 import { getProfileGame, getProfileGeneration, type ProfileConfig } from '@/types/profile'
 import type { GameMechanics, TypeChartVersion } from '@/types/game'
 
@@ -20,4 +21,17 @@ export function getGenerationMechanics(generation: number): GameMechanics {
 export function getProfileMechanics(config: ProfileConfig): GameMechanics {
   const overrides = config.kind === 'custom' ? config.mechanics : getProfileGame(config)?.mechanics
   return { ...getGenerationMechanics(getProfileGeneration(config)), ...overrides }
+}
+
+export function getProfileGenerationRules(config: ProfileConfig): GenerationRules {
+  const generation = getProfileGeneration(config)
+  const scope =
+    config.kind === 'custom'
+      ? config.pokemonGenerationScope
+      : (getProfileGame(config)?.pokemonGenerationScope ?? generation)
+  return {
+    generation,
+    contentGeneration: Math.max(generation, scope),
+    mechanics: getProfileMechanics(config),
+  }
 }
