@@ -15,6 +15,10 @@ export const es: TranslationKey = {
     moves: 'Movimientos',
   },
   team: {
+    faintConfirmTitle: '¿Marcar como debilitado?',
+    faintConfirm: '{{name}} pasará a la caja de muertos.',
+    faintConfirmNoRevival:
+      '{{name}} pasará a la caja de muertos. Esta partida no permite revivir.',
     title: 'Tu equipo',
     slots: '{{count}}/{{max}} espacios',
     avgBst: 'BST prom. {{value}}',

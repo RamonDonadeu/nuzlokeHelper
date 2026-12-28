@@ -42,6 +42,10 @@ export const en: TranslationKey = {
     moves: 'Moves',
   },
   team: {
+    faintConfirmTitle: 'Mark as fainted?',
+    faintConfirm: '{{name}} will go to the death box.',
+    faintConfirmNoRevival:
+      '{{name}} will go to the death box. This run does not allow reviving.',
     title: 'Your Team',
     slots: '{{count}}/{{max}} slots',
     avgBst: 'avg BST {{value}}',

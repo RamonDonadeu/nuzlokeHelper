@@ -138,6 +138,8 @@ function AppContent({
   const [searchOverrideAbility, setSearchOverrideAbility] = useState<string | null>(null)
   const [searchOverrideItem, setSearchOverrideItem] = useState<string | null>(null)
   const [confirmSendAllToPC, setConfirmSendAllToPC] = useState(false)
+  const [pendingFaintId, setPendingFaintId] = useState<string | null>(null)
+  const pendingFaint = pendingFaintId ? findSlotInProfile(activeProfile, pendingFaintId) : null
   const searchSectionRef = useRef<HTMLElement>(null)
   const isSearchRoute = location.pathname === '/search'
   const showTeamInfoOnSearch = isSearchRoute && query.trim().length < 2
@@ -469,7 +471,7 @@ function AppContent({
     onLevelUp: (id: string) => void levelUpSlot(id),
     onLevelDown: levelDownSlot,
     onMoveToBox: handleMoveTeamToPC,
-    onMarkDead: moveToDeath,
+    onMarkDead: setPendingFaintId,
     onEvolve: (id: string) => void requestEvolution(id, { confirmed: true }),
   }
 
@@ -804,7 +806,7 @@ function AppContent({
                   selectedSlotId={selectedSlotId}
                   onSelectSlot={(id) => handleSelectSlot(id, 'pc')}
                   onMoveToTeam={handleMoveToTeam}
-                  onFaint={faintFromBox}
+                  onFaint={setPendingFaintId}
                   onDelete={removeFromBox}
                   onRevive={revive}
                   onDeleteDeath={removeFromDeathBox}
@@ -918,6 +920,26 @@ function AppContent({
         onUpdateConfig={updateProfileConfig}
         onImportRoster={importProfileRoster}
       />
+
+      {pendingFaint && (
+        <ConfirmDialog
+          title={t('team.faintConfirmTitle')}
+          message={t(
+            activeProfile.settings.allowRevival
+              ? 'team.faintConfirm'
+              : 'team.faintConfirmNoRevival',
+            { name: pendingFaint.slot.nickname ?? pendingFaint.slot.displayName },
+          )}
+          confirmLabel={t('team.markDead')}
+          confirmClassName="btn btn-danger"
+          onConfirm={() => {
+            const faint = pendingFaint.list === 'box' ? faintFromBox : moveToDeath
+            faint(pendingFaint.slot.slotId)
+            setPendingFaintId(null)
+          }}
+          onCancel={() => setPendingFaintId(null)}
+        />
+      )}
 
       {confirmSendAllToPC && (
         <ConfirmDialog
