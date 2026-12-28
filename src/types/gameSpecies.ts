@@ -15,6 +15,7 @@ export interface GameEvolution {
   to: string
   method: string
   level?: number
+  item?: string
 }
 
 export interface GameSpecies {

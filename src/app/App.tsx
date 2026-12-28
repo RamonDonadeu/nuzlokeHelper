@@ -470,7 +470,7 @@ function AppContent({
     onLevelDown: levelDownSlot,
     onMoveToBox: handleMoveTeamToPC,
     onMarkDead: moveToDeath,
-    onEvolve: (id: string) => void requestEvolution(id),
+    onEvolve: (id: string) => void requestEvolution(id, { confirmed: true }),
   }
 
   const sidebar = <TeamPanel {...teamPanelProps} />

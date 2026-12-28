@@ -1,4 +1,5 @@
 import { findGame } from '@/lib/gameCatalog'
+import type { EvolutionCondition } from '@/lib/evolution'
 import type { CatalogGame, GameMechanics } from '@/types/game'
 import type { PokemonStats, PokemonType } from '@/types/pokemon'
 
@@ -103,6 +104,8 @@ export interface AppPersistedState {
 
 export interface EvolutionChoice {
   slotId: string
+  /** Name of the Pokémon that evolves. */
+  pokemonName: string
   fromLevel: number
   toLevel: number
   list: SlotListName
@@ -115,6 +118,7 @@ export interface EvolutionChoice {
     types: PokemonType[]
     baseStats: PokemonStats
     minLevel: number | null
+    condition: EvolutionCondition
   }>
 }
 

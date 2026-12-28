@@ -1,8 +1,17 @@
+import type { GameEvolution } from '@/types/gameSpecies'
 import type { PokemonStats, PokemonType } from '@/types/pokemon'
 import { formatPokemonName } from '@/types/pokemon'
 import { findGameEvolutionLine, findGamePokemon } from '@/lib/gameSpecies'
 import { isPokemonInGame } from '@/lib/generationRules'
 import { fetchPokemon } from '@/lib/pokeapi'
+
+/** How an evolution happens, in the detail the app explains it. */
+export interface EvolutionCondition {
+  kind: 'level' | 'item' | 'trade' | 'friendship' | 'other'
+  level?: number
+  /** Item slug. */
+  item?: string
+}
 
 export interface EvolutionOption {
   fromName: string
@@ -11,10 +20,14 @@ export interface EvolutionOption {
   displayName: string
   minLevel: number | null
   trigger: string
+  condition: EvolutionCondition
 }
 
 interface PokeApiEvolutionDetail {
   min_level: number | null
+  min_happiness: number | null
+  item: { name: string } | null
+  held_item: { name: string } | null
   trigger: { name: string }
 }
 
@@ -41,9 +54,27 @@ async function fetchJson<T>(url: string): Promise<T> {
   return response.json() as Promise<T>
 }
 
+function describeDetail(detail: PokeApiEvolutionDetail | undefined): EvolutionCondition {
+  if (!detail) return { kind: 'other' }
+  const item = detail.item?.name ?? detail.held_item?.name
+  if (detail.trigger.name === 'use-item') return { kind: 'item', item }
+  if (detail.trigger.name === 'trade') return { kind: 'trade', item }
+  if (detail.min_level) return { kind: 'level', level: detail.min_level }
+  return detail.min_happiness ? { kind: 'friendship' } : { kind: 'other', item }
+}
+
+function describeGameMethod({ method, level, item }: GameEvolution): EvolutionCondition {
+  if (level) return { kind: 'level', level }
+  if (method.startsWith('Item')) return { kind: 'item', item }
+  if (method.startsWith('Trade')) return { kind: 'trade', item }
+  return method.startsWith('Happiness') ? { kind: 'friendship' } : { kind: 'other', item }
+}
+
 function walkChain(link: PokeApiEvolutionLink, results: EvolutionOption[]): void {
   for (const child of link.evolves_to) {
-    const detail = child.evolution_details[0]
+    // Later games may add a second way; the one by level is the one the app can follow.
+    const detail =
+      child.evolution_details.find((entry) => entry.min_level) ?? child.evolution_details[0]
     results.push({
       fromName: link.species.name,
       toSpeciesId: 0,
@@ -51,6 +82,7 @@ function walkChain(link: PokeApiEvolutionLink, results: EvolutionOption[]): void
       displayName: formatPokemonName(child.species.name),
       minLevel: detail?.min_level ?? null,
       trigger: detail?.trigger?.name ?? 'unknown',
+      condition: describeDetail(detail),
     })
     walkChain(child, results)
   }
@@ -60,7 +92,8 @@ function findGameEvolutionOptions(speciesUrl: string): EvolutionOption[] | null 
   const line = findGameEvolutionLine(speciesUrl)
   if (!line) return null
   return line.flatMap((species) =>
-    species.evolutions.flatMap(({ to, method, level }) => {
+    species.evolutions.flatMap((evolution) => {
+      const { to, method, level } = evolution
       const target = findGamePokemon(to)
       if (!target) return []
       return {
@@ -70,6 +103,7 @@ function findGameEvolutionOptions(speciesUrl: string): EvolutionOption[] | null 
         displayName: target.displayName,
         minLevel: level ?? null,
         trigger: level ? 'level-up' : method,
+        condition: describeGameMethod(evolution),
       }
     }),
   )
@@ -134,6 +168,18 @@ export function findEvolutionsAvailableAtLevel(
       opt.minLevel !== null &&
       opt.minLevel <= level &&
       opt.trigger === 'level-up',
+  )
+}
+
+/** Evolutions the player can trigger: those whose level is reached and all without a level. */
+export function findPossibleEvolutions(
+  options: EvolutionOption[],
+  currentName: string,
+  level: number,
+): EvolutionOption[] {
+  return options.filter(
+    (option) =>
+      option.fromName === currentName && (option.minLevel === null || option.minLevel <= level),
   )
 }
 

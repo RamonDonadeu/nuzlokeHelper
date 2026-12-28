@@ -6869,3 +6869,7 @@ tr.threatened-row td:first-child {
   font-size: 0.9rem;
   text-align: center;
 }
+
+.evolution-condition {
+  font-size: 0.8rem;
+}

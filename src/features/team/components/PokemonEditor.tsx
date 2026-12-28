@@ -24,6 +24,8 @@ import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import { useI18n } from '@/i18n'
 import { MoveInput } from '@/features/search/components/MoveInput'
 import { useAbilityDescriptions } from '@/features/team/hooks/useAbilityDescriptions'
+import { NicknameField } from '@/features/team/components/NicknameField'
+import { useHasPossibleEvolution } from '@/features/team/hooks/useHasPossibleEvolution'
 import { useEvolutionBadges } from '@/features/team/hooks/useBoxEvolutionBadges'
 import {
   canonicalAbilityName,
@@ -302,7 +304,9 @@ export function PokemonEditor({
     [canShowEvolution, slot.slotId, slot.name, slot.level],
   )
   const evolvableSlotIds = useEvolutionBadges(evolutionBadgeSlots)
-  const canEvolve = canShowEvolution && evolvableSlotIds.has(slot.slotId)
+  const isLevelReached = canShowEvolution && evolvableSlotIds.has(slot.slotId)
+  const hasPossibleEvolution = useHasPossibleEvolution(slot.name, slot.level)
+  const canEvolve = canShowEvolution && hasPossibleEvolution
 
   const handleIvChange = (key: keyof PokemonStats, value: string) => {
     setIvDraft((prev) => ({ ...prev, [key]: value }))
@@ -515,7 +519,9 @@ export function PokemonEditor({
       <>
       {canEvolve && onEvolve && (
         <div className="editor-evolution-row">
-          <span className="editor-evolve-badge">{t('editor.canEvolve')}</span>
+          {isLevelReached && (
+            <span className="editor-evolve-badge">{t('editor.canEvolve')}</span>
+          )}
           <button
             type="button"
             className="btn btn-sm editor-evolve-btn"
@@ -528,6 +534,11 @@ export function PokemonEditor({
 
       {list !== 'opponentTeam' && (
         <div className="editor-section profile-form">
+          <NicknameField
+            key={slot.slotId}
+            value={slot.nickname}
+            onChange={(nickname) => onSave({ nickname })}
+          />
           <CatchPlaceField
             value={slot.caughtAt}
             onChange={(caughtAt) => onSave({ caughtAt })}

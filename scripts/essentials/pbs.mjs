@@ -108,7 +108,7 @@ const LEVEL_METHODS = new Set([
   'Silcoon',
 ])
 
-function readEvolutions(value, slugOf) {
+function readEvolutions(value, slugOf, itemOf) {
   const parts = value ? value.split(',') : []
   const evolutions = []
   for (let index = 0; index + 1 < parts.length; index += 3) {
@@ -116,7 +116,13 @@ function readEvolutions(value, slugOf) {
     if (!to) continue
     const isLevel = parts[index + 1].startsWith('Level') || LEVEL_METHODS.has(parts[index + 1])
     const level = isLevel ? Number(parts[index + 2]) : Number.NaN
-    evolutions.push({ to, method: parts[index + 1], ...(level > 0 ? { level } : {}) })
+    const item = parts[index + 1].includes('Item') ? itemOf(parts[index + 2]) : undefined
+    evolutions.push({
+      to,
+      method: parts[index + 1],
+      ...(level > 0 ? { level } : {}),
+      ...(item ? { item } : {}),
+    })
   }
   return evolutions
 }
@@ -153,7 +159,7 @@ export function readGameSpecies(gameFolder, slugs) {
       stats: { hp, attack, defense, specialAttack, specialDefense, speed },
       abilities: abilitySlugs(section.Abilities),
       hiddenAbilities: abilitySlugs(section.HiddenAbility),
-      evolutions: readEvolutions(section.Evolutions, (name) => identities.get(name)?.slug),
+      evolutions: readEvolutions(section.Evolutions, (name) => identities.get(name)?.slug, (name) => items.byInternalName.get(name)),
       levelMoves: readLevelMoves(section.Moves, moveIndex),
       machineMoves: machines.get(section.InternalName) ?? [],
     }

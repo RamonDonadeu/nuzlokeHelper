@@ -22,6 +22,7 @@ import {
   fetchEvolutionOptions,
   findEvolutionsAtLevel,
   findEvolutionsAvailableAtLevel,
+  findPossibleEvolutions,
   fetchPokemonFormData,
   type EvolutionOption,
 } from '@/lib/evolution'
@@ -81,6 +82,7 @@ async function enrichEvolutionOptions(
         types: form.types,
         baseStats: form.baseStats,
         minLevel: m.minLevel,
+        condition: m.condition,
       }
     }),
   )
@@ -407,6 +409,7 @@ export function useProfiles() {
 
         setPendingEvolution({
           slotId: slot.slotId,
+          pokemonName: slot.nickname ?? slot.displayName,
           fromLevel: slot.level,
           toLevel: newLevel,
           list,
@@ -539,8 +542,9 @@ export function useProfiles() {
     setPendingEvolution(null)
   }, [pendingEvolution, updateSlot])
 
+  /** `confirmed` skips the dialog when there is a single evolution by level. */
   const requestEvolution = useCallback(
-    async (slotId: string) => {
+    async (slotId: string, { confirmed = false } = {}) => {
       const found = findSlotInProfile(activeProfile, slotId)
       if (!found) return
       const { slot, list } = found
@@ -549,18 +553,20 @@ export function useProfiles() {
       try {
         const pokemon = await fetchPokemon(slot.name)
         const options = await fetchEvolutionOptions(pokemon.speciesUrl)
-        const matches = findEvolutionsAvailableAtLevel(options, slot.name, slot.level)
+        const find = confirmed ? findEvolutionsAvailableAtLevel : findPossibleEvolutions
+        const matches = find(options, slot.name, slot.level)
         if (matches.length === 0) return
 
         const enriched = await enrichEvolutionOptions(matches)
 
-        if (matches.length === 1) {
+        if (confirmed && matches.length === 1) {
           evolveSlotWithOption(slotId, list, slot.level, enriched[0])
           return
         }
 
         setPendingEvolution({
           slotId,
+          pokemonName: slot.nickname ?? slot.displayName,
           fromLevel: slot.level,
           toLevel: slot.level,
           list,
