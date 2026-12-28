@@ -4,6 +4,7 @@ import { useI18n } from '@/i18n'
 import { EvolutionLine } from '@/features/team/components/EvolutionLine'
 import { PokemonStatGrid } from '@/features/team/components/PokemonStatGrid'
 import { StabCoverage } from '@/features/search/components/StabCoverage'
+import { Weaknesses } from '@/features/search/components/Weaknesses'
 import { LearnsetPanel } from '@/features/learnset/LearnsetPanel'
 import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import { useAbilityDescriptions } from '@/features/team/hooks/useAbilityDescriptions'
@@ -101,6 +102,8 @@ export function PokemonCard({
       </div>
 
       <PokemonStatGrid stats={pokemon.stats} />
+
+      <Weaknesses types={pokemon.types} />
 
       <StabCoverage types={pokemon.types} />
 

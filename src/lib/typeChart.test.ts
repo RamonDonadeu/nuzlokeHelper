@@ -4,6 +4,7 @@ import {
   getDefensiveCoverage,
   getDefensiveMultiplier,
   getExistingTypes,
+  getDefensiveWeaknessGroups,
   getStabCoverage,
 } from '@/lib/typeChart'
 import type { PokemonType } from '@/types/pokemon'
@@ -53,5 +54,19 @@ describe('listed types', () => {
     expect(getStabCoverage(['ghost'], GEN1).noEffect).toContain('psychic')
     expect(getStabCoverage(['ghost'], GEN3).notVeryEffective).toContain('steel')
     expect(getStabCoverage(['ghost'], GEN6).notVeryEffective).toEqual(['dark'])
+  })
+})
+
+describe('getDefensiveWeaknessGroups', () => {
+  it('splits 4× from 2× and follows the chart of the generation', () => {
+    expect(getDefensiveWeaknessGroups(['dragon', 'flying'], GEN3)).toEqual({ quadruple: ['ice'], double: ['rock', 'dragon'] })
+    expect(getDefensiveWeaknessGroups(['dragon', 'flying'], GEN6)).toEqual({
+      quadruple: ['ice'],
+      double: ['rock', 'dragon', 'fairy'],
+    })
+  })
+
+  it('is empty when nothing is super effective', () => {
+    expect(getDefensiveWeaknessGroups(['ghost', 'dark'], GEN3)).toEqual({ quadruple: [], double: [] })
   })
 })
