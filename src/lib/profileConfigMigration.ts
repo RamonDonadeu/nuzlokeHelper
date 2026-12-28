@@ -19,6 +19,7 @@ function toCustomConfig(raw: Record<string, unknown>, label: unknown): CustomPro
       DEFAULT_CUSTOM_CONFIG.pokemonGenerationScope,
     ),
     ...(typeof label === 'string' && label ? { label } : {}),
+    ...(isRecord(raw.mechanics) ? { mechanics: raw.mechanics } : {}),
   }
 }
 

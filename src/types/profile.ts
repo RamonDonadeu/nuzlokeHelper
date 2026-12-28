@@ -1,5 +1,5 @@
 import { findGame } from '@/lib/gameCatalog'
-import type { CatalogGame } from '@/types/game'
+import type { CatalogGame, GameMechanics } from '@/types/game'
 import type { PokemonStats, PokemonType } from '@/types/pokemon'
 
 export interface GameProfileConfig {
@@ -13,6 +13,8 @@ export interface CustomProfileConfig {
   baseGeneration: number
   pokemonGenerationScope: number
   label?: string
+  /** Only what differs from the defaults of the base generation. */
+  mechanics?: Partial<GameMechanics>
 }
 
 export type ProfileConfig = GameProfileConfig | CustomProfileConfig
