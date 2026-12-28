@@ -853,8 +853,14 @@ function AppContent({
                     list={selectedSlotInfo.list}
                     levelCap={activeProfile.settings.levelCap}
                     profileVersionGroup={versionGroup}
-                    backLabel={t('editor.backToPC')}
-                    onBack={() => navigate('/pc')}
+                    backLabel={t(
+                      (location.state as { returnTo?: string } | null)?.returnTo === '/route'
+                        ? 'editor.backToRoute'
+                        : 'editor.backToPC',
+                    )}
+                    onBack={() =>
+                      navigate((location.state as { returnTo?: string } | null)?.returnTo ?? '/pc')
+                    }
                     onSave={(patch) => updateSlot(selectedSlotInfo.slot.slotId, patch, selectedSlotInfo.list)}
                     onEvolve={(id) => void requestEvolution(id)}
                   />

@@ -6543,6 +6543,12 @@ tr.threatened-row td:first-child {
   background: var(--bg-soft);
 }
 
+.route-catch-button--used img,
+.route-catch-pokemon--fallen img {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
 .route-catch-button:hover {
   border-color: var(--primary);
 }

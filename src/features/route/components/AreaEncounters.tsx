@@ -7,6 +7,8 @@ interface AreaEncountersProps {
   encounters: WildEncounter[]
   pokemon: Map<string, PokemonSummary>
   onSelectPokemon: (slug: string) => void
+  /** The area already had its one encounter. */
+  isUsed: boolean
   onCatch: (encounter: WildEncounter) => void
 }
 
@@ -14,6 +16,7 @@ export function AreaEncounters({
   encounters,
   pokemon,
   onSelectPokemon,
+  isUsed,
   onCatch,
 }: AreaEncountersProps) {
   const { t, locale } = useI18n()
@@ -67,7 +70,7 @@ export function AreaEncounters({
                   </button>
                   <button
                     type="button"
-                    className="route-catch-button"
+                    className={`route-catch-button${isUsed ? ' route-catch-button--used' : ''}`}
                     title={t('route.catch')}
                     aria-label={t('route.catchName', { name: routePokemonName(species, locale) })}
                     onClick={() => onCatch(encounter)}

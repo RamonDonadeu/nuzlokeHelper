@@ -81,6 +81,7 @@ export const en: TranslationKey = {
   },
   route: {
     catch: 'Catch',
+    fallen: 'fainted',
     catchName: 'Catch {{name}}',
     caughtHere: 'Caught here:',
     areaFree: 'You have not caught anything here yet.',
@@ -327,6 +328,7 @@ export const en: TranslationKey = {
     fitReason_bad_mixed: 'lowers an attacking stat or speed',
   },
   editor: {
+    backToRoute: 'Back to the route',
     caughtAt: 'Caught in',
     caughtIn: 'caught in {{place}}',
     caughtAtUnknown: 'Not set',

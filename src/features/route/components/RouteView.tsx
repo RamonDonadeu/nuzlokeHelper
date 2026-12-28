@@ -49,13 +49,17 @@ function AreaPanel({
   return (
     <div className="card route-panel">
       <h2>{area.name}</h2>
-      <AreaCatchStatus
-        catches={catches}
-        onToggleLost={() =>
-          onLostAreasChange(toggleLostArea(profile.settings.lostAreaIds, area.id))
-        }
-      />
+      {(area.encounters.length > 0 || catches.status !== 'free') && (
+        <AreaCatchStatus
+          catches={catches}
+          fallenIds={new Set(profile.deathBox.map((slot) => slot.slotId))}
+          onToggleLost={() =>
+            onLostAreasChange(toggleLostArea(profile.settings.lostAreaIds, area.id))
+          }
+        />
+      )}
       <AreaEncounters
+        isUsed={catches.status !== 'free'}
         onCatch={catchPokemon}
         encounters={area.encounters}
         pokemon={pokemon}

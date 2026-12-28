@@ -57,6 +57,7 @@ export const es: TranslationKey = {
   },
   route: {
     catch: 'Capturar',
+    fallen: 'debilitado',
     catchName: 'Capturar a {{name}}',
     caughtHere: 'Capturado aquí:',
     areaFree: 'Todavía no has capturado nada aquí.',
@@ -304,6 +305,7 @@ export const es: TranslationKey = {
     fitReason_bad_mixed: 'baja una stat de ataque o la velocidad',
   },
   editor: {
+    backToRoute: 'Volver a la ruta',
     caughtAt: 'Capturado en',
     caughtIn: 'capturado en {{place}}',
     caughtAtUnknown: 'Sin indicar',

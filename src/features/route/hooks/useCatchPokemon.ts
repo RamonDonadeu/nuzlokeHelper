@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { routePokemonName } from '@/features/route/lib/routeNames'
 import { useI18n } from '@/i18n'
 import type { AreaCatches } from '@/lib/areaCatches'
@@ -19,9 +19,12 @@ export function useCatchPokemon(
   const { t, locale } = useI18n()
   const { showToast, showErrorToast } = useToast()
   const [toConfirm, setToConfirm] = useState<WildEncounter | null>(null)
+  const isSaving = useRef(false)
 
   const save = async (encounter: WildEncounter) => {
     setToConfirm(null)
+    if (isSaving.current) return
+    isSaving.current = true
     const name = routePokemonName(encounter.species, locale)
     try {
       const summary = await fetchPokemon(encounter.species)
@@ -30,6 +33,8 @@ export function useCatchPokemon(
       showToast(t(hasRoom ? 'route.caughtToTeam' : 'route.caughtToPc', { name, area: area.name }))
     } catch {
       showErrorToast(t('route.catchError', { name }))
+    } finally {
+      isSaving.current = false
     }
   }
 
