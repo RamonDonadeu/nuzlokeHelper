@@ -2,6 +2,7 @@ import type { TeamMember } from '@/types/pokemon'
 import type { AppPersistedState, PokemonSlot, RunProfile } from '@/types/profile'
 import { clampLevelCap, createDefaultSettings, createProfile, DEFAULT_LEVEL_CAP, DEFAULT_LOCALE } from '@/types/profile'
 import { normalizePokemonTypes } from '@/lib/pokemonTypes'
+import { migrateProfileConfig } from '@/lib/profileConfigMigration'
 
 const LEGACY_TEAM_KEY = 'nuzloke-helper-team-v1'
 const STORAGE_KEY = 'nuzloke-helper-profiles-v2'
@@ -47,12 +48,14 @@ function normalizeSlot(slot: PokemonSlot): PokemonSlot {
 }
 
 function normalizeProfile(profile: RunProfile): RunProfile {
-  const defaults = createDefaultSettings(profile.settings?.config)
+  const config = migrateProfileConfig(profile.settings?.config)
+  const defaults = createDefaultSettings(config)
   return {
     ...profile,
     settings: {
       ...defaults,
       ...profile.settings,
+      config,
       levelCap: clampLevelCap(profile.settings?.levelCap ?? defaults.levelCap ?? DEFAULT_LEVEL_CAP),
     },
     team: profile.team.map(normalizeSlot),

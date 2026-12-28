@@ -1,22 +1,27 @@
-import { versionGroupToGeneration } from '@/lib/versionGroups'
+import { findGame } from '@/lib/gameCatalog'
+import type { CatalogGame } from '@/types/game'
 import type { PokemonStats, PokemonType } from '@/types/pokemon'
 
-export type ProfileKind = 'official' | 'hackrom'
-
-export interface OfficialProfileConfig {
-  kind: 'official'
-  versionGroup: string
-  gameLabel: string
+export interface GameProfileConfig {
+  kind: 'game'
+  /** Id in the game catalog. */
+  gameId: string
 }
 
-export interface HackromProfileConfig {
-  kind: 'hackrom'
+export interface CustomProfileConfig {
+  kind: 'custom'
   baseGeneration: number
   pokemonGenerationScope: number
   label?: string
 }
 
-export type ProfileConfig = OfficialProfileConfig | HackromProfileConfig
+export type ProfileConfig = GameProfileConfig | CustomProfileConfig
+
+export const DEFAULT_CUSTOM_CONFIG: CustomProfileConfig = {
+  kind: 'custom',
+  baseGeneration: 3,
+  pokemonGenerationScope: 9,
+}
 
 export interface ProfileSettings {
   config: ProfileConfig
@@ -118,29 +123,11 @@ export function clampPokemonLevel(value: number, levelCap: number = MAX_LEVEL_CA
   return Math.max(MIN_POKEMON_LEVEL, Math.min(max, Math.round(value)))
 }
 
-export function createDefaultSettings(config?: Partial<ProfileConfig>): ProfileSettings {
-  const profileConfig: ProfileConfig = config?.kind === 'hackrom'
-    ? {
-        kind: 'hackrom',
-        baseGeneration: config.baseGeneration ?? 3,
-        pokemonGenerationScope: config.pokemonGenerationScope ?? 9,
-        label: config.label,
-      }
-    : config?.kind === 'official'
-      ? {
-          kind: 'official',
-          versionGroup: config.versionGroup ?? 'emerald',
-          gameLabel: config.gameLabel ?? 'Emerald',
-        }
-      : {
-          kind: 'hackrom',
-          baseGeneration: 3,
-          pokemonGenerationScope: 9,
-          label: 'Hackrom run',
-        }
-
+export function createDefaultSettings(
+  config: ProfileConfig = DEFAULT_CUSTOM_CONFIG,
+): ProfileSettings {
   return {
-    config: profileConfig,
+    config,
     levelCap: DEFAULT_LEVEL_CAP,
     allowRevival: false,
   }
@@ -161,9 +148,16 @@ export function createProfile(name: string, settings?: ProfileSettings): RunProf
   }
 }
 
-export function getProfileGeneration(settings: ProfileSettings): number {
-  if (settings.config.kind === 'hackrom') {
-    return settings.config.baseGeneration
-  }
-  return versionGroupToGeneration(settings.config.versionGroup)
+export function getProfileGame(config: ProfileConfig): CatalogGame | undefined {
+  return config.kind === 'game' ? findGame(config.gameId) : undefined
+}
+
+export function getProfileGeneration(config: ProfileConfig): number {
+  if (config.kind === 'custom') return config.baseGeneration
+  return getProfileGame(config)?.generation ?? DEFAULT_CUSTOM_CONFIG.baseGeneration
+}
+
+/** PokeAPI version group, or `gen-N` for a custom game. */
+export function getProfileVersionGroup(config: ProfileConfig): string {
+  return getProfileGame(config)?.versionGroup ?? `gen-${getProfileGeneration(config)}`
 }
