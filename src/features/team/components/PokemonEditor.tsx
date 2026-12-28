@@ -1,5 +1,5 @@
 import { RoleNatureBadges } from '@/features/team/components/RoleNatureBadges'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { EvolutionStage, PokemonAbility, PokemonStats } from '@/types/pokemon'
 import { STAT_KEYS, STAT_LABELS } from '@/types/pokemon'
 import type { PokemonSlot, SlotListName } from '@/types/profile'
@@ -244,20 +244,24 @@ export function PokemonEditor({
   const evTotal = totalEvCount(parsedEvs)
   const evOverCap = evTotal > MAX_EV_TOTAL
 
+  const pendingSave = useRef<(() => void) | null>(null)
+
   useEffect(() => {
+    pendingSave.current = null
     if (evOverCap) return
     if (draftMatchesSlot(slot, ivDraft, evDraft, nature, ability, moves)) return
 
-    const timer = window.setTimeout(() => {
-      if (evOverCap) return
-      const patch = buildEditorPatch(ivDraft, evDraft, nature, ability, moves)
-      if (!draftMatchesSlot(slot, ivDraft, evDraft, nature, ability, moves)) {
-        onSave(patch)
-      }
-    }, AUTO_SAVE_MS)
-
+    const save = () => {
+      pendingSave.current = null
+      onSave(buildEditorPatch(ivDraft, evDraft, nature, ability, moves))
+    }
+    pendingSave.current = save
+    const timer = window.setTimeout(save, AUTO_SAVE_MS)
     return () => window.clearTimeout(timer)
   }, [slot, ivDraft, evDraft, nature, ability, moves, evOverCap, onSave])
+
+  // Leaving before the timer fires must not lose the last edit.
+  useEffect(() => () => pendingSave.current?.(), [slot.slotId])
 
   const baseStats = slot.baseStats ?? EMPTY_BASE_STATS
   const slotTypes = normalizePokemonTypes(slot.types)
