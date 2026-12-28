@@ -75,7 +75,7 @@ describe('loading saved profiles', () => {
     expect(loadAppState()).toEqual(state)
   })
 
-  it('keeps the roster when the game is unknown', () => {
+  it('keeps the roster and the id when the game is unknown', () => {
     const saved = savedProfile('1', { kind: 'game', gameId: 'removed-hack' })
     store.set(
       STORAGE_KEY,
@@ -84,7 +84,8 @@ describe('loading saved profiles', () => {
 
     const [profile] = loadAppState().profiles
     expect(profile.team).toHaveLength(1)
-    expect(profile.settings.config).toMatchObject({ kind: 'custom', label: 'removed-hack' })
+    expect(profile.settings.config).toEqual({ kind: 'game', gameId: 'removed-hack' })
+    expect(getProfileGeneration(profile.settings.config)).toBe(3)
   })
 })
 

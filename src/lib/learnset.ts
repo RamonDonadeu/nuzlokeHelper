@@ -132,6 +132,9 @@ export interface ResolvedLearnVersionGroup {
   usedFallback: boolean
 }
 
+/** Let's Go has far fewer moves than any other game, so other games never borrow from it. */
+const REDUCED_LEARNSET_GROUP = 'lets-go-pikachu-lets-go-eevee'
+
 /** Pick a PokeAPI version group that has learn data for this species. */
 export function resolveEffectiveLearnVersionGroup(
   learnset: PokemonMoveLearnEntry[],
@@ -152,6 +155,7 @@ export function resolveEffectiveLearnVersionGroup(
   for (let i = startIdx; i >= 0; i--) {
     const candidate = VERSION_GROUP_ORDER[i]
     if (!candidate) continue
+    if (candidate === REDUCED_LEARNSET_GROUP && candidate !== target) continue
     if (versionGroupToGeneration(candidate) > profileGen) continue
     if (hasLearnDataForVersionGroup(learnset, candidate)) {
       return { apiGroup: candidate, usedFallback: true }

@@ -1,4 +1,28 @@
+import { normalizeForMatch } from '@/lib/localizedNames'
 import type { CatalogGame, GameMechanics } from '@/types/game'
+
+const SPANISH_LABELS: Record<string, string> = {
+  'red-blue': 'Rojo / Azul',
+  yellow: 'Amarillo',
+  'gold-silver': 'Oro / Plata',
+  crystal: 'Cristal',
+  'ruby-sapphire': 'Rubí / Zafiro',
+  emerald: 'Esmeralda',
+  'firered-leafgreen': 'Rojo Fuego / Verde Hoja',
+  'diamond-pearl': 'Diamante / Perla',
+  platinum: 'Platino',
+  'heartgold-soulsilver': 'Oro HeartGold / Plata SoulSilver',
+  'black-white': 'Negro / Blanco',
+  'black-2-white-2': 'Negro 2 / Blanco 2',
+  'omega-ruby-alpha-sapphire': 'Rubí Omega / Zafiro Alfa',
+  'sun-moon': 'Sol / Luna',
+  'ultra-sun-ultra-moon': 'Ultrasol / Ultraluna',
+  'sword-shield': 'Espada / Escudo',
+  'brilliant-diamond-shining-pearl': 'Diamante Brillante / Perla Reluciente',
+  'legends-arceus': 'Leyendas: Arceus',
+  'scarlet-violet': 'Escarlata / Púrpura',
+  'legends-za': 'Leyendas: Z-A',
+}
 
 function officialGame(
   id: string,
@@ -9,6 +33,7 @@ function officialGame(
   return {
     id,
     label,
+    spanishLabel: SPANISH_LABELS[id],
     kind: 'official',
     generation,
     pokemonGenerationScope: generation,
@@ -56,4 +81,17 @@ const GAMES_BY_ID = new Map(GAME_CATALOG.map((game) => [game.id, game]))
 
 export function findGame(id: string): CatalogGame | undefined {
   return GAMES_BY_ID.get(id)
+}
+
+export function getGameLabel(game: CatalogGame, locale: 'en' | 'es'): string {
+  return (locale === 'es' && game.spanishLabel) || game.label
+}
+
+/** Every word of the query must appear in the game's English or Spanish name. */
+export function searchGames(query: string): CatalogGame[] {
+  const words = normalizeForMatch(query).split(/\s+/).filter(Boolean)
+  return GAME_CATALOG.filter((game) => {
+    const labels = [game.label, game.spanishLabel ?? ''].map(normalizeForMatch)
+    return labels.some((label) => words.every((word) => label.includes(word)))
+  })
 }
