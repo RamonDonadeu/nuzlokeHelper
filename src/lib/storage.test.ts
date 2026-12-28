@@ -89,6 +89,16 @@ describe('loading saved profiles', () => {
 })
 
 describe('migrateProfileConfig', () => {
+  it('keeps the mechanics of a custom game', () => {
+    const config = {
+      kind: 'custom',
+      baseGeneration: 3,
+      pokemonGenerationScope: 9,
+      mechanics: { hasPhysicalSpecialSplit: true },
+    }
+    expect(migrateProfileConfig(config)).toEqual(config)
+  })
+
   it.each([undefined, null, 'x', [], {}, { kind: 'hackrom', baseGeneration: 'three' }])(
     'falls back to a custom game for %j',
     (raw) => {
