@@ -8,6 +8,7 @@ export type TranslationKey = {
   box: Record<string, string>
   profile: Record<string, string>
   game: Record<string, string>
+  storage: Record<string, string>
   learnset: Record<string, string>
   route: Record<string, string>
   search: Record<string, string>
@@ -149,6 +150,10 @@ export const en: TranslationKey = {
     special: 'Spec.',
     none: 'None in this game.',
     error: 'The moves could not be loaded. Close and open this section to try again.',
+  },
+  storage: {
+    saveFailed:
+      'Your changes are not being saved: the browser has no space left or blocks storage. Export your roster from the profile settings before closing.',
   },
   game: {
     loading: 'Loading game data…',

@@ -125,6 +125,10 @@ export const es: TranslationKey = {
     none: 'Ninguno en este juego.',
     error: 'No se han podido cargar los movimientos. Cierra y abre esta sección para volver a intentarlo.',
   },
+  storage: {
+    saveFailed:
+      'No se están guardando los cambios: el navegador no tiene espacio o bloquea el almacenamiento. Exporta tu roster desde los ajustes del perfil antes de cerrar.',
+  },
   game: {
     loading: 'Cargando los datos del juego…',
     loadError: 'No se han podido cargar los datos del juego. Tu partida está a salvo.',

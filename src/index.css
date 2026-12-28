@@ -6861,3 +6861,11 @@ tr.threatened-row td:first-child {
 .learnset-row--later {
   color: var(--muted);
 }
+
+.save-failed {
+  padding: 0.6rem 1rem;
+  background: #7f1d1d;
+  color: #fff;
+  font-size: 0.9rem;
+  text-align: center;
+}

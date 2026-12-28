@@ -117,6 +117,7 @@ function AppContent({
   setOpponentTeam,
   importProfileRoster,
   updateProfileById,
+  saveFailed,
   profileOpen,
   setProfileOpen,
 }: ReturnType<typeof useProfiles> & {
@@ -501,6 +502,12 @@ function AppContent({
           </span>
         </button>
       </header>
+
+      {saveFailed && (
+        <p className="save-failed" role="alert">
+          {t('storage.saveFailed')}
+        </p>
+      )}
 
       <div className="app-body">
         <div className="app-main-area">

@@ -91,8 +91,10 @@ export function useProfiles() {
   const [pendingEvolution, setPendingEvolution] = useState<EvolutionChoice | null>(null)
   const hydratedTypeSlotIdsRef = useRef(new Set<string>())
 
+  const [saveFailed, setSaveFailed] = useState(false)
+
   useEffect(() => {
-    saveAppState(state)
+    setSaveFailed(!saveAppState(state))
   }, [state])
 
   const activeProfile = useMemo(
@@ -628,6 +630,7 @@ export function useProfiles() {
     updateProfileConfig,
     renameProfile,
     updateProfileById,
+    saveFailed,
     team: activeProfile.team,
     box: activeProfile.box,
     deathBox: activeProfile.deathBox,

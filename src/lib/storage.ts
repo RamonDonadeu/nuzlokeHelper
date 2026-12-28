@@ -112,8 +112,31 @@ export function loadAppState(): AppPersistedState {
   return state
 }
 
-export function saveAppState(state: AppPersistedState): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+/** Texts and names from PokeAPI, which can be downloaded again. */
+const CACHE_KEY_PREFIX = 'nuzlokeHelper:'
+
+function dropCaches(): void {
+  for (const key of Object.keys(localStorage)) {
+    if (key.startsWith(CACHE_KEY_PREFIX)) localStorage.removeItem(key)
+  }
+}
+
+/** Returns false when the browser refuses to store the runs even without the caches. */
+export function saveAppState(state: AppPersistedState): boolean {
+  const data = JSON.stringify(state)
+  try {
+    localStorage.setItem(STORAGE_KEY, data)
+    return true
+  } catch {
+    // The runs matter more than the caches that fill the storage.
+  }
+  try {
+    dropCaches()
+    localStorage.setItem(STORAGE_KEY, data)
+    return true
+  } catch {
+    return false
+  }
 }
 
 export { STORAGE_KEY, LEGACY_TEAM_KEY }
