@@ -215,8 +215,8 @@ export function BattleView({
 
   const fightPanel = (
     <>
-      {battlegroundPanel}
       {liveMatchup}
+      {battlegroundPanel}
     </>
   )
 

@@ -497,6 +497,10 @@ export const en: TranslationKey = {
   battle: {
     moveDamageOut: '≈ {{damage}} of its HP',
     moveDamageIn: '≈ {{damage}} of your HP',
+    liveYouDeal: 'You deal',
+    liveTheyDeal: 'They deal',
+    liveGoesFirst: '⚡ {{name}} moves first',
+    liveLegend: 'Green: you win · Yellow: close · Red: avoid. Click one to send it out.',
     liveTitle: 'Who should I send?',
     liveAgainst: 'Against {{name}}',
     liveSwitchTo: 'Switch to {{name}}',

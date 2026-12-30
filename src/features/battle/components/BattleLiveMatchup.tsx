@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { CategoryTag, formatPercent, speedNoteFor } from '@/features/battle/components/BattleMatchupGrid'
+import { CategoryTag, formatPercent } from '@/features/battle/components/BattleMatchupGrid'
 import { useMatchupMoveDetails } from '@/features/battle/hooks/useMatchupMoveDetails'
 import { buildMatchupCell, combatantFor, type MatchupCell } from '@/features/battle/lib/matchupGrid'
 import { useI18n } from '@/i18n'
@@ -22,6 +22,11 @@ interface AllyOption {
   slot: PokemonSlot
   cell: MatchupCell
   isActive: boolean
+}
+
+function speedTone(cell: MatchupCell): 'first' | 'second' | 'tie' {
+  if (cell.faster === null) return 'tie'
+  return cell.faster ? 'first' : 'second'
 }
 
 function slotName(slot: PokemonSlot): string {
@@ -71,9 +76,15 @@ export function BattleLiveMatchup({
 
   if (optionsByRival.length === 0) return null
 
+  const myMoveLabel = (option: AllyOption) => {
+    const { name, type } = option.cell.mine.move
+    return name ? displayMoveName(name, locale) : t('battle.matchupTypeOnly', { type: t(`typeNames.${type}`) })
+  }
+
   return (
     <section className="card battle-live-matchup">
       <h3>{t('battle.liveTitle')}</h3>
+      <p className="muted matchup-legend">{t('battle.liveLegend')}</p>
       {optionsByRival.map(({ rival, options }) => {
         const active = options.find((option) => option.isActive)
         const best = options[0]
@@ -111,20 +122,22 @@ export function BattleLiveMatchup({
                       <strong>{slotName(option.slot)}</strong>
                       {option.isActive && <span className="tag">{t('battle.liveOnField')}</span>}
                     </span>
-                    <span className="battle-live-hit">
-                      ⚔ <strong>{formatPercent(option.cell.mine, t)}</strong>{' '}
+                    <span className="battle-live-hit" title={myMoveLabel(option)}>
+                      {t('battle.liveYouDeal')} <strong>{formatPercent(option.cell.mine, t)}</strong>{' '}
                       <CategoryTag category={option.cell.mine.move.category} t={t} />
-                      <span className="muted battle-live-move">
-                        {option.cell.mine.move.name
-                          ? displayMoveName(option.cell.mine.move.name, locale)
-                          : t('battle.matchupTypeOnly', { type: t(`typeNames.${option.cell.mine.move.type}`) })}
-                      </span>
+                      <span className="muted battle-live-move">{myMoveLabel(option)}</span>
                     </span>
                     <span className="battle-live-hit">
-                      🛡 <strong>{formatPercent(option.cell.theirs, t)}</strong>{' '}
+                      {t('battle.liveTheyDeal')} <strong>{formatPercent(option.cell.theirs, t)}</strong>{' '}
                       <CategoryTag category={option.cell.theirs.move.category} t={t} />
                     </span>
-                    <span className="muted battle-live-speed">{speedNoteFor(option.cell, t)}</span>
+                    <span className={`battle-live-speed battle-live-speed--${speedTone(option.cell)}`}>
+                      {option.cell.faster === null
+                        ? t('battle.matchupSpeedTie')
+                        : t('battle.liveGoesFirst', {
+                            name: option.cell.faster ? slotName(option.slot) : slotName(rival.slot),
+                          })}
+                    </span>
                   </button>
                 </li>
               ))}

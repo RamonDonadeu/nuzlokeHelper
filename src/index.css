@@ -7217,7 +7217,7 @@ tr.threatened-row td:first-child {
 }
 
 .battle-live-matchup h3 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.25rem;
 }
 
 .battle-live-rival + .battle-live-rival {
@@ -7307,6 +7307,19 @@ tr.threatened-row td:first-child {
 
 .battle-live-speed {
   font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.battle-live-speed--first {
+  color: var(--positive);
+}
+
+.battle-live-speed--second {
+  color: var(--negative);
+}
+
+.battle-live-speed--tie {
+  color: var(--muted);
 }
 
 @media (max-width: 640px) {
