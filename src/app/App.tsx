@@ -142,6 +142,7 @@ function AppContent({
   const pendingFaint = pendingFaintId ? findSlotInProfile(activeProfile, pendingFaintId) : null
   const searchSectionRef = useRef<HTMLElement>(null)
   const isSearchRoute = location.pathname === '/search'
+  const syncedSearchRef = useRef<string | null>(null)
   const showTeamInfoOnSearch = isSearchRoute && query.trim().length < 2
 
   const buildSearchPath = useCallback((q: string) => {
@@ -156,13 +157,17 @@ function AppContent({
     if (!isSearchRoute) return
     const urlQ = new URLSearchParams(location.search).get('q')
     if (urlQ === null) return
-    setQuery((prev) => (prev === urlQ ? prev : urlQ))
+    setQuery((prev) => (prev.trim() === urlQ ? prev : urlQ))
   }, [isSearchRoute, location.search])
 
   useEffect(() => {
     if (!isSearchRoute) return
-    const trimmed = query.trim()
     const params = new URLSearchParams(location.search)
+    // A new URL (a link from another tab) wins over the old text, or both keep swapping each other.
+    const urlChanged = syncedSearchRef.current !== location.search
+    syncedSearchRef.current = location.search
+    if (urlChanged && params.has('q')) return
+    const trimmed = query.trim()
     if (trimmed.length < 2) {
       if (!params.has('q')) return
       params.delete('q')
