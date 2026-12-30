@@ -1620,19 +1620,19 @@ ul {
   flex-shrink: 0;
 }
 
-.battle-prep-tabs {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.search-category-tabs.battle-prep-tabs {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   flex-shrink: 0;
 }
 
 .battle-prep-tabs .search-category-tab {
-  min-height: 3.5rem;
+  min-height: 2.75rem;
   font-size: 0.72rem;
 }
 
 @media (max-width: 640px) {
-  .battle-prep-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .search-category-tabs.battle-prep-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -6929,9 +6929,6 @@ tr.threatened-row td:first-child {
   gap: 0.75rem;
 }
 
-.matchup-grid-scroll {
-  overflow-x: auto;
-}
 
 .matchup-grid {
   width: 100%;
@@ -6945,6 +6942,13 @@ tr.threatened-row td:first-child {
   font-size: 0.8rem;
   font-weight: 600;
   padding: 2px;
+}
+
+.matchup-grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg-elevated);
 }
 
 .matchup-rival {
@@ -6974,7 +6978,7 @@ tr.threatened-row td:first-child {
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  flex-wrap: wrap;
+  min-width: 0;
 }
 
 .matchup-name {
@@ -7037,6 +7041,7 @@ tr.threatened-row td:first-child {
   width: 100%;
   padding: 0.35rem 0.4rem;
   border: 1px solid transparent;
+  border-left-width: 3px;
   border-radius: 8px;
   color: var(--text);
   font: inherit;
@@ -7058,11 +7063,18 @@ tr.threatened-row td:first-child {
 }
 
 .matchup-cell--meh {
-  background: rgba(234, 179, 8, 0.14);
+  background: rgba(234, 179, 8, 0.22);
+  border-left-color: #eab308;
 }
 
 .matchup-cell--bad {
-  background: color-mix(in srgb, var(--negative) 18%, transparent);
+  background: color-mix(in srgb, var(--negative) 20%, transparent);
+  border-left-color: var(--negative);
+}
+
+.matchup-cell--good,
+.matchup-cell--ok {
+  border-left-color: var(--positive);
 }
 
 .matchup-cell--selected {
@@ -7084,8 +7096,9 @@ tr.threatened-row td:first-child {
 
 .matchup-best {
   margin-left: auto;
-  color: var(--positive);
-  font-weight: 700;
+  color: #facc15;
+  font-size: 1rem;
+  line-height: 1;
 }
 
 .matchup-legend {
@@ -7148,15 +7161,46 @@ tr.threatened-row td:first-child {
   font-size: 0.72rem;
 }
 
+.matchup-duel-speed {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
 .matchup-duel-note {
   grid-column: 1 / -1;
   margin: 0;
   font-size: 0.7rem;
 }
 
+.matchup-grid-head .toggle-switch-label {
+  white-space: nowrap;
+}
+
 @media (max-width: 640px) {
   .matchup-grid-head {
     flex-direction: column;
+  }
+
+  .matchup-grid-scroll {
+    overflow-x: auto;
+  }
+
+  .matchup-grid thead th {
+    position: static;
+  }
+
+  .matchup-grid .matchup-ally {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 92px;
+    background: var(--bg-elevated);
+  }
+
+  .matchup-ally img {
+    display: none;
   }
 
   .matchup-duel {

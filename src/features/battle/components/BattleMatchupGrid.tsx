@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useI18n } from '@/i18n'
 import { attackRole } from '@/lib/attackRole'
 import { displayMoveName } from '@/lib/localizedNames'
@@ -115,14 +115,12 @@ function DuelSide({
   title,
   estimate,
   others,
-  speedNote,
   incoming = false,
 }: {
   incoming?: boolean
   title: string
   estimate: AttackEstimate
   others?: AttackEstimate[]
-  speedNote?: string
 }) {
   const { t, locale } = useI18n()
   const physical = estimate.move.category === 'physical'
@@ -144,13 +142,12 @@ function DuelSide({
         <i className={`matchup-duel-bar--${tone}`} style={{ width: `${width}%` }} />
       </div>
       <p className="matchup-duel-percent">
-        {t('battle.matchupDamageRange', {
+        {t(incoming ? 'battle.matchupDamageRangeIn' : 'battle.matchupDamageRange', {
           min: Math.floor(estimate.minPercent),
           max: Math.floor(estimate.maxPercent),
         })}
         {estimate.minPercent >= 100 && ` · ${t('battle.matchupOneHitKo')}`}
       </p>
-      {speedNote && <p className="muted matchup-duel-detail">{speedNote}</p>}
       {others && others.length > 0 && (
         <ul className="matchup-duel-others muted">
           {others.map((other) => (
@@ -175,6 +172,11 @@ export function BattleMatchupGrid({ team, enemies, levelCap }: BattleMatchupGrid
   const { mechanics } = useActiveGame()
   const [showDamage, setShowDamage] = useState(false)
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
+  const duelRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (selectedKey) duelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  }, [selectedKey])
   const everyone = useMemo(() => [...team, ...enemies], [team, enemies])
   const moveDetails = useMoveDetails(everyone)
 
@@ -279,7 +281,8 @@ export function BattleMatchupGrid({ team, enemies, levelCap }: BattleMatchupGrid
       <p className="muted matchup-legend">{t('battle.matchupLegend')}</p>
 
       {showDamage && selectedCell && selectedPair?.ally && selectedPair.rival ? (
-        <div className="matchup-duel">
+        <div className="matchup-duel" ref={duelRef}>
+          <p className="matchup-duel-speed">{speedNoteFor(selectedCell, t)}</p>
           <DuelSide
             title={`${slotName(selectedPair.ally.slot)} → ${slotName(selectedPair.rival.slot)}`}
             estimate={selectedCell.mine}
@@ -288,7 +291,6 @@ export function BattleMatchupGrid({ team, enemies, levelCap }: BattleMatchupGrid
           <DuelSide
             title={`${slotName(selectedPair.rival.slot)} → ${slotName(selectedPair.ally.slot)}`}
             estimate={selectedCell.theirs}
-            speedNote={speedNoteFor(selectedCell, t)}
             incoming
           />
           <p className="muted matchup-duel-note">{t('battle.matchupEstimateNote')}</p>
@@ -324,9 +326,9 @@ function AllyHeader({ ally, t }: { ally: Combatant; t: Translate }) {
       <span className="matchup-ally-title">
         {ally.slot.sprite && <img src={ally.slot.sprite} alt="" loading="lazy" />}
         <span className="matchup-name">{slotName(ally.slot)}</span>
-        <CategoryTag category={attackRole(ally.slot.baseStats)} t={t} />
       </span>
       <span className="muted matchup-stats">
+        <CategoryTag category={attackRole(ally.slot.baseStats)} t={t} />{' '}
         {t('battle.matchupAttacks', { attack: ally.stats.attack, specialAttack: ally.stats.specialAttack })}
       </span>
     </th>

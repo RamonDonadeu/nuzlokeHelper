@@ -8,6 +8,7 @@ Nuzlocke Helper is a browser app that helps play a Nuzlocke run: team and boxes,
 - The game sets the run's mechanics: the type chart (gen 1, gen 2-5 or gen 6+), Fairy and the physical/special split.
 - Games that PokeAPI does not cover ship a data pack with their areas, trainers and species. The first one is Pokémon Z v2.19, a fangame by Eric Lostie, which the user is playing.
 - The Route tab lists the game's areas on the left, in story order, with wild Pokémon and trainers on the right. A Fight button loads a trainer's team as the enemy team in Battle.
+- Battle prep opens on a matchups grid: your team against the rival team, with the best attack of each side (physical or special), the relevant stats and who wins the exchange. An optional damage estimate turns each cell into a small damage calculator.
 - Each Pokémon can store where it was caught. Wild Pokémon are caught from the Route tab, and an area can be marked as lost. A second catch in the same area asks first but is not blocked.
 
 ## Architecture

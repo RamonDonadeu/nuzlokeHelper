@@ -496,7 +496,7 @@ export const en: TranslationKey = {
   },
   battle: {
     prepTabMatchups: 'Matchups',
-    matchupHint: 'Each cell shows your best attack (⚔) and their worst one against you (🛡), with stats at level. The colour weighs types, stats and who moves first. Click a cell to see the duel.',
+    matchupHint: '⚔ your best attack · 🛡 their worst one against you. Click a cell to see the duel.',
     matchupDamage: 'Estimated damage',
     matchupCat_physical: 'PHYS',
     matchupCat_special: 'SPEC',
@@ -512,6 +512,7 @@ export const en: TranslationKey = {
     matchupStatsPhysical: 'Atk {{attack}} vs Def {{defense}}',
     matchupStatsSpecial: 'SpA {{attack}} vs SpD {{defense}}',
     matchupDamageRange: '{{min}}–{{max}}% of its HP',
+    matchupDamageRangeIn: '{{min}}–{{max}}% of your HP',
     matchupOneHitKo: 'one-hit KO',
     matchupFaster: '⚡ You move first',
     matchupSlower: '⚡ They move first',

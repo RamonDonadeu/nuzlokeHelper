@@ -471,7 +471,7 @@ export const es: TranslationKey = {
   },
   battle: {
     prepTabMatchups: 'Enfrentamientos',
-    matchupHint: 'Tu mejor ataque (⚔) y el peor suyo contra ti (🛡) en cada casilla, con stats al nivel. El color tiene en cuenta tipos, stats y quién ataca primero. Pulsa una casilla para ver el duelo.',
+    matchupHint: '⚔ tu mejor ataque · 🛡 el peor suyo contra ti. Pulsa una casilla para ver el duelo.',
     matchupDamage: 'Daño estimado',
     matchupCat_physical: 'FÍS',
     matchupCat_special: 'ESP',
@@ -487,6 +487,7 @@ export const es: TranslationKey = {
     matchupStatsPhysical: 'Atq {{attack}} vs Def {{defense}}',
     matchupStatsSpecial: 'AtE {{attack}} vs DefE {{defense}}',
     matchupDamageRange: '{{min}}–{{max}}% de su vida',
+    matchupDamageRangeIn: '{{min}}–{{max}}% de tu vida',
     matchupOneHitKo: 'KO de un golpe',
     matchupFaster: '⚡ Atacas tú primero',
     matchupSlower: '⚡ Él ataca primero',
