@@ -7215,3 +7215,108 @@ tr.threatened-row td:first-child {
 .matchup-duel-side--incoming .matchup-duel-bar--low {
   background: var(--positive);
 }
+
+.battle-live-matchup h3 {
+  margin: 0 0 0.5rem;
+}
+
+.battle-live-rival + .battle-live-rival {
+  margin-top: 0.75rem;
+}
+
+.battle-live-rival-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.4rem;
+}
+
+.battle-live-rival-title img,
+.battle-live-name img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.battle-live-advice {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.battle-live-advice--switch {
+  background: color-mix(in srgb, var(--positive) 22%, transparent);
+  color: var(--positive);
+}
+
+.battle-live-advice--stay {
+  background: var(--bg-soft);
+  color: var(--muted);
+}
+
+.battle-live-list {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.battle-live-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid transparent;
+  border-left-width: 3px;
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.battle-live-row:hover:not(:disabled) {
+  border-color: var(--border);
+}
+
+.battle-live-row:disabled {
+  cursor: default;
+  outline: 1px solid var(--text);
+}
+
+.battle-live-name,
+.battle-live-hit {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.battle-live-move {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.battle-live-speed {
+  font-size: 0.72rem;
+}
+
+@media (max-width: 640px) {
+  .battle-live-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.battleground-move-damage {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+}

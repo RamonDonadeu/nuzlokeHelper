@@ -8,6 +8,7 @@ import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import { useI18n } from '@/i18n'
 import { BattleTeamColumn } from '@/features/battle/components/BattleTeamColumn'
 import { BattlegroundPanel } from '@/features/battle/components/BattlegroundPanel'
+import { BattleLiveMatchup } from '@/features/battle/components/BattleLiveMatchup'
 import { BattlePokemonEditorModal } from '@/features/battle/components/BattlePokemonEditorModal'
 import { BattlePcSwitchDialog } from '@/features/battle/components/BattlePcSwitchDialog'
 import { EnemyTeamImportDialog } from '@/features/battle/components/EnemyTeamImportDialog'
@@ -200,6 +201,25 @@ export function BattleView({
     />
   )
 
+  const liveMatchup = battle.started ? (
+    <BattleLiveMatchup
+      team={leftSlots}
+      enemySlots={battle.enemySlots}
+      activeLeftIndices={battle.activeLeftIndices}
+      activeRightIndices={battle.activeRightIndices}
+      faintedLeftIndices={battle.faintedLeftIndices}
+      levelCap={levelCap}
+      onSwitchTo={battle.selectLeft}
+    />
+  ) : null
+
+  const fightPanel = (
+    <>
+      {battlegroundPanel}
+      {liveMatchup}
+    </>
+  )
+
   const prepPanel = (
     <BattlePrepPanel
       team={team}
@@ -243,7 +263,7 @@ export function BattleView({
         onFilledSlotClick={handleTeamSlotClick}
       />
       <div className="battle-center-column">
-        {battlegroundPanel}
+        {fightPanel}
         {!battle.started ? prepPanel : null}
       </div>
       <BattleTeamColumn
@@ -274,7 +294,7 @@ export function BattleView({
         onTabChange={setMobileTab}
         showPrepTab={showPrepTab}
         showStatsTab={showStatsTab}
-        fightPanel={battlegroundPanel}
+        fightPanel={fightPanel}
         rostersPanel={
           <BattleMobileRosters
             teamSlots={leftSlots}

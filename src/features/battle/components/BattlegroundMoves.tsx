@@ -15,6 +15,9 @@ import {
 } from '@/lib/moveTypes'
 import { formatMultiplier, getDefensiveMultiplier } from '@/lib/typeChart'
 import { useActiveGame } from '@/shared/hooks/useActiveGame'
+import { formatPercent } from '@/features/battle/components/BattleMatchupGrid'
+import { combatantFor, estimateAttack, type Combatant } from '@/features/battle/lib/matchupGrid'
+import { MAX_LEVEL_CAP } from '@/types/profile'
 import { TypeBadge } from '@/shared/components/TypeBadge'
 import type { PokemonType } from '@/types/pokemon'
 import type { PokemonSlot } from '@/types/profile'
@@ -88,7 +91,11 @@ function MoveGrid({
   defenderTargets,
   perspective,
   detailsByName,
+  attacker,
+  defender,
 }: {
+  attacker: Combatant | null
+  defender: Combatant | null
   slot: PokemonSlot | null
   defenderTypes: PokemonType[]
   defenderTargets?: PokemonSlot[]
@@ -126,6 +133,21 @@ function MoveGrid({
               ? offensiveMoveEffectClass(multiplier)
               : incomingMoveEffectClass(multiplier)
             : 'battle-move-eff-unknown'
+        const damage =
+          !showTargetIcons &&
+          isDamaging &&
+          attacker &&
+          defender &&
+          moveType &&
+          details.power &&
+          (details.damageClass === 'physical' || details.damageClass === 'special')
+            ? estimateAttack(
+                attacker,
+                defender,
+                { name: moveName, type: moveType, power: details.power, category: details.damageClass },
+                mechanics,
+              )
+            : null
         const description = details ? getMoveDescription(details, locale) : ''
         const displayName = displayMoveName(moveName, locale)
         const powerLabel =
@@ -163,6 +185,13 @@ function MoveGrid({
                 ) : null}
               </div>
               <strong className="battleground-move-name">{displayName}</strong>
+              {damage && damage.maxPercent > 0 && (
+                <span className="battleground-move-damage">
+                  {damage.minPercent >= 100 ? t('battle.matchupOneHitKo') : t(perspective === 'offensive' ? 'battle.moveDamageOut' : 'battle.moveDamageIn', {
+                    damage: formatPercent(damage, t),
+                  })}
+                </span>
+              )}
               <div className="battleground-move-stats">
                 <span>
                   <span className="muted">{t('search.movePower')}</span> {powerLabel}
@@ -213,6 +242,9 @@ export function BattlegroundMoves({
     }
   }, [moveNames])
 
+  // Battle cards show each Pokémon at its own level, so no cap applies here.
+  const leftCombatant = left ? combatantFor(left, 'ally', MAX_LEVEL_CAP, detailsByName) : null
+  const rightCombatant = right ? combatantFor(right, 'enemy', MAX_LEVEL_CAP, detailsByName) : null
   const leftDefenderTypes = right?.types ?? []
   const rightDefenderTypes = left?.types ?? []
   const showEnemyTargets = doubleBattle && enemyActives.length >= 2
@@ -226,6 +258,8 @@ export function BattlegroundMoves({
         defenderTargets={showEnemyTargets ? enemyActives : undefined}
         perspective="offensive"
         detailsByName={detailsByName}
+        attacker={leftCombatant}
+        defender={rightCombatant}
       />
       <MoveGrid
         slot={right}
@@ -233,6 +267,8 @@ export function BattlegroundMoves({
         defenderTargets={showAllyTargets ? allyActives : undefined}
         perspective="incoming"
         detailsByName={detailsByName}
+        attacker={rightCombatant}
+        defender={leftCombatant}
       />
     </div>
   )
