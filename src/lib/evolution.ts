@@ -169,6 +169,18 @@ export function canEvolveAtLevel(
   return findEvolutionsAvailableAtLevel(options, currentName, level).length > 0
 }
 
+/** The last forms reachable by level-up alone by `level`, following every stage (Charmander at 40 → Charizard). */
+export function findFinalEvolutionsByLevel(
+  options: EvolutionOption[],
+  currentName: string,
+  level: number,
+): EvolutionOption[] {
+  return findEvolutionsAvailableAtLevel(options, currentName, level).flatMap((option) => {
+    const further = findFinalEvolutionsByLevel(options, option.toName, level)
+    return further.length > 0 ? further : [option]
+  })
+}
+
 export function findEvolutionsAvailableAtLevel(
   options: EvolutionOption[],
   currentName: string,

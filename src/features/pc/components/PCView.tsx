@@ -195,6 +195,7 @@ export function PCView({
       {subView === 'box' && (
         <PCComparison
           box={box}
+          deathBox={deathBox}
           team={team}
           levelCap={levelCap}
         />

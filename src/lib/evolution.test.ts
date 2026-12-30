@@ -3,8 +3,10 @@ import {
   evolveAbility,
   fetchEvolutionOptions,
   findEvolutionsAtLevel,
+  findFinalEvolutionsByLevel,
   findPossibleEvolutions,
 } from '@/lib/evolution'
+import type { EvolutionOption } from '@/lib/evolution'
 import { activateGameSpecies, clearActiveGameSpecies } from '@/lib/gameSpecies'
 import { fetchPokemon } from '@/lib/pokeapi'
 
@@ -81,6 +83,29 @@ describe('evolutions from PokeAPI', () => {
     }))
     const [option] = findPossibleEvolutions(await optionsOf('kadabra'), 'kadabra', 20)
     expect(option).toMatchObject({ toName: 'alakazam', condition: { kind: 'trade' } })
+  })
+})
+
+describe('findFinalEvolutionsByLevel', () => {
+  const byLevel = (fromName: string, toName: string, minLevel: number | null): EvolutionOption => ({
+    fromName,
+    toSpeciesId: 0,
+    toName,
+    displayName: toName,
+    minLevel,
+    trigger: minLevel ? 'level-up' : 'use-item',
+    condition: minLevel ? { kind: 'level', level: minLevel } : { kind: 'item' },
+  })
+  const line = [byLevel('charmander', 'charmeleon', 16), byLevel('charmeleon', 'charizard', 36)]
+
+  it('follows every stage reached by the level', () => {
+    expect(findFinalEvolutionsByLevel(line, 'charmander', 40).map((o) => o.toName)).toEqual(['charizard'])
+    expect(findFinalEvolutionsByLevel(line, 'charmander', 20).map((o) => o.toName)).toEqual(['charmeleon'])
+    expect(findFinalEvolutionsByLevel(line, 'charmander', 15)).toEqual([])
+  })
+
+  it('skips evolutions that need more than a level', () => {
+    expect(findFinalEvolutionsByLevel([byLevel('pikachu', 'raichu', null)], 'pikachu', 100)).toEqual([])
   })
 })
 
