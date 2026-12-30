@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AreaCatchStatus } from '@/features/route/components/AreaCatchStatus'
 import { AreaEncounters } from '@/features/route/components/AreaEncounters'
@@ -8,7 +9,7 @@ import { useCatchPokemon, type CatchHandler } from '@/features/route/hooks/useCa
 import { useFightTrainer } from '@/features/route/hooks/useFightTrainer'
 import { useGameRoutes } from '@/shared/hooks/useGameRoutes'
 import { useI18n } from '@/i18n'
-import { getAreaCatches, toggleLostArea } from '@/lib/areaCatches'
+import { getAreaCatches, listedAreas, nextShownAreaId, toggleAreaId } from '@/lib/areaCatches'
 import { getGameLabel } from '@/lib/gameCatalog'
 import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
 import type { GameArea } from '@/types/gameRoutes'
@@ -16,6 +17,7 @@ import { getProfileGame, type PokemonSlot, type RunProfile } from '@/types/profi
 
 interface RouteViewProps extends RunProps {
   onSelectArea: (areaId: string) => void
+  onHiddenAreasChange: (hiddenAreaIds: string[], routeAreaId: string) => void
 }
 
 interface RunProps {
@@ -31,7 +33,9 @@ function AreaPanel({
   onOpponentTeamChange,
   onCatch,
   onLostAreasChange,
-}: RunProps & { area: GameArea }) {
+  isHidden,
+  onToggleHidden,
+}: RunProps & { area: GameArea; isHidden: boolean; onToggleHidden: () => void }) {
   const { t } = useI18n()
   const navigate = useNavigate()
   const pokemon = useAreaPokemon(area)
@@ -48,13 +52,18 @@ function AreaPanel({
   )
   return (
     <div className="card route-panel">
-      <h2>{area.name}</h2>
+      <div className="route-panel-header">
+        <h2>{area.name}</h2>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={onToggleHidden}>
+          {t(isHidden ? 'route.showArea' : 'route.hideArea')}
+        </button>
+      </div>
       {(area.encounters.length > 0 || catches.status !== 'free') && (
         <AreaCatchStatus
           catches={catches}
           fallenIds={new Set(profile.deathBox.map((slot) => slot.slotId))}
           onToggleLost={() =>
-            onLostAreasChange(toggleLostArea(profile.settings.lostAreaIds, area.id))
+            onLostAreasChange(toggleAreaId(profile.settings.lostAreaIds, area.id))
           }
         />
       )}
@@ -102,9 +111,10 @@ function AreaPanel({
   )
 }
 
-export function RouteView({ onSelectArea, ...run }: RouteViewProps) {
+export function RouteView({ onSelectArea, onHiddenAreasChange, ...run }: RouteViewProps) {
   const { profile } = run
   const { t, locale } = useI18n()
+  const [showHidden, setShowHidden] = useState(false)
   const game = getProfileGame(profile.settings.config)
   const state = useGameRoutes(game?.id ?? null)
 
@@ -121,19 +131,49 @@ export function RouteView({ onSelectArea, ...run }: RouteViewProps) {
 
   const { areas, source } = state.routes
   const area = areas.find(({ id }) => id === profile.settings.routeAreaId) ?? areas[0]
+  const hiddenAreaIds = profile.settings.hiddenAreaIds ?? []
+  const hiddenCount = areas.filter(({ id }) => hiddenAreaIds.includes(id)).length
+  const isHidden = hiddenAreaIds.includes(area.id)
+  const toggleHidden = () => {
+    const next = toggleAreaId(hiddenAreaIds, area.id)
+    // Hiding the open area moves on to the next one, the way a finished route is left behind.
+    onHiddenAreasChange(next, isHidden || showHidden ? area.id : nextShownAreaId(areas, next, area.id))
+  }
   return (
     <div className="route-view">
       <aside className="card route-sidebar">
         <h2>{game && getGameLabel(game, locale)}</h2>
         <p className="muted route-source">{t('route.source', { source, count: areas.length })}</p>
+        {hiddenCount > 0 && (
+          <label className="toggle-switch route-show-hidden">
+            <span className="toggle-switch-label">
+              {t('route.showHidden', { count: hiddenCount })}
+            </span>
+            <input
+              type="checkbox"
+              role="switch"
+              checked={showHidden}
+              onChange={(event) => setShowHidden(event.target.checked)}
+              aria-label={t('route.showHidden', { count: hiddenCount })}
+            />
+            <span className="toggle-switch-track" aria-hidden="true" />
+          </label>
+        )}
         <AreaList
-          areas={areas}
+          areas={listedAreas(areas, hiddenAreaIds, showHidden, area.id)}
+          hiddenIds={hiddenAreaIds}
           selectedId={area.id}
           statusOf={(areaId) => getAreaCatches(profile, areaId).status}
           onSelect={onSelectArea}
         />
       </aside>
-      <AreaPanel key={area.id} area={area} {...run} />
+      <AreaPanel
+        key={area.id}
+        area={area}
+        isHidden={isHidden}
+        onToggleHidden={toggleHidden}
+        {...run}
+      />
     </div>
   )
 }

@@ -6,6 +6,7 @@ import type { GameArea } from '@/types/gameRoutes'
 interface AreaListProps {
   areas: GameArea[]
   selectedId: string
+  hiddenIds: string[]
   statusOf: (areaId: string) => AreaStatus
   onSelect: (areaId: string) => void
 }
@@ -21,7 +22,7 @@ function hasBoss(area: GameArea): boolean {
   return area.trainers.some((trainer) => trainer.boss)
 }
 
-export function AreaList({ areas, selectedId, statusOf, onSelect }: AreaListProps) {
+export function AreaList({ areas, selectedId, hiddenIds, statusOf, onSelect }: AreaListProps) {
   const { t } = useI18n()
   const listRef = useRef<HTMLUListElement>(null)
 
@@ -47,7 +48,7 @@ export function AreaList({ areas, selectedId, statusOf, onSelect }: AreaListProp
           <li key={area.id}>
             <button
               type="button"
-              className={`route-area${hasBoss(area) ? ' route-area--boss' : ''}`}
+              className={`route-area${hasBoss(area) ? ' route-area--boss' : ''}${hiddenIds.includes(area.id) ? ' route-area--hidden' : ''}`}
               aria-current={area.id === selectedId ? 'true' : undefined}
               onClick={() => onSelect(area.id)}
             >

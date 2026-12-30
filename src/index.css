@@ -6469,6 +6469,22 @@ tr.threatened-row td:first-child {
   font-size: 0.8rem;
 }
 
+.route-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.route-show-hidden {
+  align-self: flex-start;
+  font-size: 0.8rem;
+}
+
+.route-area--hidden {
+  opacity: 0.5;
+}
+
 .route-area-select {
   display: none;
 }

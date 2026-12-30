@@ -15,6 +15,8 @@ export interface ProfileRosterExport {
   moveLearnRelearnPool: string[]
   /** Missing in files exported before areas were tracked. */
   lostAreaIds?: string[]
+  /** Missing in files exported before areas could be hidden. */
+  hiddenAreaIds?: string[]
 }
 
 export type ProfileRosterImportFailure =
@@ -70,6 +72,7 @@ export function buildProfileRosterExport(profile: RunProfile): ProfileRosterExpo
     moveLearnTMs: profile.settings.moveLearnTMs ?? [],
     moveLearnRelearnPool: profile.settings.moveLearnRelearnPool ?? [],
     lostAreaIds: profile.settings.lostAreaIds ?? [],
+    hiddenAreaIds: profile.settings.hiddenAreaIds ?? [],
   }
 }
 
@@ -130,6 +133,7 @@ export function parseProfileRosterExport(raw: string): {
       moveLearnTMs: parsed.moveLearnTMs,
       moveLearnRelearnPool: parsed.moveLearnRelearnPool,
       lostAreaIds: isStringArray(parsed.lostAreaIds) ? parsed.lostAreaIds : [],
+      hiddenAreaIds: isStringArray(parsed.hiddenAreaIds) ? parsed.hiddenAreaIds : [],
     },
     failure: null,
   }
@@ -158,11 +162,12 @@ export function applyProfileRosterImport(
 ): RunProfile {
   const importedSettings: Pick<
     ProfileSettings,
-    'moveLearnTMs' | 'moveLearnRelearnPool' | 'lostAreaIds'
+    'moveLearnTMs' | 'moveLearnRelearnPool' | 'lostAreaIds' | 'hiddenAreaIds'
   > = {
     moveLearnTMs: [...data.moveLearnTMs],
     moveLearnRelearnPool: [...data.moveLearnRelearnPool],
     lostAreaIds: [...(data.lostAreaIds ?? [])],
+    hiddenAreaIds: [...(data.hiddenAreaIds ?? [])],
   }
 
   return {

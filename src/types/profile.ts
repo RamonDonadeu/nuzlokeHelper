@@ -38,6 +38,8 @@ export interface ProfileSettings {
   routeAreaId?: string
   /** Areas whose only encounter fainted or fled. */
   lostAreaIds?: string[]
+  /** Areas the player has finished and took out of the Route list. */
+  hiddenAreaIds?: string[]
 }
 
 export interface CatchPlace {
