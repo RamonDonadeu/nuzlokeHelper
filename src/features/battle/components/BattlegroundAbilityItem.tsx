@@ -136,6 +136,8 @@ export function BattlegroundAbilityItem({ left, right }: BattlegroundAbilityItem
   const leftItem = useItemDescription(left?.item)
   const rightItem = useItemDescription(right?.item)
 
+  if (![left, right].some((slot) => slot?.ability || slot?.item)) return null
+
   return (
     <div className="battleground-meta">
       <AbilityItemCell

@@ -227,6 +227,11 @@ export function BattlegroundPanel({
                   onFaint={() => onFaintLeft(index)}
                   onSelect={() => onSelectLeftSlot(index)}
                 />
+                {activeSlots === 1 && (
+                  <div className="battle-duel-stats">
+                    <BattlegroundStats participants={statParticipants} />
+                  </div>
+                )}
                 <ActivePokemonCard
                   title={
                     activeSlots === 2
@@ -264,7 +269,7 @@ export function BattlegroundPanel({
                 doubleBattle={doubleBattle}
                 allyActives={allyActives}
                 enemyActives={enemyActives}
-                showStats={!showCombinedStats}
+                showStats={false}
               />
             ))}
           </div>

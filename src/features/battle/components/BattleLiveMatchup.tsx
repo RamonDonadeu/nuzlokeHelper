@@ -15,6 +15,8 @@ interface BattleLiveMatchupProps {
   faintedLeftIndices: Set<number>
   levelCap: number
   onSwitchTo: (teamIndex: number) => void
+  /** 'column' fills the team column during a fight, with fainted Pokémon listed last. */
+  variant?: 'panel' | 'column'
 }
 
 interface AllyOption {
@@ -42,6 +44,7 @@ export function BattleLiveMatchup({
   faintedLeftIndices,
   levelCap,
   onSwitchTo,
+  variant = 'panel',
 }: BattleLiveMatchupProps) {
   const { t, locale } = useI18n()
   const { mechanics } = useActiveGame()
@@ -82,7 +85,7 @@ export function BattleLiveMatchup({
   }
 
   return (
-    <section className="card battle-live-matchup">
+    <section className={`card battle-live-matchup battle-live-matchup--${variant}`}>
       <h3>{t('battle.liveTitle')}</h3>
       <p className="muted matchup-legend">{t('battle.liveLegend')}</p>
       {optionsByRival.map(({ rival, options }) => {
@@ -112,7 +115,7 @@ export function BattleLiveMatchup({
                 <li key={option.slot.slotId}>
                   <button
                     type="button"
-                    className={`battle-live-row matchup-cell--${option.cell.outcome}${option.isActive ? ' battle-live-row--active' : ''}`}
+                    className={`battle-live-row matchup-cell--${option.cell.outcome}${option.isActive ? ' battle-live-row--active' : ''}${shouldSwitch && option === best ? ' battle-live-row--best' : ''}`}
                     disabled={option.isActive}
                     title={option.isActive ? undefined : t('battle.liveSwitchAction', { name: slotName(option.slot) })}
                     onClick={() => onSwitchTo(option.index)}
@@ -141,6 +144,16 @@ export function BattleLiveMatchup({
                   </button>
                 </li>
               ))}
+              {variant === 'column' &&
+                team.map((slot, index) =>
+                  slot && faintedLeftIndices.has(index) ? (
+                    <li key={slot.slotId} className="battle-live-fainted">
+                      {slot.sprite && <img src={slot.sprite} alt="" />}
+                      <span>{slotName(slot)}</span>
+                      <span className="muted">{t('battle.liveFainted')}</span>
+                    </li>
+                  ) : null,
+                )}
             </ul>
           </div>
         )
