@@ -6921,3 +6921,253 @@ tr.threatened-row td:first-child {
 .evolution-dialog .evolution-option {
   padding-block: 0.15rem;
 }
+
+.matchup-grid-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.matchup-grid-scroll {
+  overflow-x: auto;
+}
+
+.matchup-grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  table-layout: fixed;
+  min-width: 520px;
+}
+
+.matchup-grid th {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 2px;
+}
+
+.matchup-rival {
+  vertical-align: bottom;
+  text-align: center;
+}
+
+.matchup-rival img,
+.matchup-ally img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.matchup-rival img {
+  display: block;
+  margin: 0 auto;
+}
+
+.matchup-ally {
+  width: 22%;
+  text-align: left;
+}
+
+.matchup-ally-title {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.matchup-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.matchup-rival .matchup-name,
+.matchup-stats,
+.matchup-weaker {
+  display: block;
+}
+
+.matchup-stats {
+  font-size: 0.68rem;
+  font-weight: 400;
+}
+
+.matchup-weaker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.matchup-cat,
+.matchup-weaker--physical,
+.matchup-weaker--special {
+  --matchup-cat: #fb923c;
+}
+
+.matchup-cat--special,
+.matchup-weaker--special {
+  --matchup-cat: #60a5fa;
+}
+
+.matchup-cat--mixed {
+  --matchup-cat: #c084fc;
+}
+
+.matchup-weaker {
+  color: var(--matchup-cat);
+}
+
+.matchup-cat {
+  display: inline-block;
+  padding: 0 0.25rem;
+  border: 1px solid var(--matchup-cat);
+  border-radius: 4px;
+  color: var(--matchup-cat);
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+
+.matchup-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 0.35rem 0.4rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.72rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.matchup-cell:hover {
+  border-color: var(--border);
+}
+
+.matchup-cell--good {
+  background: color-mix(in srgb, var(--positive) 26%, transparent);
+}
+
+.matchup-cell--ok {
+  background: color-mix(in srgb, var(--positive) 10%, transparent);
+}
+
+.matchup-cell--meh {
+  background: rgba(234, 179, 8, 0.14);
+}
+
+.matchup-cell--bad {
+  background: color-mix(in srgb, var(--negative) 18%, transparent);
+}
+
+.matchup-cell--selected {
+  border-color: var(--text);
+}
+
+.matchup-cell-line {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+.matchup-cell-move {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.matchup-best {
+  margin-left: auto;
+  color: var(--positive);
+  font-weight: 700;
+}
+
+.matchup-legend {
+  font-size: 0.75rem;
+}
+
+.matchup-duel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.matchup-duel-side h4 {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+}
+
+.matchup-duel-detail {
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.matchup-duel-bar {
+  height: 8px;
+  margin: 0.35rem 0 0.2rem;
+  border-radius: 4px;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.matchup-duel-bar i {
+  display: block;
+  height: 100%;
+}
+
+.matchup-duel-bar--high {
+  background: var(--positive);
+}
+
+.matchup-duel-bar--mid {
+  background: #eab308;
+}
+
+.matchup-duel-bar--low {
+  background: var(--muted);
+}
+
+.matchup-duel-percent {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.matchup-duel-others {
+  margin: 0.35rem 0 0;
+  padding-left: 1rem;
+  font-size: 0.72rem;
+}
+
+.matchup-duel-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.7rem;
+}
+
+@media (max-width: 640px) {
+  .matchup-grid-head {
+    flex-direction: column;
+  }
+
+  .matchup-duel {
+    grid-template-columns: 1fr;
+  }
+}
+
+.matchup-duel-side--incoming .matchup-duel-bar--high {
+  background: var(--negative);
+}
+
+.matchup-duel-side--incoming .matchup-duel-bar--low {
+  background: var(--positive);
+}

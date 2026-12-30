@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { BattleMatchupGrid } from '@/features/battle/components/BattleMatchupGrid'
 import { BattlePrepMoveLabel } from '@/features/battle/components/BattlePrepMoveLabel'
 import { BattlePrepRosterDetails } from '@/features/battle/components/BattlePrepRosterDetails'
 import { BattlePrepStatsTable } from '@/features/battle/components/BattlePrepStatsTable'
@@ -54,13 +55,13 @@ function collectPrepMoveNames(
   return [...names]
 }
 
-export type BattlePrepTab = 'team' | 'weakness' | 'attack' | 'stats'
+export type BattlePrepTab = 'matchups' | 'team' | 'weakness' | 'attack' | 'stats'
 
 export type BattlePrepPanelMode = 'full' | 'stats-only'
 
 type TeamDetailsView = 'ally' | 'enemy'
 
-const PREP_TAB_ORDER: BattlePrepTab[] = ['team', 'weakness', 'attack', 'stats']
+const PREP_TAB_ORDER: BattlePrepTab[] = ['matchups', 'team', 'weakness', 'attack', 'stats']
 
 interface BattlePrepPanelProps {
   team: PokemonSlot[]
@@ -83,7 +84,7 @@ export function BattlePrepPanel({
 }: BattlePrepPanelProps) {
   const { t, locale } = useI18n()
   const { mechanics, versionGroup } = useActiveGame()
-  const initialTab = defaultTab ?? (mode === 'stats-only' ? 'stats' : 'team')
+  const initialTab = defaultTab ?? (mode === 'stats-only' ? 'stats' : 'matchups')
   const [activeTab, setActiveTab] = useState<BattlePrepTab>(initialTab)
   const [teamDetailsView, setTeamDetailsView] = useState<TeamDetailsView>('ally')
   const [includePc, setIncludePc] = useState(false)
@@ -243,6 +244,7 @@ export function BattlePrepPanel({
   if (started && mode !== 'stats-only') return null
 
   const prepTabLabels: Record<BattlePrepTab, string> = {
+    matchups: t('battle.prepTabMatchups'),
     team: t('battle.prepTabTeam'),
     weakness: t('battle.prepTabWeakness'),
     attack: t('battle.prepTabAttack'),
@@ -579,6 +581,10 @@ export function BattlePrepPanel({
               )}
             </section>
           </>
+        ) : null}
+
+        {activeTab === 'matchups' ? (
+          <BattleMatchupGrid team={team} enemies={enemies} levelCap={levelCap} />
         ) : null}
 
         {activeTab === 'stats' ? (
