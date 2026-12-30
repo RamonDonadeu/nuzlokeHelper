@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMatchupMoveDetails } from '@/features/battle/hooks/useMatchupMoveDetails'
 import { useI18n } from '@/i18n'
 import { attackRole } from '@/lib/attackRole'
 import { displayMoveName } from '@/lib/localizedNames'
-import { fetchMoveDetails, type MoveDetails } from '@/lib/moveTypes'
 import { formatMultiplier } from '@/lib/typeChart'
 import { useActiveGame } from '@/shared/hooks/useActiveGame'
 import type { PokemonSlot } from '@/types/profile'
@@ -24,39 +24,17 @@ interface BattleMatchupGridProps {
   levelCap: number
 }
 
-type Translate = (key: string, params?: Record<string, string | number>) => string
+export type Translate = (key: string, params?: Record<string, string | number>) => string
 
 function slotName(slot: PokemonSlot): string {
   return slot.nickname ?? slot.displayName
 }
 
-function useMoveDetails(slots: PokemonSlot[]): Map<string, MoveDetails | null> {
-  const [details, setDetails] = useState<Map<string, MoveDetails | null>>(() => new Map())
-  const names = useMemo(
-    () => [...new Set(slots.flatMap((slot) => slot.moves ?? []).map((name) => name.trim()).filter(Boolean))],
-    [slots],
-  )
-
-  useEffect(() => {
-    let cancelled = false
-    void Promise.all(
-      names.map(async (name) => [name, await fetchMoveDetails(name).catch(() => null)] as const),
-    ).then((entries) => {
-      if (!cancelled) setDetails(new Map(entries))
-    })
-    return () => {
-      cancelled = true
-    }
-  }, [names])
-
-  return details
-}
-
-function CategoryTag({ category, t }: { category: DamageCategory | 'mixed'; t: Translate }) {
+export function CategoryTag({ category, t }: { category: DamageCategory | 'mixed'; t: Translate }) {
   return <span className={`matchup-cat matchup-cat--${category}`}>{t(`battle.matchupCat_${category}`)}</span>
 }
 
-function formatPercent(estimate: AttackEstimate, t: Translate): string {
+export function formatPercent(estimate: AttackEstimate, t: Translate): string {
   if (estimate.minPercent >= 100) return t('battle.matchupKo')
   const low = Math.floor(estimate.minPercent)
   const high = Math.min(100, Math.floor(estimate.maxPercent))
@@ -162,7 +140,7 @@ function DuelSide({
   )
 }
 
-function speedNoteFor(cell: MatchupCell, t: Translate): string {
+export function speedNoteFor(cell: MatchupCell, t: Translate): string {
   if (cell.faster === null) return t('battle.matchupSpeedTie')
   return t(cell.faster ? 'battle.matchupFaster' : 'battle.matchupSlower')
 }
@@ -178,7 +156,7 @@ export function BattleMatchupGrid({ team, enemies, levelCap }: BattleMatchupGrid
     if (selectedKey) duelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
   }, [selectedKey])
   const everyone = useMemo(() => [...team, ...enemies], [team, enemies])
-  const moveDetails = useMoveDetails(everyone)
+  const moveDetails = useMatchupMoveDetails(everyone)
 
   const allies = useMemo(
     () => team.map((slot) => combatantFor(slot, 'ally', levelCap, moveDetails)),
