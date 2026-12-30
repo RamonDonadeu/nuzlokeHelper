@@ -4714,6 +4714,21 @@ button.evolution-card {
   color: #93c5fd;
 }
 
+.dead-tag {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+}
+
+.pc-evolves-tag {
+  margin-left: 0.35rem;
+  background: rgba(234, 179, 8, 0.15);
+  color: #fde047;
+}
+
+.pc-comparison-dead-row {
+  background: rgba(239, 68, 68, 0.05);
+}
+
 .pc-comparison .positive {
   color: #4ade80;
 }

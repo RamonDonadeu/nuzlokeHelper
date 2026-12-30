@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import type { PokemonStats } from '@/types/pokemon'
+import type { PokemonStats, PokemonSummary } from '@/types/pokemon'
 import type { PokemonSlot } from '@/types/profile'
 import {
   comparisonStatsForMember,
@@ -9,6 +9,7 @@ import {
 } from '@/lib/stats'
 import { totalStats } from '@/types/pokemon'
 import { useI18n } from '@/i18n'
+import { useLevelCapEvolutions } from '@/features/pc/hooks/useLevelCapEvolutions'
 import { CustomStatMarker } from '@/features/team/components/CustomStatMarker'
 import { InfoTooltip } from '@/shared/components/InfoTooltip'
 import {
@@ -18,12 +19,15 @@ import {
 
 interface PCComparisonProps {
   box: PokemonSlot[]
+  deathBox: PokemonSlot[]
   team: PokemonSlot[]
   levelCap: number
 }
 
+type RowSource = 'pc' | 'dead' | 'team'
+
 interface ComparisonRow {
-  source: 'pc' | 'team'
+  source: RowSource
   member: PokemonSlot
   stats: PokemonStats
   total: number
@@ -33,6 +37,12 @@ interface StrongestMember {
   member: PokemonSlot
   stats: PokemonStats
   total: number
+}
+
+const SOURCE_TAGS: Record<RowSource, { className: string; label: string }> = {
+  pc: { className: 'pc-tag', label: 'compare.pcTag' },
+  dead: { className: 'dead-tag', label: 'compare.deadTag' },
+  team: { className: 'team-tag', label: 'compare.teamTag' },
 }
 
 function memberLabel(member: PokemonSlot): string {
@@ -53,27 +63,26 @@ function statsForComparison(
   member: PokemonSlot,
   levelCap: number,
   useBaseStats: boolean,
+  baseStats: PokemonStats = member.baseStats,
 ): PokemonStats {
-  if (useBaseStats) return member.baseStats
-  return comparisonStatsForMember(member.baseStats, levelCap, member)
+  if (useBaseStats) return baseStats
+  return comparisonStatsForMember(baseStats, levelCap, member)
 }
 
 function buildRows(
-  box: PokemonSlot[],
-  team: PokemonSlot[],
+  groups: { source: RowSource; members: PokemonSlot[] }[],
   levelCap: number,
   useBaseStats: boolean,
+  evolved: Map<string, PokemonSummary>,
 ): ComparisonRow[] {
-  const rows: ComparisonRow[] = [
-    ...box.map((member) => {
-      const stats = statsForComparison(member, levelCap, useBaseStats)
-      return { source: 'pc' as const, member, stats, total: totalStats(stats) }
+  const rows = groups.flatMap(({ source, members }) =>
+    members.map((member) => {
+      // Team members are compared as they are; PC ones as the form they reach by the level cap.
+      const form = source === 'team' ? undefined : evolved.get(member.slotId)
+      const stats = statsForComparison(member, levelCap, useBaseStats, form?.stats)
+      return { source, member, stats, total: totalStats(stats) }
     }),
-    ...team.map((member) => {
-      const stats = statsForComparison(member, levelCap, useBaseStats)
-      return { source: 'team' as const, member, stats, total: totalStats(stats) }
-    }),
-  ]
+  )
   return rows.sort((a, b) => b.total - a.total)
 }
 
@@ -109,6 +118,7 @@ function hasCustomStat(member: PokemonSlot, key: keyof PokemonStats): boolean {
 
 function rowClassForPcRow(row: ComparisonRow, strongestTeam: StrongestMember | null): string {
   if (row.source === 'pc') return 'pc-comparison-row'
+  if (row.source === 'dead') return 'pc-comparison-row pc-comparison-dead-row'
   const isStrongestTeam =
     strongestTeam !== null && row.member.slotId === strongestTeam.member.slotId
   return isStrongestTeam ? 'strongest-row' : 'pc-comparison-team-row'
@@ -130,12 +140,28 @@ function toCompareRows(
   }))
 }
 
-export function PCComparison({ box, team, levelCap }: PCComparisonProps) {
+export function PCComparison({ box, deathBox, team, levelCap }: PCComparisonProps) {
   const { t } = useI18n()
   const [showBaseStats, setShowBaseStats] = useState(false)
+  const [includeDead, setIncludeDead] = useState(false)
+  const candidates = useMemo(
+    () => (includeDead ? [...box, ...deathBox] : box),
+    [box, deathBox, includeDead],
+  )
+  const evolved = useLevelCapEvolutions(candidates, levelCap)
   const comparisonRows = useMemo(
-    () => buildRows(box, team, levelCap, showBaseStats),
-    [box, team, levelCap, showBaseStats],
+    () =>
+      buildRows(
+        [
+          { source: 'pc', members: box },
+          { source: 'dead', members: includeDead ? deathBox : [] },
+          { source: 'team', members: team },
+        ],
+        levelCap,
+        showBaseStats,
+        evolved,
+      ),
+    [box, deathBox, includeDead, team, levelCap, showBaseStats, evolved],
   )
   const strongestTeam = useMemo(
     () => findStrongest(team, levelCap, showBaseStats),
@@ -144,16 +170,16 @@ export function PCComparison({ box, team, levelCap }: PCComparisonProps) {
   const statsHint = showBaseStats
     ? t('compare.baseStatsHint')
     : t('compare.scaledStatsHint', { level: levelCap })
-  const hasComparisonContent = box.length > 0 || team.length > 0
+  const hasComparisonContent = candidates.length > 0 || team.length > 0
   const rows = toCompareRows(comparisonRows, strongestTeam)
 
   const statDiff = (row: StatsCompareRow, statKey: keyof PokemonStats): number | null => {
-    if (row.source !== 'pc' || !strongestTeam) return null
+    if (row.source === 'team' || !strongestTeam) return null
     return row.stats[statKey] - strongestTeam.stats[statKey]
   }
 
   const totalDiff = (row: StatsCompareRow): number | null => {
-    if (row.source !== 'pc' || !strongestTeam) return null
+    if (row.source === 'team' || !strongestTeam) return null
     return row.total - strongestTeam.total
   }
 
@@ -162,6 +188,19 @@ export function PCComparison({ box, team, levelCap }: PCComparisonProps) {
       <div className="pc-comparison-header">
         <h3>{t('compare.pcVsTeam')}</h3>
         <div className="pc-comparison-header-actions">
+          {deathBox.length > 0 && (
+            <label className="toggle-switch">
+              <span className="toggle-switch-label">{t('compare.includeDead')}</span>
+              <input
+                type="checkbox"
+                role="switch"
+                checked={includeDead}
+                onChange={(event) => setIncludeDead(event.target.checked)}
+                aria-label={t('compare.includeDead')}
+              />
+              <span className="toggle-switch-track" aria-hidden="true" />
+            </label>
+          )}
           <label className="toggle-switch">
             <span className="toggle-switch-label">{t('editor.useBaseStats')}</span>
             <input
@@ -182,14 +221,21 @@ export function PCComparison({ box, team, levelCap }: PCComparisonProps) {
           rows={rows}
           labels={{ pokemon: 'Pokémon', total: t('compare.total') }}
           renderPokemonCell={(row) => {
-            const isPc = row.source === 'pc'
+            const source = row.source ?? 'team'
             const hasCustomBuild = row.member ? memberHasCustomBuild(row.member) : false
+            const evolvedForm =
+              source !== 'team' && row.member ? evolved.get(row.member.slotId) : undefined
             return (
               <span>
                 {row.ariaLabel}
-                <span className={`tag ${isPc ? 'pc-tag' : 'team-tag'}`}>
-                  {isPc ? t('compare.pcTag') : t('compare.teamTag')}
+                <span className={`tag ${SOURCE_TAGS[source].className}`}>
+                  {t(SOURCE_TAGS[source].label)}
                 </span>
+                {evolvedForm && (
+                  <span className="tag pc-evolves-tag">
+                    {t('compare.evolvesTo', { name: evolvedForm.displayName })}
+                  </span>
+                )}
                 {hasCustomBuild && (
                   <span className="tag custom-build-tag">{t('compare.customBuild')}</span>
                 )}
@@ -210,11 +256,10 @@ export function PCComparison({ box, team, levelCap }: PCComparisonProps) {
           }}
           renderTotalCell={(row) => {
             const diff = totalDiff(row)
-            const isPc = row.source === 'pc'
             return (
               <>
                 {row.total}
-                {isPc && strongestTeam && diff !== null && (
+                {strongestTeam && diff !== null && (
                   <span className="pc-comparison-diff muted">
                     {' '}
                     ({formatSignedDiff(diff)})

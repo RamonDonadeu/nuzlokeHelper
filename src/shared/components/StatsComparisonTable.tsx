@@ -15,8 +15,8 @@ export interface StatsCompareRow {
   /** Search compare: candidate vs team member */
   kind?: 'candidate' | 'member'
   member?: PokemonSlot
-  /** PC compare: box vs team */
-  source?: 'pc' | 'team'
+  /** PC compare: box (and dead) vs team */
+  source?: 'pc' | 'dead' | 'team'
 }
 
 export type StatsCompareSortKey = keyof PokemonStats | 'name' | 'level' | 'total'
