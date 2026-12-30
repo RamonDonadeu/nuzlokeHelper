@@ -829,6 +829,9 @@ function AppContent({
                   onLostAreasChange={(lostAreaIds) => updateSettings({ lostAreaIds })}
                   onOpponentTeamChange={setOpponentTeam}
                   onSelectArea={(routeAreaId) => updateSettings({ routeAreaId })}
+                  onHiddenAreasChange={(hiddenAreaIds, routeAreaId) =>
+                    updateSettings({ hiddenAreaIds, routeAreaId })
+                  }
                 />
               }
             />
