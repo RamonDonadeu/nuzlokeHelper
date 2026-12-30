@@ -245,7 +245,19 @@ export function BattleView({
 
   return (
     <>
-    <div className="battle-view battle-view--desktop">
+    <div className={`battle-view battle-view--desktop${battle.started ? ' battle-view--fighting' : ''}`}>
+      {battle.started ? (
+        <BattleLiveMatchup
+          variant="column"
+          team={leftSlots}
+          enemySlots={battle.enemySlots}
+          activeLeftIndices={battle.activeLeftIndices}
+          activeRightIndices={battle.activeRightIndices}
+          faintedLeftIndices={battle.faintedLeftIndices}
+          levelCap={levelCap}
+          onSwitchTo={battle.selectLeft}
+        />
+      ) : (
       <BattleTeamColumn
         title={t('battle.yourTeam')}
         side="left"
@@ -262,8 +274,9 @@ export function BattleView({
         onPcMemberClick={handlePcMemberClick}
         onFilledSlotClick={handleTeamSlotClick}
       />
+      )}
       <div className="battle-center-column">
-        {fightPanel}
+        {battlegroundPanel}
         {!battle.started ? prepPanel : null}
       </div>
       <BattleTeamColumn

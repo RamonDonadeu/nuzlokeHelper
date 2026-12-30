@@ -7333,3 +7333,193 @@ tr.threatened-row td:first-child {
   font-size: 0.75rem;
   font-weight: 700;
 }
+
+/* Fight layout: the switch advice takes the left column and the duel fits in one screen. */
+.battle-view--fighting {
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr) minmax(170px, 210px);
+}
+
+.app-layout-battle .battle-live-matchup--column {
+  align-self: stretch;
+  min-height: 0;
+  padding: 0.65rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.battle-live-matchup--column h3 {
+  font-size: 0.92rem;
+}
+
+.battle-live-matchup--column .battle-live-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem 0.4rem;
+  padding: 0.3rem 0.45rem;
+  font-size: 0.74rem;
+}
+
+.battle-live-matchup--column .battle-live-name img {
+  width: 28px;
+  height: 28px;
+}
+
+.battle-live-matchup--column .battle-live-speed {
+  justify-self: end;
+  font-size: 0.68rem;
+}
+
+.battle-live-matchup--column .battle-live-move {
+  display: none;
+}
+
+.battle-live-fainted {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.74rem;
+  opacity: 0.5;
+  filter: grayscale(0.85);
+}
+
+.battle-live-fainted img {
+  width: 24px;
+  height: 24px;
+}
+
+.battle-battleground--singles {
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.battle-duel-stats {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.battle-battleground--singles > .battle-active-card:last-child {
+  grid-column: 3;
+}
+
+.battle-view--fighting .battle-panel {
+  gap: 0.5rem;
+  padding: 0.6rem;
+}
+
+.battle-view--fighting .battle-active-card {
+  gap: 0.3rem;
+  padding: 0.45rem;
+}
+
+.battle-view--fighting .battle-active-card > .muted {
+  margin: 0;
+  font-size: 0.72rem;
+}
+
+.battle-view--fighting .battle-active-card-header img {
+  width: 48px;
+  height: 48px;
+}
+
+.battle-view--fighting .battleground-slot-detail {
+  gap: 0.4rem;
+  padding: 0.45rem;
+}
+
+/* Prep layout: drop the spare title and padding so the matchups grid fits. */
+.battle-view--desktop:not(.battle-view--fighting) .battle-panel {
+  padding: 0.5rem 0.75rem;
+}
+
+.battle-view--desktop .battle-prep-panel {
+  gap: 0.5rem;
+  padding: 0.6rem;
+}
+
+.battle-view--desktop .battle-prep-panel-head {
+  display: none;
+}
+
+.battle-view--desktop .battle-prep-tabs .search-category-tab {
+  min-height: 2rem;
+}
+
+.battle-view--desktop .search-category-tabs.battle-prep-tabs {
+  margin-bottom: 0;
+}
+
+.battle-view--desktop .matchup-grid-section {
+  gap: 0.35rem;
+}
+
+.battle-view--desktop .matchup-rival img,
+.battle-view--desktop .matchup-ally img {
+  width: 30px;
+  height: 30px;
+}
+
+.battle-view--desktop .matchup-cell {
+  gap: 0;
+  padding: 0.25rem 0.35rem;
+  font-size: 0.68rem;
+  line-height: 1.3;
+}
+
+.battle-view--desktop .matchup-grid {
+  border-spacing: 3px;
+}
+
+.battle-view--desktop .matchup-grid td,
+.battle-view--desktop .matchup-grid tbody th {
+  padding: 0 2px;
+}
+
+.battle-view--desktop .matchup-rival .matchup-stats,
+.battle-view--desktop .matchup-weaker {
+  margin-top: 0;
+}
+
+.battleground-moves {
+  gap: 0.75rem;
+}
+
+.battleground-moves-title {
+  margin: 0 0 0.3rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.battleground-moves-side--rival {
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--border);
+}
+
+.battle-view--fighting .battleground-move-cell {
+  gap: 0.3rem;
+  padding: 0.6rem;
+  font-size: 0.78rem;
+}
+
+.battle-view--fighting .battleground-move-name {
+  font-size: 0.85rem;
+}
+
+.battle-view--fighting .battleground-move-damage {
+  font-size: 0.9rem;
+}
+
+.battle-live-row--best {
+  border-width: 2px;
+  border-color: var(--positive);
+  box-shadow: 0 0 0 1px var(--positive);
+}
+
+.battle-live-speed--second {
+  color: var(--muted);
+}
+
+.battle-view--desktop .matchup-ally {
+  width: 24%;
+}

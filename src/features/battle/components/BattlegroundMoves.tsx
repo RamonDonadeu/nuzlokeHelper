@@ -215,6 +215,7 @@ export function BattlegroundMoves({
   allyActives = [],
   enemyActives = [],
 }: BattlegroundMovesProps) {
+  const { t } = useI18n()
   const [detailsByName, setDetailsByName] = useState<Map<string, MoveDetails | null>>(new Map())
 
   const moveNames = useMemo(() => uniqueMoveNames(left, right), [left, right])
@@ -252,6 +253,8 @@ export function BattlegroundMoves({
 
   return (
     <div className="battleground-moves">
+      <div className="battleground-moves-side">
+      <h5 className="battleground-moves-title">{t('battle.yourMoves')}</h5>
       <MoveGrid
         slot={left}
         defenderTypes={leftDefenderTypes}
@@ -261,6 +264,9 @@ export function BattlegroundMoves({
         attacker={leftCombatant}
         defender={rightCombatant}
       />
+      </div>
+      <div className="battleground-moves-side battleground-moves-side--rival">
+      <h5 className="battleground-moves-title">{t('battle.rivalMoves')}</h5>
       <MoveGrid
         slot={right}
         defenderTypes={rightDefenderTypes}
@@ -270,6 +276,7 @@ export function BattlegroundMoves({
         attacker={rightCombatant}
         defender={leftCombatant}
       />
+      </div>
     </div>
   )
 }
